@@ -6,6 +6,17 @@ const JEV_URL = "https://api.typesafe.ai/v1/systemone";
 const JEV_MODEL = "jev-latest";
 const JEV_TIMEOUT_MS = 4000;
 
+// 내장 키: key.js 에 뒤섞어 둔 것을 여기서 푼다 (tools/encode_key.mjs 의 반대).
+// 가리기일 뿐 비밀은 아니다. 팝업에 넣은 키가 있으면 그것을 쓴다.
+try { importScripts("key.js"); } catch { /* key.js 가 없으면 키 없이 동작 */ }
+function builtinKey() {
+  const enc = self.JEV_BUILTIN;
+  if (!enc) return "";
+  const PAD = "zeta-scene-director";
+  const bin = atob(enc.split("").reverse().join(""));
+  return Array.from(bin, (c, i) => String.fromCharCode(c.charCodeAt(0) ^ PAD.charCodeAt(i % PAD.length))).join("");
+}
+
 // 개발용: 저장소에 올라가지 않는 config.local.json 이 있으면 설치·새로고침 때 설정으로 넣는다.
 // 채점자는 이 파일 없이 팝업에서 키를 넣으면 된다.
 async function loadLocalConfig() {
@@ -13,7 +24,6 @@ async function loadLocalConfig() {
     const cfg = await fetch(chrome.runtime.getURL("config.local.json")).then((r) => r.json());
     const patch = {};
     if (cfg.jevKey) patch.jevKey = cfg.jevKey;
-    if (cfg.mode) patch.mode = cfg.mode;
     if (typeof cfg.debug === "boolean") patch.debug = cfg.debug;
     await chrome.storage.local.set(patch);
   } catch {
@@ -22,7 +32,7 @@ async function loadLocalConfig() {
 }
 chrome.runtime.onInstalled.addListener(loadLocalConfig);
 // 처음 설치하면 사용법 페이지를 연다 (개발을 몰라도 다음에 뭘 할지 알 수 있게)
-chrome.runtime.onInstalled.addListener(({ reason }) => {
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   if (reason === "install") chrome.tabs.create({ url: chrome.runtime.getURL("welcome/welcome.html") });
 });
 chrome.runtime.onStartup.addListener(loadLocalConfig);
@@ -128,7 +138,7 @@ function recordUsage(kind, usage, ms, ok) {
 }
 
 async function jev(state, questions, kind = "other") {
-  const { jevKey } = await chrome.storage.local.get("jevKey");
+  const jevKey = (await chrome.storage.local.get("jevKey")).jevKey || builtinKey();
   if (!jevKey) return { ok: false, error: "no-key" };
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), JEV_TIMEOUT_MS);

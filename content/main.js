@@ -15,9 +15,10 @@
   const stage = new Stage(catalog, assets);
   stage.mount();
 
-  const DEFAULTS = { enabled: true, volume: 0.5, sfxVolume: 1, chatTheme: true, mode: "keyword", debug: false, view: "chat", viewSpeed: 1 };
+  const DEFAULTS = { enabled: true, volume: 0.5, sfxVolume: 1, chatTheme: true, debug: false, view: "chat", viewSpeed: 1 };
   const settings = { ...DEFAULTS, ...(await chrome.storage.local.get(Object.keys(DEFAULTS))) };
-  const jevOn = () => settings.mode === "jev";
+  // 판단은 항상 jev 로 한다. 의성어 사전은 기다림 없이 먼저 울리는 보조이고, jev 호출이 실패한 턴만 키워드로 장면을 정한다.
+  const jevOn = () => true;
 
   const LAYERS = ["bgm", "ambience", "visual", "overlay"]; // overlay: 장소와 별개인 분위기 (하트·회상)
   // jev: 턴마다 한 번 판단하므로 바로 반영하되, 확신이 낮으면 지금 것을 유지

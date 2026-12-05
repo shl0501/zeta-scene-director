@@ -54,8 +54,9 @@
   .kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
   .kw b { background: var(--ink); color: #fff; border-radius: 6px; padding: 2px 9px; font-size: 13px; }
   .res { font-size: 15px; color: #3d2bb3; margin-top: 8px; }
-  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px auto; max-width: 140mm; }
-  .cmp img, .cmp .ph { width: 100%; aspect-ratio: 684/561; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px auto; max-width: 150mm; }
+  .wide { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--line); margin-top: 6px; }
+  .cmp img, .cmp .ph { width: 100%; aspect-ratio: 1/0.85; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
   .cmp .ph { display: flex; align-items: center; justify-content: center; background: #111; color: #888; font-size: 13px; }
   .cap { font-size: 12.5px; color: var(--sub); text-align: center; margin: 4px 0 0; }
   .refs { font-size: 11px; color: var(--sub); line-height: 1.5; margin-top: 6px; }
@@ -66,6 +67,8 @@
     @page { size: A4; margin: 16mm; }
     .page + .page { break-before: page; }
     .card, table, .arch { break-inside: avoid; }
+    body { font-size: 14px; line-height: 1.6; }
+    h2 { margin: 22px 0 8px; } .card { padding: 8px 14px; margin: 10px 0; } .lead { font-size: 16px; }
     [contenteditable]:hover, [contenteditable]:focus { outline: none; }
   }
 </style></head>
@@ -83,20 +86,23 @@
 <div class="page">
   <p class="sub">스캐터랩 zeta Product Engineer 인턴 · 사전과제 결과물 설명서</p>
   <h1>🎬 Zeta Scene Director</h1>
+  <p class="sub">GitHub <b>github.com/shl0501/zeta-scene-director</b> · 비교 영상 [링크]</p>
 
   <section><span class="del" contenteditable="false">이 칸 지우기</span>
-  <h2><span class="n">1</span>어떤 기능인가</h2>
-  <p class="lead">대화를 실시간으로 읽고 <b>배경 · BGM · 환경음 · 효과음</b>을 장면에 맞게 자동으로 까는 크롬 익스텐션.</p>
+  <h2><span class="n">1</span>무엇을 만들었나</h2>
+  <p class="lead">제타 대화를 실시간으로 읽고 <b>배경 · BGM · 환경음 · 효과음 · 화면 연출</b>을 장면에 맞게 자동으로 까는 크롬 익스텐션.</p>
   <ul>
     <li><b>장면 연출</b> — 해변으로 가면 파도 소리와 해변 사진, 긴장되면 서스펜스 BGM, "탕!" 하면 총소리와 화면 흔들림.</li>
-    <li><b>보기 방식</b> — 채팅 그대로 / 📖 만화 컷 / 🎴 비주얼노벨. 소리는 그 문장이 뜨는 컷에 맞춰 난다.</li>
-    <li><b>왜 이 장면?</b> — 오른쪽 위 배지에 판단 근거. 설정 없이 설치만 하면 된다.</li>
+    <li><b>보기 방식</b> — 채팅 그대로 / 📖 만화 컷 / 🎴 비주얼노벨. 효과음은 그 문장이 뜨는 컷에 맞춰 난다.</li>
+    <li><b>왜 이 장면?</b> — 오른쪽 위 배지에 판단 근거(걸린 단어, jev 확신도). 누르면 소리 끄기·켜기.</li>
+    <li><b>바로 체험</b> — <b>▶ 데모</b>: 메시지 없이 교실 → 던전 → 전투 → 폭풍 → 밤바다 이야기를 재생. <b>👀 원래 제타</b>: 연출을 모두 끄고 소리도 꺼서 전후 비교.</li>
+    <li><b>설치하면 바로 jev</b> — 심사용 키가 들어 있어 키를 넣을 필요가 없다. 응답이 4초 넘게 늦은 턴만 키워드 규칙으로 메운다.</li>
   </ul>
-  <div class="chips"><span class="chip">배경 사진 32</span><span class="chip">BGM 29</span><span class="chip">환경음 21</span><span class="chip">효과음 87</span></div>
+  <div class="chips"><span class="chip">배경 사진 32</span><span class="chip">BGM 29</span><span class="chip">환경음 21</span><span class="chip">효과음 87</span><span class="chip">빌드 없음 · 순수 JS</span><span class="chip">테스트 32개</span></div>
   </section>
 
   <section><span class="del" contenteditable="false">이 칸 지우기</span>
-  <h2><span class="n">2</span>의도</h2>
+  <h2><span class="n">2</span>왜 만들었나</h2>
   <ul>
     <li><b>주 이용자는 10·20대</b> — 이용자의 약 87~90%가 10·20대, AI 챗봇 앱 중 총 사용시간 1위(2026.2, 월 1.1억 시간).<sup>1</sup></li>
     <li><b>이 세대는 영상으로 이야기를 소비한다</b> — 10대 하루 온라인 영상 시청 200.6분, 숏폼 이용률 76~94%.<sup>2</sup></li>
@@ -112,17 +118,26 @@
   </section>
 
   <section><span class="del" contenteditable="false">이 칸 지우기</span>
+  <h3>써 보기 (3분, 빌드 없음)</h3>
+  <div class="flow"><span>README 의 zip 받기 → 압축 풀기</span><i>→</i><span>chrome://extensions · 개발자 모드</span><i>→</i><span>압축해제된 확장 프로그램 로드</span><i>→</i><span>제타 채팅방 · ▶ 데모</span></div>
+  <p class="sub">설치하면 사용법 페이지가 저절로 열린다. 테스트: <code>node tests/engine.test.js && node tests/data.test.js</code></p>
+  </section>
+</div>
+
+<div class="page">
+  <section><span class="del" contenteditable="false">이 칸 지우기</span>
   <h2><span class="n">3</span>결과</h2>
   <div class="note">▶ 비교 영상 [QR + 링크] — 같은 대화, 기본 제타 vs Scene Director (소리 포함)</div>
   <div class="cmp">
-    <div><div class="ph">[기본 제타 캡처]</div><p class="cap">기본 제타</p></div>
-    <div><img src="img/tuned_22.jpg"><p class="cap">🎴 노벨 · 달밤 해변 · 서스펜스 BGM · 🌊 파도</p></div>
+    <div><img src="img/alley_plain.jpg"><p class="cap">기본 제타</p></div>
+    <div><img src="img/alley_chat.jpg"><p class="cap">💬 채팅 그대로 · 뒷골목 사진 · 추격 BGM</p></div>
+    <div><img src="img/alley_comic.jpg"><p class="cap">📖 만화 · 같은 대화가 화자 얼굴과 말풍선 컷으로</p></div>
+    <div><img src="img/tuned_22.jpg"><p class="cap">🎴 노벨 · 달밤 해변 · 🌊 파도</p></div>
   </div>
-  <div class="cmp">
-    <div><div class="ph">[기본 제타 캡처]</div><p class="cap">기본 제타</p></div>
-    <div><img src="img/tuned_75.jpg"><p class="cap">📖 만화 · 뒷골목 · 🚨 도시 소음 · 속삭임</p></div>
-  </div>
+  <img class="wide" src="img/demo_battle.jpg">
+  <p class="cap">▶ 데모의 전투 장면 — "검을 뽑아 휘두른다. 챙!" → 집중선 · 불꽃 · 효과음, 배경은 던전, BGM은 전투로</p>
   </section>
+
 </div>
 
 <div class="page">
@@ -144,14 +159,14 @@
   <h3>② jev 는 선택지 수에 한계가 있다 → 중첩</h3>
   <div class="kw"><b>질문당 선택지 한도</b><b>한 요청에 질문 여러 개</b><b>평면 vs 2단계 실측</b></div>
   <ul>
-    <li>jev 는 질문 하나에 선택지 <b>255개</b>까지, 답도 하나. 연출 선택지는 <b>172개</b>(효과음 86 · BGM 29 · 환경음 22 · 배경 32 · 분위기 3)인데 한 번에 <b>층마다 하나씩</b> 골라야 한다.</li>
+    <li>jev 는 질문 하나에 선택지 <b>255개</b>까지, 답도 하나. 연출 선택지는 <b>173개</b>(효과음 87 · BGM 29 · 환경음 22 · 배경 32 · 분위기 3)인데 한 번에 <b>층마다 하나씩</b> 골라야 한다.</li>
     <li><b>중첩</b> — 층마다 질문을 나눠 <b>한 요청에 4개</b>를 같이 묻는다 (BGM · 환경음 · 배경 · 분위기). 효과음은 문장마다 따로. 선택지가 255개를 넘으면 그때 "대분류 → 세부"로 나눈다.</li>
-    <li>효과음 86개도 "대분류 → 세부"로 나눌까 했지만, 같은 20문장으로 재 보니 <b>평면이 더 정확</b>했다 (한도 안이면 평면).</li>
+    <li>효과음도 "대분류 → 세부"로 나눌까 했지만, 같은 20문장으로 재 보니 <b>평면이 더 정확</b>했다 (한도 안이면 평면).</li>
   </ul>
   <table class="exp">
     <tr><th>비교 (같은 입력)</th><th>결과</th></tr>
     <tr class="win"><td>장면 4층 · 한 요청 vs 4요청</td><td>입력 토큰 3,148 → <b>2,283 (−27%)</b> · 요청 4 → 1 · 지연 같음</td></tr>
-    <tr><td>효과음 · 평면 86지선다 vs 2단계</td><td>정답 <b>19/20</b> vs 16/20 · 입력 토큰 <b>1,892</b> vs 2,638</td></tr>
+    <tr><td>효과음 · 평면 vs 2단계</td><td>정답 <b>19/20</b> vs 16/20 · 입력 토큰 <b>1,892</b> vs 2,638</td></tr>
   </table>
   </section>
 
@@ -169,16 +184,42 @@
   </ul>
   <p class="sub">비용: jev 입력 $0.042 / 100만 토큰, 출력 무료 (공개 가격 기준) · 재현 <code>node tools/bench_jev.mjs</code></p>
   </section>
+</div>
 
-  <section><span class="del" contenteditable="false">이 칸 지우기</span>
-  <p class="sub">GitHub [주소] · 비교 영상 [링크] · 음원·이미지 출처 CREDITS.md (CC0 / CC-BY)</p>
+<div class="page">
+  <section class="card"><span class="del" contenteditable="false">이 칸 지우기</span>
+  <h3>④ 소리를 컷에 맞추기 — 만화·노벨은 늦게 보여 준다</h3>
+  <div class="kw"><b>문장 번호 예약</b><b>묶인 컷의 타자 시점</b><b>밀림 따라잡기</b></div>
+  <ul>
+    <li><b>문제</b> — 만화 컷은 문장이 도착하고 몇 초 뒤에 뜬다. 소리를 바로 내면 "쾅!"이 그 컷보다 먼저 난다.</li>
+    <li><b>해결</b> — 효과음·장면 전환을 <b>문장 번호에 예약</b>해 두고, 그 문장이 화면에 찍히는 순간 낸다. 여러 문장이 한 컷으로 묶이면 <b>타자가 그 문장에 닿는 순간</b>.</li>
+    <li><b>보기를 바꾸면</b> — 밀린 효과음은 버리고(한꺼번에 터지지 않게) 배경·BGM만 마지막 상태로 맞춘다. 새 보기는 방금까지의 대사 4줄로 채워 빈 화면으로 시작하지 않는다.</li>
+    <li><b>밀림</b> — AI 답이 한꺼번에 쏟아지면 컷이 채팅보다 수십 초 늦었다. 같은 화자의 이어진 문장은 한 컷으로 묶고, 밀린 만큼 컷 유지 시간을 줄인다 → 데모 30초 → 14초.</li>
+  </ul>
+  </section>
+
+  <section class="card"><span class="del" contenteditable="false">이 칸 지우기</span>
+  <h3>⑤ 남의 화면을 읽는다는 것 — 제타를 고치지 않고 위에 얹기</h3>
+  <div class="kw"><b>자동재생 정책</b><b>생김새로 화자 추정</b><b>다시 그리기</b></div>
+  <div class="pr"><span class="k p">자동재생</span><span>크롬은 사용자가 누르기 전엔 소리를 막는데, 사용자는 <i>다른 도메인 iframe</i> 안(채팅창)을 누른다. → iframe 이 "눌렸다"를 바깥 페이지로 중계해 그때 소리를 켠다. 배지를 따로 누를 필요가 없다.</span></div>
+  <div class="pr"><span class="k p">화자</span><span>클래스 이름 없이 "말풍선 위·왼쪽의 작은 정사각 이미지 = 프로필"로 화자를 찾는다. 그런데 <b>마지막 답만 늘 나레이션</b>으로 나왔다. 판단 단계를 콘솔에 찍어 보니 마지막 답 아래 버튼줄의 24px 아이콘을 "다른 사람"으로 보고 멈추고 있었다. → 아이콘(data: 주소)은 사람에서 뺐다.</span></div>
+  <div class="pr"><span class="k p">찌꺼기</span><span>답이 끝나면 제타가 문단을 다시 그리며 별표가 빠지고 줄바꿈이 붙는다. "어디까지 보냈나"를 글자 위치로 기억해서, 어긋난 만큼 <b>끝 한 글자</b>가 새 문장으로 나갔다. → 위치 대신 <b>내용(공백·별표를 뺀 글자)</b>으로 기억한다.</span></div>
+  <div class="pr"><span class="k s">원칙</span><span>제타가 띄우는 결제 창·광고는 가리지 않는다 — 채팅창 가운데를 다른 것이 차지하면 연출 층이 잠시 비켜선다. 채팅방이 아닌 페이지에선 아예 덮지 않는다.</span></div>
+  </section>
+
+  <section class="card"><span class="del" contenteditable="false">이 칸 지우기</span>
+  <h3>⑥ 남이 바로 써 볼 수 있게</h3>
+  <ul>
+    <li>처음 써 본 사람이 "확장 프로그램을 로드하지 못했다 / 매니페스트가 없다"에서 막혔다 → zip 안에 폴더가 한 겹 더 있었다. 설치용 zip 을 <b>파일이 바로 나오게</b> 다시 묶고(<code>tools/package.sh</code>: 키 파일이 섞이면 실패), README·설치 직후 열리는 사용법 페이지를 개발을 모르는 사람 기준으로 썼다.</li>
+    <li>메시지를 안 보내도 보이게 <b>▶ 데모</b>, 차이를 느끼게 <b>👀 원래 제타</b>. 에셋은 갤러리(<code>tools/gallery.html</code>)에서 듣고 고르며 4차례 바꿨다 (모두 CC0 / CC-BY, <code>CREDITS.md</code>).</li>
+  </ul>
   </section>
 </div>
 
 </div>
 
 <script>
-const KEY = "zsd-writeup-v3", doc = document.getElementById("doc"), st = document.getElementById("st");
+const KEY = "zsd-writeup-v4", doc = document.getElementById("doc"), st = document.getElementById("st");
 const original = doc.innerHTML;
 const saved = localStorage.getItem(KEY);
 if (saved) doc.innerHTML = saved;

@@ -1,4 +1,4 @@
-const DEFAULTS = { enabled: true, volume: 0.5, sfxVolume: 1, chatTheme: true, mode: "keyword", debug: false, jevKey: "", view: "chat", viewSpeed: 1 };
+const DEFAULTS = { enabled: true, volume: 0.5, sfxVolume: 1, chatTheme: true, debug: false, jevKey: "", view: "chat", viewSpeed: 1 };
 const $ = (id) => document.getElementById(id);
 
 (async () => {
@@ -7,7 +7,6 @@ const $ = (id) => document.getElementById(id);
   $("volume").value = s.volume;
   $("sfxVolume").value = s.sfxVolume;
   $("chatTheme").checked = s.chatTheme;
-  $("mode").value = s.mode;
   $("jevKey").value = s.jevKey;
   $("debug").checked = s.debug;
   $("view").value = s.view;
@@ -18,14 +17,8 @@ const $ = (id) => document.getElementById(id);
   $("volume").oninput = (e) => save("volume", parseFloat(e.target.value));
   $("sfxVolume").oninput = (e) => save("sfxVolume", parseFloat(e.target.value));
   $("chatTheme").onchange = (e) => save("chatTheme", e.target.checked);
-  $("mode").onchange = (e) => save("mode", e.target.value);
-  // 키를 넣으면 바로 jev 모드로, 지우면 키워드 모드로 (심사할 때 한 단계 줄이기)
-  $("jevKey").onchange = async (e) => {
-    const key = e.target.value.trim();
-    const mode = key ? "jev" : "keyword";
-    await chrome.storage.local.set({ jevKey: key, mode });
-    $("mode").value = mode;
-  };
+  // 비우면 내장 키로 돌아간다
+  $("jevKey").onchange = (e) => save("jevKey", e.target.value.trim());
   $("view").onchange = (e) => save("view", e.target.value);
   $("viewSpeed").onchange = (e) => save("viewSpeed", parseFloat(e.target.value));
   $("debug").onchange = (e) => save("debug", e.target.checked);
