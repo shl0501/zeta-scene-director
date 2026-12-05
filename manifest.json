@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Zeta Scene Director",
+  "version": "0.1.0",
+  "description": "제타 대화의 흐름을 읽어 배경·BGM·효과음을 장면에 맞게 바꿔 줍니다.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://zeta-ai.io/*",
+    "https://frame.pingpong.ai/*",
+    "https://api.typesafe.ai/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://frame.pingpong.ai/*"],
+      "js": ["content/safe.js", "engine/sentences.js", "content/frame-observer.js", "content/frame-theme.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://zeta-ai.io/*"],
+      "js": [
+        "content/safe.js",
+        "engine/keywords.js",
+        "engine/decide.js",
+        "engine/stabilizer.js",
+        "content/audio.js",
+        "content/scenery.js",
+        "content/visuals.js",
+        "content/stage.js",
+        "content/views.js",
+        "content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["rules.json", "catalog.json", "assets.json", "assets/*"], "matches": ["https://zeta-ai.io/*"] }
+  ],
+  "action": { "default_popup": "popup/popup.html", "default_title": "Zeta Scene Director" }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>Zeta Scene Director 사용법</title>
+<style>
+  body { margin: 0; background: #0f0f15; color: #eee; font: 16px/1.65 -apple-system, "Pretendard", "Apple SD Gothic Neo", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .sub { color: #aaa; margin: 0 0 28px; }
+  .ok { display: inline-block; background: #1f3b2a; color: #8ff0a8; padding: 6px 12px; border-radius: 999px; font-weight: 700; margin-bottom: 26px; }
+  img.shot { width: 100%; border-radius: 14px; border: 1px solid #2a2a35; margin-bottom: 30px; }
+  ol { padding: 0; list-style: none; counter-reset: s; }
+  ol > li { counter-increment: s; position: relative; padding: 18px 20px 18px 66px; margin: 0 0 12px; background: #181822; border: 1px solid #262632; border-radius: 14px; }
+  ol > li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: #6d3df5; color: #fff; font-weight: 800; display: grid; place-items: center; }
+  li b { color: #fff; }
+  .big { display: inline-block; margin-top: 10px; background: #ffe14d; color: #111; font-weight: 800; padding: 12px 22px; border-radius: 999px; text-decoration: none; }
+  .pill { display: inline-block; background: #6d3df5; color: #fff; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
+  .msg { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+  .msg code { flex: 1; background: #0f0f15; border: 1px solid #2a2a35; border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 14px; line-height: 1.5; color: #ddd; }
+  .msg button { background: #2b2b38; color: #fff; border: 0; border-radius: 10px; padding: 10px 14px; cursor: pointer; font-weight: 700; white-space: nowrap; }
+  .msg button.done { background: #1f3b2a; color: #8ff0a8; }
+  h2 { font-size: 18px; margin: 34px 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { padding: 10px 8px; border-top: 1px solid #262632; vertical-align: top; }
+  td:first-child { color: #ffd27a; width: 40%; }
+</style>
+</head>
+<body>
+<main>
+  <div class="ok">✓ 설치 완료</div>
+  <h1>🎬 Zeta Scene Director</h1>
+  <p class="sub">제타 대화에 맞춰 배경 사진 · 배경음악 · 효과음 · 화면 효과가 저절로 바뀝니다.</p>
+  <img class="shot" src="shot.jpg" alt="연출이 켜진 제타 화면" />
+
+  <ol>
+    <li><b>제타를 엽니다.</b> 이미 제타 창이 열려 있었다면 그 창은 <b>새로고침</b>(⌘R / F5) 해 주세요.<br />
+      <a class="big" href="https://zeta-ai.io" target="_blank">제타 열기 →</a></li>
+    <li><b>아무 채팅방에나 들어갑니다.</b> 판타지·학원물 방이면 효과가 더 잘 보여요.</li>
+    <li><b>왼쪽 위의 <span class="pill">▶ 데모</span> 버튼을 누릅니다.</b><br />
+      메시지를 보내지 않아도 노크 → 던전 → 전투 → 폭풍 → 밤바다로 이어지는 짧은 장면이 재생됩니다. 끝나면 원래대로 돌아와요.</li>
+    <li><b>차이를 보고 싶으면 왼쪽 위 <span class="pill" style="background:#2b2b38">👀 원래 제타</span> 를 누르세요.</b><br />
+      연출이 모두 꺼진 원래 제타 화면이 됩니다. 한 번 더 누르면 다시 켜져요.</li>
+    <li><b>직접 해 보기:</b> 아래 문장을 복사해서 채팅에 보내 보세요. 내가 쓴 문장도 읽어서 연출합니다.
+      <div class="msg"><code>*누군가 교실 문을 똑똑 두드린다. 문이 벌컥 열린다*</code><button>복사</button></div>
+      <div class="msg"><code>*검을 뽑아 휘두른다. 챙! 콰광! 폭발이 던전을 뒤흔든다*</code><button>복사</button></div>
+      <div class="msg"><code>*비가 그치고 별이 뜬 밤바다. 심장이 두근거린다*</code><button>복사</button></div>
+    </li>
+  </ol>
+
+  <h2>화면에 생기는 것</h2>
+  <table>
+    <tr><td>오른쪽 위 작은 상자</td><td>지금 나오는 음악·배경과 <b>왜 그렇게 골랐는지</b>. 누르면 소리 끄기 / 켜기</td></tr>
+    <tr><td>왼쪽 위 버튼</td><td>💬 채팅 · 📖 만화 · 🎴 노벨 — 대화를 만화 컷이나 노벨 게임처럼 바꿔 봅니다. ▶ 데모, 👀 원래 제타(비교)</td></tr>
+    <tr><td>브라우저 오른쪽 위 퍼즐 🧩 → Zeta Scene Director</td><td>볼륨, 켜기/끄기 같은 설정</td></tr>
+  </table>
+
+  <h2>안 될 때</h2>
+  <table>
+    <tr><td>소리가 안 나요</td><td>제타 화면을 아무 데나 한 번 눌러 주세요 (크롬은 누르기 전엔 소리를 막아요). 오른쪽 위 상자에 🔇 이 보이면 그 상자를 누르세요.</td></tr>
+    <tr><td>아무것도 안 보여요</td><td>제타 창을 새로고침해 주세요. 설치 전에 열려 있던 창에는 적용되지 않아요.</td></tr>
+  </table>
+</main>
+<script src="welcome.js"></script>
+</body>
+</html>

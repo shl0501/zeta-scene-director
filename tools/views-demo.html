@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>Zeta Scene Director · 보기 방식 시안</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: -apple-system, "Pretendard", sans-serif; }
+  #start { position: fixed; inset: 0; display: grid; place-items: center; z-index: 2147483647; background: rgba(0,0,0,.6); }
+  #start button { font: 800 18px/1 inherit; padding: 16px 28px; border-radius: 999px; border: 3px solid #111; background: #ffe14d; cursor: pointer; box-shadow: 4px 4px 0 #000; }
+</style>
+</head>
+<body>
+<div id="start"><button>▶ 보기 방식 시안 재생 (소리 켜짐)</button></div>
+<script>
+  // 익스텐션 밖에서 엔진을 돌리기 위한 최소한의 chrome 흉내 (showcase.html 과 같다)
+  globalThis.chrome = {
+    runtime: { id: "demo", getURL: (p) => "../" + p, sendMessage: () => Promise.resolve({ ok: true }) },
+    storage: { local: { get: async () => ({}), set: async () => {} }, onChanged: { addListener() {} } },
+  };
+</script>
+<script src="../content/safe.js"></script>
+<script src="../content/audio.js"></script>
+<script src="../content/scenery.js"></script>
+<script src="../content/visuals.js"></script>
+<script src="../content/stage.js"></script>
+<script src="../content/views.js"></script>
+<script>
+(async () => {
+  const load = (f) => fetch("../" + f).then((r) => r.json());
+  const [catalog, assets] = await Promise.all([load("catalog.json"), load("assets.json")]);
+  const stage = new ZSD.Stage(catalog, assets);
+  stage.mount();
+  // 왼쪽 위 버튼으로 시안을 바꾸면 대본을 처음부터 다시 흘린다
+  let run = 0;
+  const views = new ZSD.Views({ onPick: (v) => { views.setView(v === "chat" ? "comic" : v); play(); } });
+  views.mount();
+  views.setView(new URLSearchParams(location.search).get("view") || "comic");
+  views.pick.querySelector('[data-view="chat"]').remove(); // 데모엔 채팅창이 없다
+
+  // 데모용 얼굴 (실제 제타에선 캐릭터 프로필 이미지가 들어간다)
+  const face = (bg, ch) => "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>` +
+    `<text x="50" y="66" font-size="48" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">${ch}</text></svg>`);
+  const BOSS = { kind: "char", speaker: "강태혁", avatar: face("#3a3f58", "강") };
+  const KID = { kind: "char", speaker: "한서윤", avatar: face("#b0405e", "서") };
+  const NAR = { kind: "narration", italic: true };
+  const ME = { kind: "user" };
+
+  const beats = [
+    [0, () => { stage.apply("visual", "back_alley"); stage.apply("bgm", "noir"); stage.apply("ambience", "rain_light"); }],
+    [300, "비 젖은 뒷골목, 네온 간판이 깜빡였다.", NAR],
+    [0, "검은 정장의 사내가 담배를 비벼 끄며 다가왔다.", { ...BOSS, italic: true }, "steps_approach"],
+    [0, "형님이 기다리신다.", BOSS],
+    [0, "늦었잖아. 무슨 일 있었어?", ME],
+    [0, "그녀가 골목 끝에서 뛰어왔다.", { ...KID, italic: true }, "steps_run"],
+    [0, "잠깐! 그 사람 건드리지 마!", KID],
+    [0, "사내가 주먹을 날렸다.", { ...BOSS, italic: true }, "punch"],
+    [0, "윽!", ME, "pain_grunt"],
+    [0, "하앗!", KID, "battle_cry"],
+    [0, "멀리서 사이렌이 울렸다.", NAR, "siren"],
+    [0, "짭새다. 오늘은 여기까지.", BOSS],
+    [0, () => { stage.apply("overlay", "flashback"); stage.apply("bgm", "nostalgic"); }],
+    [0, "3년 전, 그녀가 처음 내 손을 잡아 주던 날이 떠올랐다.", NAR],
+    [0, "넌 이제 혼자가 아니야.", KID],
+    [0, () => { stage.apply("overlay", "none"); stage.apply("visual", "night_room"); stage.apply("ambience", "none"); stage.apply("bgm", "ballad"); }],
+    [0, "괜찮아…?", KID],
+    [0, "그녀가 내 상처에 손을 얹었다. 심장이 쿵 내려앉았다.", { ...KID, italic: true }, "heartbeat"],
+    [0, () => stage.apply("overlay", "hearts")],
+    [0, "…고마워.", ME],
+  ];
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function play() {
+    const me = ++run;
+    views.reset();
+    stage.apply("overlay", "none");
+    while (me === run) {
+      for (const [wait, what, meta, sfx] of beats) {
+        if (me !== run) return;
+        if (wait) await sleep(wait);
+        if (typeof what === "function") { what(); await sleep(600); continue; }
+        const seq = views.push(what, meta);
+        // 실제 익스텐션처럼: 효과음은 그 문장이 화면에 찍힐 때 (views.at)
+        if (sfx) views.at(seq, () => { if (me !== run) return; stage.playSfx(sfx, { source: "데모" }); views.sfx(sfx, (assets.sfxScreen[sfx] || "").split("+")); });
+        await sleep(400 + what.length * 45 + 600);
+      }
+      await sleep(4000);
+      if (me === run) { views.reset(); stage.apply("overlay", "none"); }
+    }
+  }
+
+  document.querySelector("#start button").onclick = () => {
+    document.getElementById("start").remove();
+    stage.audio.unlock();
+    play();
+  };
+})();
+</script>
+</body>
+</html>

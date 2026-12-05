@@ -1,0 +1,236 @@
+{
+  "//": "jev 가 고르는 사운드·화면 카탈로그. 값은 jev 에게 주는 설명(한국어). asset 연결은 assets.json 에서 한다.",
+  "bgm": {
+    "peaceful": "평화롭고 밝은 일상",
+    "school_life": "활기찬 학원 일상",
+    "cafe_jazz": "카페, 잔잔한 재즈",
+    "festival": "들뜬 축제, 파티",
+    "adventure": "모험의 시작, 설렘 가득한 여정",
+    "mystic": "신비로운 마법, 판타지",
+    "epic": "웅장한 오케스트라, 대서사",
+    "royal_court": "궁정, 귀족, 우아한 무도회",
+    "sacred": "성스러운 신전, 기도",
+    "battle": "긴박한 전투",
+    "boss_battle": "최종 결전, 압도적인 강적",
+    "chase": "쫓고 쫓기는 추격",
+    "suspense": "불길하고 숨죽인 서스펜스",
+    "horror": "공포, 괴기",
+    "mystery": "추리, 수사, 의문",
+    "villain": "악당의 등장, 위압감",
+    "romance_sweet": "달달하고 따뜻한 로맨스",
+    "romance_tense": "아슬아슬한 설렘, 밀당",
+    "sad": "슬프고 쓸쓸한",
+    "farewell": "이별, 떠나보냄",
+    "nostalgic": "그리움, 회상",
+    "despair": "절망, 비극",
+    "night_calm": "고요하고 차분한 밤",
+    "comic": "가볍고 장난스러운 코믹",
+    "victory": "승리, 해냈다는 벅참",
+    "dungeon": "던전, 어두운 동굴 탐험",
+    "noir": "느와르, 범죄 조직, 담배 연기 낀 밤거리의 재즈",
+    "idol_pop": "신나는 아이돌 팝, 무대, 공연, 연예계",
+    "ballad": "잔잔한 감정 발라드, 엇갈림, 후회, 애틋함"
+  },
+  "ambience": {
+    "none": "환경음 없음",
+    "rain_light": "보슬비",
+    "rain_heavy": "거센 빗줄기",
+    "thunderstorm": "천둥 번개 치는 폭풍우",
+    "wind": "바람 소리",
+    "blizzard": "눈보라",
+    "forest_day": "낮의 숲, 새소리",
+    "night_insects": "밤의 풀벌레 소리",
+    "ocean_waves": "바닷가 파도",
+    "river_stream": "시냇물, 강물",
+    "city_street": "도시 거리 소음",
+    "crowd_hall": "넓은 홀에 모인 사람들의 웅성임",
+    "classroom": "교실 소음",
+    "cafe_chatter": "카페 안 대화 소리",
+    "tavern": "왁자지껄한 선술집",
+    "fireplace": "벽난로, 모닥불 타는 소리",
+    "cave_drip": "동굴 물방울 소리",
+    "battlefield": "전장의 함성과 소음",
+    "festival_crowd": "축제 인파",
+    "train_ride": "달리는 기차 안",
+    "library_quiet": "조용한 도서관",
+    "castle_echo": "넓은 석조 성 안의 울림"
+  },
+  "visual": {
+    "day_clear": "맑은 낮의 야외",
+    "sunset": "노을 지는 저녁 야외",
+    "night_stars": "별이 뜬 밤하늘, 밤의 야외",
+    "rain": "비 오는 날",
+    "snow": "눈 오는 날",
+    "fog": "짙은 안개",
+    "sakura": "흩날리는 벚꽃, 봄",
+    "autumn_leaves": "떨어지는 단풍, 가을",
+    "embers": "불길, 불씨가 날리는 전장",
+    "fireflies": "반딧불이, 몽환적인 밤",
+    "magic_sparkle": "마법의 빛, 반짝이는 마력 입자",
+    "dark_aura": "어둡고 불길한 기운",
+    "red_alert": "붉은 위기, 경고",
+    "holy_light": "성스러운 빛줄기",
+    "underwater": "물속",
+    "storm": "번개 치는 폭풍",
+    "candlelight": "따뜻한 촛불, 아늑한 실내",
+    "neon_city": "네온사인 도시의 밤",
+    "classroom": "교실, 학교 실내",
+    "cafeteria": "카페, 식당, 급식실 같은 밝은 실내",
+    "home_room": "집, 방 안, 아늑한 생활 공간",
+    "night_room": "밤의 어두운 방, 스탠드 불빛",
+    "office": "사무실, 회의실",
+    "library": "도서관, 서재",
+    "hospital": "병원, 하얗고 차가운 실내",
+    "castle_hall": "성 내부, 대리석 홀, 궁전",
+    "tavern_inn": "선술집, 여관, 왁자지껄한 목조 실내",
+    "dungeon": "던전, 지하 감옥, 어두운 석조 통로",
+    "concert_stage": "무대, 콘서트, 공연장, 스포트라이트",
+    "campus": "대학교 캠퍼스, 강의실 밖 교정",
+    "island_beach": "무인도, 해변, 바닷가, 열대 섬",
+    "back_alley": "어두운 뒷골목, 느와르 밤거리, 범죄 현장"
+  },
+  "sfx": {
+    "door": {
+      "label": "문, 자물쇠 소리",
+      "items": {
+        "knock": "노크, 문 두드림",
+        "door_open": "문이 열림",
+        "door_slam": "문이 쾅 닫힘",
+        "door_creak": "삐걱이는 낡은 문",
+        "lock_click": "자물쇠, 딸깍 잠금"
+      }
+    },
+    "footsteps": {
+      "label": "발소리",
+      "items": {
+        "steps_walk": "걷는 발소리",
+        "steps_run": "뛰는 발소리",
+        "steps_heels": "또각또각 구두 굽 소리",
+        "steps_armor": "갑옷 입은 무거운 발걸음",
+        "steps_approach": "점점 다가오는 발소리"
+      }
+    },
+    "weapon": {
+      "label": "무기 소리",
+      "items": {
+        "sword_draw": "검을 뽑는 소리",
+        "sword_clash": "검과 검이 부딪힘",
+        "sword_slash": "검으로 베기",
+        "gunshot": "총성",
+        "gun_reload": "총 장전",
+        "bow_shot": "활시위, 화살 발사",
+        "shield_block": "방패로 막기"
+      }
+    },
+    "magic": {
+      "label": "마법 소리",
+      "items": {
+        "magic_cast": "마법 시전",
+        "fire_spell": "화염 마법",
+        "ice_spell": "얼음 마법",
+        "lightning_spell": "번개 마법",
+        "heal": "치유 마법",
+        "teleport": "순간이동",
+        "summon": "소환, 무언가가 나타남",
+        "magic_shimmer": "마력이 반응하는 반짝임",
+        "barrier": "결계, 방어막"
+      }
+    },
+    "impact": {
+      "label": "타격, 충돌, 파괴",
+      "items": {
+        "punch": "주먹으로 치기",
+        "slap": "뺨 때리기",
+        "body_fall": "사람이 쓰러짐",
+        "explosion": "폭발",
+        "glass_break": "유리가 깨짐",
+        "crash": "물건이 부서짐",
+        "thud": "둔탁한 충돌"
+      }
+    },
+    "voice": {
+      "label": "사람 목소리",
+      "items": {
+        "laugh": "웃음소리",
+        "giggle": "킥킥, 키득거림",
+        "evil_laugh": "비웃음, 사악한 웃음",
+        "sigh": "한숨",
+        "gasp": "헉 하고 놀람",
+        "scream": "비명",
+        "sob": "흐느낌, 울음",
+        "cheer": "환호",
+        "applause": "박수",
+        "whisper": "속삭임",
+        "cough": "기침",
+        "clear_throat": "헛기침",
+        "crowd_murmur": "사람들이 웅성거림",
+        "pain_grunt": "맞거나 다쳐서 내는 짧은 신음, 윽, 큭",
+        "battle_cry": "공격하며 지르는 기합, 하앗, 얍"
+      }
+    },
+    "body": {
+      "label": "몸에서 나는 소리",
+      "items": {
+        "heartbeat": "심장 박동",
+        "heartbeat_fast": "빠르게 뛰는 심장",
+        "kiss": "입맞춤",
+        "cloth_rustle": "옷깃이 스치는 소리",
+        "gulp": "침을 꿀꺽 삼킴",
+        "finger_snap": "손가락을 튕김"
+      }
+    },
+    "nature": {
+      "label": "자연, 동물 소리",
+      "items": {
+        "thunder": "천둥",
+        "wind_gust": "돌풍",
+        "bird_chirp": "새가 지저귐",
+        "crow": "까마귀 울음",
+        "wolf_howl": "늑대 울음",
+        "dog_bark": "개 짖는 소리",
+        "cat_meow": "고양이 울음",
+        "dragon_roar": "용의 포효",
+        "monster_growl": "괴물이 으르렁거림",
+        "horse_neigh": "말 울음",
+        "water_splash": "물이 첨벙임"
+      }
+    },
+    "object": {
+      "label": "물건 소리",
+      "items": {
+        "phone_ring": "전화벨",
+        "phone_vibrate": "휴대폰 진동",
+        "notification": "메시지 알림음",
+        "church_bell": "교회, 성의 종소리",
+        "school_bell": "학교 종, 수업 종이 울림 (종이 paper 아님)",
+        "clock_tick": "시계 초침",
+        "clock_chime": "괘종시계가 울림",
+        "paper_rustle": "종이를 넘김",
+        "book_close": "책을 탁 덮음",
+        "cup_clink": "잔이 부딪힘",
+        "pour_drink": "음료를 따름",
+        "chair_scrape": "의자를 끄는 소리",
+        "keys_jingle": "열쇠 꾸러미",
+        "coin": "동전",
+        "camera_shutter": "카메라 셔터",
+        "typing": "키보드 타이핑"
+      }
+    },
+    "vehicle": {
+      "label": "탈것 소리",
+      "items": {
+        "car_engine": "자동차 엔진",
+        "car_brake": "급정거",
+        "train": "기차",
+        "horse_gallop": "말발굽 소리",
+        "carriage": "마차 바퀴",
+        "siren": "사이렌"
+      }
+    }
+  },
+  "overlay": {
+    "none": "특별한 분위기 연출 없음",
+    "hearts": "설렘, 고백, 두근거림, 달달한 순간",
+    "flashback": "회상, 과거 이야기, 꿈속 장면"
+  }
+}

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<!--
+  연출 쇼케이스: 익스텐션이 쓰는 모든 화면·BGM·환경음·효과음을 직접 눌러 본다.
+  익스텐션과 같은 엔진(content/stage.js · audio.js · visuals.js · scenery.js)을 그대로 쓴다.
+
+  실행: 저장소 루트에서  python3 -m http.server 8765  →  http://localhost:8765/tools/showcase.html
+  (음원 파일을 fetch 하므로 file:// 로 열면 안 된다)
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>Zeta Scene Director · 연출 쇼케이스</title>
+<style>
+  :root { --panel: rgba(14, 14, 20, 0.86); --line: rgba(255, 255, 255, 0.12); --dim: rgba(255, 255, 255, 0.55); --accent: #8b7bff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0b10; color: #eee; font: 13px/1.45 -apple-system, "Pretendard", "Apple SD Gothic Neo", sans-serif; overflow: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  .panel { position: fixed; top: 12px; bottom: 12px; width: 330px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+           backdrop-filter: blur(8px); display: flex; flex-direction: column; z-index: 10; }
+  .panel.left { left: 12px; }
+  .panel.right { right: 12px; }
+  .panel header { padding: 12px 14px 8px; border-bottom: 1px solid var(--line); }
+  .panel h2 { margin: 0; font-size: 14px; }
+  .panel .sub { color: var(--dim); font-size: 12px; margin-top: 2px; }
+  .scroll { overflow-y: auto; padding: 8px 10px 14px; flex: 1; }
+  .tabs { display: flex; gap: 4px; margin-top: 8px; }
+  .tabs button { flex: 1; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 5px 0; }
+  .tabs button.on { background: var(--accent); border-color: var(--accent); }
+
+  .group { margin: 10px 2px 4px; color: var(--dim); font-size: 11px; letter-spacing: .04em; }
+  .item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: rgba(255,255,255,.04); border: 1px solid transparent;
+          border-radius: 9px; padding: 7px 9px; margin: 3px 0; }
+  .item:hover { background: rgba(255,255,255,.09); }
+  .item.on { border-color: var(--accent); background: rgba(139,123,255,.18); }
+  .item .name { flex: 1; min-width: 0; }
+  .item .name b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .name span { color: var(--dim); font-size: 11px; }
+  .tag { font-size: 10px; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .tag.file { background: #2f6b4a; }
+  .tag.synth { background: #444456; }
+  .tag.fx { background: #6b3a2f; }
+  .swatch { width: 34px; height: 22px; border-radius: 5px; flex: none; border: 1px solid var(--line); }
+
+  .controls { padding: 10px 14px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+  .controls label { display: flex; align-items: center; gap: 8px; color: var(--dim); }
+  .controls input[type=range] { flex: 1; }
+  .unlock { background: var(--accent); border: 0; border-radius: 10px; padding: 9px; font-weight: 700; }
+  .unlock.done { background: #2f6b4a; }
+  .row { display: flex; gap: 6px; }
+  .row button { flex: 1; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+
+  /* 가운데: 가짜 채팅창 (제타 채팅 iframe 자리) */
+  #mock-chat { position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; width: 460px; /* transform 은 흔들림 애니메이션이 쓴다 */
+               background: rgba(14,16,24,.74); transition: background-color 1.8s ease; padding: 70px 18px 20px; overflow: hidden; z-index: 5; }
+  #mock-chat .title { position: absolute; top: 0; left: 0; right: 0; padding: 14px 18px; font-weight: 700; background: rgba(0,0,0,.25); }
+  .msg { margin: 12px 0; }
+  .who { color: var(--dim); font-size: 12px; margin-bottom: 3px; }
+  .bubble { display: inline-block; background: rgba(28,28,34,.95); border-radius: 12px; padding: 9px 12px; max-width: 85%; }
+  .bubble i { color: #bbb; }
+  .narr { background: rgba(255,255,255,.06); border-radius: 10px; padding: 9px 12px; color: #ccc; font-style: italic; }
+  .me { text-align: right; }
+  .me .bubble { background: #6b55e0; }
+  #now { position: absolute; left: 18px; right: 18px; bottom: 16px; background: rgba(0,0,0,.45); border-radius: 10px; padding: 8px 12px; font-size: 12px; color: #ddd; }
+  #now b { color: #fff; }
+  .fold { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 7px; padding: 1px 8px; }
+  .panel.folded { width: 44px; }
+  .panel.folded > :not(header), .panel.folded header > :not(.fold) { display: none; }
+  .panel.folded header { border: 0; padding: 0; }
+  .panel.folded .fold { right: 6px; }
+  @media (max-width: 1180px) { #mock-chat { width: 340px; } .panel { width: 280px; } }
+  @media (max-width: 860px) { .panel { width: 46vw; } #mock-chat { width: 92vw; } }
+</style>
+</head>
+<body>
+  <aside class="panel left">
+    <header>
+      <button class="fold" title="접기/펼치기">⇤</button>
+      <h2>🖼 화면 <span id="visual-count"></span></h2>
+      <div class="sub">누르면 배경·입자·채팅창 색이 바뀝니다 (2초 크로스페이드)</div>
+    </header>
+    <div class="scroll" id="visuals"></div>
+    <div class="controls">
+      <div class="row"><button id="tour">▶ 화면 자동 순회</button><button id="stop-all">■ 소리 모두 끄기</button></div>
+    </div>
+  </aside>
+
+  <main id="mock-chat">
+    <div class="title">연출 쇼케이스 · 가짜 채팅창</div>
+    <div class="narr">급식실 문이 천천히 열렸다. 문틈 사이로 빗물이 흘러 들어오고, 흠뻑 젖은 우산을 접는 손이 보였다.</div>
+    <div class="msg"><div class="who">박시아</div><div class="bubble"><i>얼굴이 살짝 굳으며 작은 목소리로 속삭인다.</i><br>야… 저거 뭐야.</div></div>
+    <div class="msg"><div class="who">낯선 남학생</div><div class="bubble"><i>급식실을 한번 훑어보더니 씩 웃으며 입을 연다.</i><br>여기가 그 일진무리 테이블이라며?</div></div>
+    <div class="msg me"><div class="bubble">*테이블을 쾅 내리쳤다.* 누구야!</div></div>
+    <div class="msg"><div class="who">최하준</div><div class="bubble"><i>표정이 단번에 굳으며 낮게 읊조린다.</i><br>…다른 학교 애들이네.</div></div>
+    <div id="now">사운드를 켜고 오른쪽에서 소리를 눌러 보세요.</div>
+  </main>
+
+  <aside class="panel right">
+    <header>
+      <button class="fold" title="접기/펼치기">⇥</button>
+      <h2>🔊 소리</h2>
+      <div class="sub"><span class="tag file">음원</span> CC0 실제 음원 · <span class="tag synth">합성</span> WebAudio 합성 · <span class="tag fx">액션</span> 채팅창 반응</div>
+      <div class="tabs"><button data-tab="sfx" class="on">효과음</button><button data-tab="bgm">배경음악</button><button data-tab="ambience">환경음</button></div>
+    </header>
+    <div class="scroll" id="sounds"></div>
+    <div class="controls">
+      <button class="unlock" id="unlock">🔇 눌러서 사운드 켜기</button>
+      <label>전체 <input type="range" id="vol" min="0" max="1" step="0.05" value="0.5" /></label>
+      <label>효과음 <input type="range" id="sfxvol" min="0" max="2" step="0.1" value="1" /></label>
+    </div>
+  </aside>
+
+<script>
+  // 익스텐션 밖에서 엔진을 돌리기 위한 최소한의 chrome 흉내
+  globalThis.chrome = {
+    runtime: { id: "showcase", getURL: (p) => "../" + p, sendMessage: () => Promise.resolve({ ok: true }) },
+    storage: { local: { get: async () => ({}), set: async () => {} }, onChanged: { addListener() {} } },
+  };
+</script>
+<script src="../content/safe.js"></script>
+<script src="../content/audio.js"></script>
+<script src="../content/scenery.js"></script>
+<script src="../content/visuals.js"></script>
+<script src="../content/stage.js"></script>
+<script>
+(async () => {
+  const load = (f) => fetch("../" + f).then((r) => r.json());
+  const [catalog, assets] = await Promise.all([load("catalog.json"), load("assets.json")]);
+  const stage = new ZSD.Stage(catalog, assets);
+  stage.visuals.chatSelector = "#mock-chat"; // 흔들림·베기·서리·입자 폭발이 가짜 채팅창을 향하게
+  stage.mount();
+  document.getElementById("zsd-badge").style.display = "none"; // 쇼케이스에선 왼쪽·오른쪽 패널이 대신한다
+
+  const chat = document.getElementById("mock-chat");
+  const now = document.getElementById("now");
+  const files = assets.files;
+  const isFile = (layer, id) => !!files[layer]?.[id];
+  const tag = (layer, id) => (isFile(layer, id) ? `<span class="tag file">음원</span>` : `<span class="tag synth">합성</span>`);
+  const sfxLabels = Object.fromEntries(Object.values(catalog.sfx).flatMap((g) => Object.entries(g.items)));
+
+  // ── 화면 ──
+  const vbox = document.getElementById("visuals");
+  const vids = Object.keys(catalog.visual);
+  document.getElementById("visual-count").textContent = `${vids.length}`;
+  vbox.innerHTML =
+    `<div class="group">✨ 분위기 연출 (장소와 별개로 덧씌움)</div>` +
+    Object.entries(catalog.overlay)
+      .map(([id, d]) => `<button class="item" data-overlay="${id}"><span class="name"><b>${d}</b><span>${id}</span></span></button>`)
+      .join("") +
+    `<div class="group">🖼 장소</div>` +
+    vids
+    .map((id) => `<button class="item" data-visual="${id}"><span class="swatch" style="background:${assets.visual[id].bg}"></span><span class="name"><b>${catalog.visual[id]}</b><span>${id}${assets.visual[id].particles ? " · 입자 " + assets.visual[id].particles : ""}</span></span></button>`)
+    .join("");
+  function setVisual(id) {
+    stage.apply("visual", id, { source: "쇼케이스" });
+    chat.style.backgroundColor = assets.visual[id].tint || "";
+    vbox.querySelectorAll("[data-visual]").forEach((b) => b.classList.toggle("on", b.dataset.visual === id));
+  }
+  vbox.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-visual]");
+    if (b) setVisual(b.dataset.visual);
+    const o = e.target.closest("[data-overlay]");
+    if (o) {
+      stage.apply("overlay", o.dataset.overlay, { source: "쇼케이스" });
+      vbox.querySelectorAll("[data-overlay]").forEach((x) => x.classList.toggle("on", x === o && o.dataset.overlay !== "none"));
+    }
+  });
+  let tourTimer = null;
+  document.getElementById("tour").onclick = (e) => {
+    if (tourTimer) {
+      clearInterval(tourTimer);
+      tourTimer = null;
+      e.target.textContent = "▶ 화면 자동 순회";
+      return;
+    }
+    let i = Math.max(0, vids.indexOf(stage.state.visual));
+    const step = () => {
+      i = (i + 1) % vids.length;
+      setVisual(vids[i]);
+      vbox.querySelector(`[data-visual="${vids[i]}"]`).scrollIntoView({ block: "nearest" });
+    };
+    step();
+    tourTimer = setInterval(step, 4000);
+    e.target.textContent = "■ 순회 멈춤";
+  };
+  setVisual("cafeteria");
+
+  // ── 소리 ──
+  const sbox = document.getElementById("sounds");
+  let tab = "sfx";
+  function renderSounds() {
+    if (tab === "sfx") {
+      sbox.innerHTML = Object.entries(catalog.sfx)
+        .map(([g, { label, items }]) => `<div class="group">${label} · ${Object.keys(items).length}</div>` +
+          Object.entries(items).map(([id, desc]) => {
+            const fx = assets.sfxScreen[id];
+            return `<button class="item" data-sfx="${id}"><span class="name"><b>${desc}</b><span>${id}</span></span>${fx ? `<span class="tag fx" title="${fx}">액션</span>` : ""}${tag("sfx", id)}</button>`;
+          }).join(""))
+        .join("");
+    } else {
+      const cur = stage.state[tab];
+      sbox.innerHTML = Object.entries(catalog[tab])
+        .map(([id, desc]) => `<button class="item ${cur === id ? "on" : ""}" data-loop="${id}"><span class="name"><b>${desc}</b><span>${id}</span></span>${id === "none" ? "" : tag(tab, id)}</button>`)
+        .join("");
+    }
+  }
+  document.querySelectorAll(".tabs button").forEach((b) =>
+    b.addEventListener("click", () => {
+      tab = b.dataset.tab;
+      document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+      renderSounds();
+    })
+  );
+  sbox.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sfx],[data-loop]");
+    if (!b) return;
+    unlock();
+    if (b.dataset.sfx) {
+      const id = b.dataset.sfx;
+      stage.playSfx(id, { source: "쇼케이스" });
+      const fx = assets.sfxScreen[id];
+      now.innerHTML = `🔊 <b>${sfxLabels[id]}</b> · ${isFile("sfx", id) ? "음원" : "합성"}${fx ? ` · 채팅창 액션: ${fx}` : ""}`;
+    } else {
+      const id = b.dataset.loop;
+      const off = stage.state[tab] === id && id !== "none";
+      stage.apply(tab, off ? "none" : id, { source: "쇼케이스" });
+      if (tab === "bgm" && off) stage.audio.setLoop("bgm", null);
+      renderSounds();
+      showNow();
+    }
+  });
+  function showNow() {
+    const s = stage.state;
+    const parts = [];
+    if (s.bgm && s.bgm !== "none") parts.push(`🎵 <b>${catalog.bgm[s.bgm] ?? s.bgm}</b> (${isFile("bgm", s.bgm) ? "음원" : "합성"})`);
+    if (s.ambience && s.ambience !== "none") parts.push(`🌧 <b>${catalog.ambience[s.ambience]}</b> (${isFile("ambience", s.ambience) ? "음원" : "합성"})`);
+    now.innerHTML = parts.join(" · ") || "재생 중인 배경음 없음";
+  }
+  renderSounds();
+
+  // ── 제어 ──
+  const unlockBtn = document.getElementById("unlock");
+  function unlock() {
+    if (stage.audio.ready) return;
+    stage.audio.unlock();
+    unlockBtn.textContent = "🔊 사운드 켜짐";
+    unlockBtn.classList.add("done");
+  }
+  unlockBtn.onclick = unlock;
+  document.getElementById("vol").oninput = (e) => stage.setVolume(+e.target.value);
+  document.getElementById("sfxvol").oninput = (e) => stage.setSfxVolume(+e.target.value);
+  document.getElementById("stop-all").onclick = () => {
+    stage.apply("bgm", "none", { source: "쇼케이스" });
+    stage.apply("ambience", "none", { source: "쇼케이스" });
+    stage.audio.setLoop("bgm", null);
+    renderSounds();
+    showNow();
+  };
+  stage.setVolume(0.5);
+
+  // 패널 접기: 배경을 넓게 보고 싶을 때
+  document.querySelectorAll(".fold").forEach((b) => b.addEventListener("click", () => b.closest(".panel").classList.toggle("folded")));
+})();
+</script>
+</body>
+</html>

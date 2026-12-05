@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<!-- 에셋 갤러리: 배경·BGM·환경음·효과음을 한눈에 보고 들으며 이상한 것을 고른다.
+     python3 -m http.server 8765 (저장소 루트) → http://localhost:8765/tools/gallery.html
+     표시(👎·메모)는 이 브라우저의 localStorage 에 남고, "고른 것 복사"로 한 번에 가져간다. -->
+<html lang="ko"><head><meta charset="utf-8"><title>에셋 갤러리</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0e0e12; color: #e6e6ea; font: 14px/1.45 -apple-system, "Pretendard", sans-serif; }
+  header { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px;
+    background: rgba(14,14,18,.94); border-bottom: 1px solid #26262e; backdrop-filter: blur(6px); }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; }
+  header button, header input, header select { font: inherit; color: inherit; background: #1d1d25; border: 1px solid #33333d; border-radius: 8px; padding: 5px 10px; }
+  header button.on { background: #ffe14d; color: #111; border-color: #ffe14d; font-weight: 700; }
+  header .count { color: #ff8d8d; font-weight: 700; }
+  header .grow { flex: 1; }
+  main { padding: 8px 16px 80px; }
+  h2 { margin: 26px 0 4px; font-size: 18px; }
+  h2 small, h3 small { color: #888; font-weight: 400; font-size: 12px; margin-left: 6px; }
+  h3 { margin: 16px 0 6px; font-size: 14px; color: #bbb; }
+  .grid { display: grid; gap: 10px; }
+  .grid.bg { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .grid.snd { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card { position: relative; background: #17171e; border: 1px solid #26262e; border-radius: 12px; overflow: hidden; }
+  .card.bad { border-color: #ff5a5a; box-shadow: 0 0 0 1px #ff5a5a inset; }
+  .card.ok { border-color: #3ccf7a; }
+  .thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; background: #000; }
+  .thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; cursor: zoom-in; background-size: cover; background-position: center; }
+  .thumb .tag { position: absolute; left: 6px; top: 6px; background: rgba(0,0,0,.65); color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 99px; }
+  .thumb .zsd-scenery { position: absolute; inset: 0; }
+  .meta { padding: 8px 10px 10px; }
+  .meta .ko { font-weight: 700; }
+  .meta .id { color: #888; font: 12px ui-monospace, monospace; }
+  .meta .src { color: #999; font-size: 12px; margin-top: 2px; }
+  .kind { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 99px; margin-left: 4px; vertical-align: 1px; }
+  .kind.photo, .kind.real { background: #1f3d2c; color: #8ef0b4; }
+  .kind.drawn { background: #3a3220; color: #ffd27a; }
+  .kind.synth { background: #3d1f24; color: #ff9aa6; }
+  .row { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .row button { font: inherit; font-size: 13px; color: inherit; background: #23232c; border: 1px solid #383843; border-radius: 8px; padding: 4px 9px; cursor: pointer; }
+  .row button:hover { background: #2d2d38; }
+  .row button.playing { background: #ffe14d; color: #111; border-color: #ffe14d; }
+  .row button.vote.on.bad { background: #ff5a5a; color: #fff; border-color: #ff5a5a; }
+  .row button.vote.on.ok { background: #3ccf7a; color: #062; border-color: #3ccf7a; }
+  .row .bar { flex: 1; min-width: 60px; height: 4px; background: #2a2a33; border-radius: 4px; overflow: hidden; }
+  .row .bar i { display: block; height: 100%; width: 0; background: #ffe14d; }
+  .note { width: 100%; box-sizing: border-box; margin-top: 6px; font: inherit; font-size: 12px; color: inherit; background: #101016; border: 1px solid #2c2c36; border-radius: 6px; padding: 4px 6px; display: none; }
+  .card.bad .note, .note:not(:placeholder-shown) { display: block; }
+  .hide { display: none !important; }
+  .chg { margin-top: 4px; font-size: 12px; color: #7cc7ff; font-weight: 600; }
+  #big { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.92); display: none; cursor: zoom-out; }
+  #big.on { display: block; }
+  #big .img { position: absolute; inset: 4vh 4vw; background: center / contain no-repeat; }
+  #big .img.styled { filter: blur(1.2px) saturate(1.05) brightness(.82); }
+  #big .cap { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #ddd; }
+  #out { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(520px, 90vw); display: none; background: #17171e; border: 1px solid #444; border-radius: 12px; padding: 10px; }
+  #out.on { display: block; }
+  #out textarea { width: 100%; height: 220px; box-sizing: border-box; font: 12px ui-monospace, monospace; color: inherit; background: #0e0e12; border: 1px solid #333; border-radius: 6px; }
+</style></head>
+<body>
+<header>
+  <h1>🎛 에셋 갤러리</h1>
+  <button data-sec="all" class="on">전체</button>
+  <button data-sec="bg">🖼 배경</button>
+  <button data-sec="bgm">🎵 BGM</button>
+  <button data-sec="ambience">🌧 환경음</button>
+  <button data-sec="sfx">🔊 효과음</button>
+  <input id="q" placeholder="검색 (이름·아이디)" size="16">
+  <label><input type="checkbox" id="onlyBad"> 👎만</label>
+  <label><input type="checkbox" id="onlyChanged"> 🔄 바꾼 것만 (12/05 👎 23개)</label>
+  <label><input type="checkbox" id="styled" checked> 실제처럼(흐림·어둡게)</label>
+  <span class="grow"></span>
+  볼륨 <input type="range" id="vol" min="0" max="1" step="0.05" value="0.6" style="width:90px">
+  <button id="stop">⏹ 정지</button>
+  <span>👎 <span class="count" id="nBad">0</span></span>
+  <button id="copy">고른 것 복사</button>
+  <button id="reset">표시 지우기</button>
+</header>
+<main id="main"></main>
+<div id="big"><div class="img"></div><div class="cap"></div></div>
+<div id="out"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>고른 것 (클립보드에 복사됨 · 그대로 붙여 넣어 주세요)</b><button onclick="out.classList.remove('on')">닫기</button></div><textarea readonly></textarea></div>
+<script src="../content/scenery.js"></script>
+<script>
+(async () => {
+  const [assets, catalog] = await Promise.all([fetch("../assets.json").then((r) => r.json()), fetch("../catalog.json").then((r) => r.json())]);
+  const credits = await fetch("../CREDITS.md").then((r) => r.text()).catch(() => "");
+  const css = document.createElement("style"); css.textContent = ZSD.scenery.css; document.head.appendChild(css);
+  const $ = (s, el = document) => el.querySelector(s);
+  const main = $("#main");
+  const KEY = "zsd-gallery-v1";
+  const marks = JSON.parse(localStorage.getItem(KEY) || "{}"); // "sfx:slap" → { v: "bad"|"ok", note }
+  const save = () => { localStorage.setItem(KEY, JSON.stringify(marks)); $("#nBad").textContent = Object.values(marks).filter((m) => m.v === "bad").length; };
+
+  // 출처 한 줄: CREDITS.md 표에서 아이디가 들어간 줄
+  const srcOf = (id) => {
+    const line = credits.split("\n").find((l) => l.startsWith("|") && l.split("|")[1]?.split(",").map((s) => s.trim()).includes(id));
+    if (line) { const c = line.split("|").map((s) => s.trim()); return c.slice(2, -1).filter((x) => !x.startsWith("http")).join(" · "); }
+    const bsb = credits.match(new RegExp(`(^|[ ,])${id} (\\d{4})`));
+    if (bsb) return `BigSoundBank #${bsb[2]} (CC0)`;
+    return "";
+  };
+
+  // 12/05 갤러리 👎 23개를 처리한 것 (CREDITS.md "3차"). 카드에 무엇을 바꿨는지 띄운다
+  const CHANGED = {
+    "ambience:river_stream": "새 녹음 (Brooklet)", "sfx:knock": "4차 고름 A (Knock on door)", "sfx:lock_click": "새 녹음 (열쇠 잠금)",
+    "sfx:sword_draw": "새 녹음 (스릉)", "sfx:gunshot": "새 녹음 (.357 실사격)", "sfx:gun_reload": "4차 고름 B (Pistol Cock)",
+    "sfx:bow_shot": "4차 고름 C (Arrow Flyby)", "sfx:shield_block": "새 녹음", "sfx:explosion": "새 녹음", "sfx:thud": "새 녹음 (쓰러짐)",
+    "sfx:whisper": "5차 고름 B (Woman Whispering)", "sfx:battle_cry": "새 녹음 (남자 고함)", "sfx:kiss": "4차 고름 A (Cartoon Kiss)", "sfx:gulp": "새 녹음 (꼴깍)",
+    "sfx:cat_meow": "4차 고름 B (Cat Meowing)", "sfx:monster_growl": "새 녹음 (목소리 가공)", "sfx:notification": "4차 고름 C (두 음 알림)",
+    "sfx:paper_rustle": "4차 고름 B (Paper)", "sfx:siren": "새 녹음 (경찰차 지나감)",
+    "sfx:door_slam": "3번만 남김", "sfx:magic_cast": "2번만 남김", "sfx:glass_break": "1번 뺌", "sfx:dragon_roar": "1번 뺌",
+  };
+  const changedTag = (key) => (CHANGED[key] ? `<div class="chg">🔄 ${CHANGED[key]}</div>` : "");
+
+  // ── 카드 공통: 👍 👎 메모 ──
+  function voteRow(key, card) {
+    const row = document.createElement("div"); row.className = "row";
+    const note = document.createElement("input"); note.className = "note"; note.placeholder = "뭐가 이상한지 (선택)";
+    const m = marks[key] || {};
+    note.value = m.note || "";
+    const mk = (v, label) => {
+      const b = document.createElement("button"); b.className = `vote ${v}`; b.textContent = label;
+      b.onclick = () => { const cur = marks[key]?.v === v ? null : v; marks[key] = { ...(marks[key] || {}), v: cur }; if (!cur && !marks[key].note) delete marks[key]; paint(); save(); if (cur === "bad") note.focus(); };
+      return b;
+    };
+    const ok = mk("ok", "👍"), bad = mk("bad", "👎");
+    const paint = () => { const v = marks[key]?.v; card.classList.toggle("bad", v === "bad"); card.classList.toggle("ok", v === "ok"); ok.classList.toggle("on", v === "ok"); bad.classList.toggle("on", v === "bad"); card.dataset.bad = v === "bad" ? 1 : ""; };
+    note.oninput = () => { marks[key] = { ...(marks[key] || {}), note: note.value }; save(); };
+    row.append(ok, bad); paint();
+    return [row, note];
+  }
+
+  function section(id, title, sub) {
+    const s = document.createElement("section"); s.dataset.sec = id;
+    s.innerHTML = `<h2>${title}<small>${sub}</small></h2>`;
+    main.appendChild(s); return s;
+  }
+
+  // ── 배경 ──
+  {
+    const s = section("bg", "🖼 배경", `${Object.keys(catalog.visual).length}개 · 사진 칸을 누르면 크게 · 낮/저녁/밤은 사용자의 실제 시각으로 고름`);
+    const g = document.createElement("div"); g.className = "grid bg"; s.appendChild(g);
+    for (const [id, ko] of Object.entries(catalog.visual)) {
+      const v = assets.visual[id] || {};
+      const card = document.createElement("div"); card.className = "card"; card.dataset.q = `${id} ${ko}`;
+      const thumbs = document.createElement("div"); thumbs.className = "thumbs";
+      if (v.image) {
+        for (const [t, path] of Object.entries(v.image)) {
+          const th = document.createElement("div"); th.className = "thumb"; th.style.backgroundImage = `url('../${path}')`;
+          th.innerHTML = `<span class="tag">${{ day: "낮", dusk: "저녁", night: "밤" }[t]}</span>`;
+          th.onclick = () => big(`../${path}`, `${ko} (${id}) · ${t}`);
+          thumbs.appendChild(th);
+        }
+      } else {
+        const th = document.createElement("div"); th.className = "thumb"; th.style.background = v.bg; th.style.cursor = "default";
+        th.innerHTML = ZSD.scenery.render(id);
+        thumbs.appendChild(th);
+      }
+      const kind = v.image ? `<span class="kind photo">사진</span>` : `<span class="kind drawn">코드 그림${v.particles ? " + " + v.particles : ""}</span>`;
+      const meta = document.createElement("div"); meta.className = "meta";
+      meta.innerHTML = `<div class="ko">${ko}${kind}</div><div class="id">visual:${id}</div>`;
+      const [row, note] = voteRow(`visual:${id}`, card);
+      meta.append(row, note);
+      card.append(thumbs, meta); g.appendChild(card);
+    }
+  }
+
+  // ── 소리 ──
+  const BUST = Date.now(); // 같은 이름으로 바꾼 파일을 브라우저가 옛것(캐시)으로 틀지 않게
+  let current = null; // { audio, btn, bar, raf }
+  function stop() {
+    if (!current) return;
+    current.audio.pause(); current.btn.classList.remove("playing"); cancelAnimationFrame(current.raf); current.bar.style.width = "0";
+    current = null;
+  }
+  function play(src, btn, bar, { at = 0 } = {}) {
+    const same = current?.btn === btn; stop(); if (same) return;
+    const a = new Audio(`${src}?v=${BUST}`); a.volume = +$("#vol").value;
+    a.addEventListener("loadedmetadata", () => { if (at < 0) a.currentTime = Math.max(0, a.duration + at); });
+    a.play(); btn.classList.add("playing");
+    const tick = () => { bar.style.width = `${(a.currentTime / (a.duration || 1)) * 100}%`; current && (current.raf = requestAnimationFrame(tick)); };
+    current = { audio: a, btn, bar, raf: requestAnimationFrame(tick) };
+    a.onended = () => {
+      // 루프 이음매 확인: 끝에서 처음으로 이어 붙여 4초 더 들려준다
+      if (at < 0 && current?.audio === a) { a.currentTime = 0; a.play(); setTimeout(() => current?.audio === a && stop(), 4000); return; }
+      current?.audio === a && stop();
+    };
+  }
+  $("#stop").onclick = stop;
+  $("#vol").oninput = () => current && (current.audio.volume = +$("#vol").value);
+
+  function soundCard(layer, id, ko, g) {
+    const f = assets.files[layer]?.[id];
+    const files = f ? (Array.isArray(f) ? f : [f]) : [];
+    const card = document.createElement("div"); card.className = "card"; card.dataset.q = `${id} ${ko}`;
+    if (CHANGED[`${layer}:${id}`]) card.dataset.changed = 1;
+    const real = files.length > 0;
+    const screen = layer === "sfx" && assets.sfxScreen[id] ? ` · 화면: ${assets.sfxScreen[id]}` : "";
+    const meta = document.createElement("div"); meta.className = "meta";
+    meta.innerHTML = `<div class="ko">${ko}<span class="kind ${real ? "real" : "synth"}">${real ? "실제 음원" + (files.length > 1 ? ` ×${files.length}` : "") : "합성음"}</span></div>
+      <div class="id">${layer}:${id}${screen}</div><div class="src">${srcOf(id)}</div>${changedTag(`${layer}:${id}`)}`;
+    const pr = document.createElement("div"); pr.className = "row";
+    const bar = document.createElement("div"); bar.className = "bar"; bar.innerHTML = "<i></i>";
+    files.forEach((p, i) => {
+      const b = document.createElement("button"); b.textContent = files.length > 1 ? `▶ ${i + 1}` : "▶ 듣기";
+      b.onclick = () => play(`../${p}`, b, bar.firstChild); pr.appendChild(b);
+    });
+    if (real && layer !== "sfx") {
+      const b = document.createElement("button"); b.textContent = "↻ 이음매"; b.title = "끝 6초 → 처음으로 넘어가는 부분 (반복될 때 끊기는지)";
+      b.onclick = () => play(`../${files[0]}`, b, bar.firstChild, { at: -6 }); pr.appendChild(b);
+    }
+    if (!real) pr.insertAdjacentHTML("beforeend", `<span style="color:#888;font-size:12px">익스텐션 안에서만 합성</span>`);
+    pr.appendChild(bar);
+    const [row, note] = voteRow(`${layer}:${id}`, card);
+    meta.append(pr, row, note); card.appendChild(meta); g.appendChild(card);
+  }
+
+  for (const [layer, title] of [["bgm", "🎵 BGM"], ["ambience", "🌧 환경음"]]) {
+    const ids = Object.entries(catalog[layer]).filter(([id]) => id !== "none");
+    const s = section(layer, title, `${ids.length}개 · "이음매"는 반복될 때 끊기는지 듣는 버튼`);
+    const g = document.createElement("div"); g.className = "grid snd"; s.appendChild(g);
+    for (const [id, ko] of ids) soundCard(layer, id, ko, g);
+  }
+  {
+    const n = Object.values(catalog.sfx).reduce((a, c) => a + Object.keys(c.items).length, 0);
+    const s = section("sfx", "🔊 효과음", `${n}개 · 여러 개면 매번 무작위로 하나`);
+    for (const [, cat] of Object.entries(catalog.sfx)) {
+      s.insertAdjacentHTML("beforeend", `<h3>${cat.label}<small>${Object.keys(cat.items).length}</small></h3>`);
+      const g = document.createElement("div"); g.className = "grid snd"; s.appendChild(g);
+      for (const [id, ko] of Object.entries(cat.items)) soundCard("sfx", id, ko, g);
+    }
+  }
+
+  // ── 후보 비교: tools/cand/cand.json (지금 소리 vs 후보 A·B·C 중 하나 고르기) ──
+  const cand = await fetch("cand/cand.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (cand) {
+    const sec = document.createElement("section"); sec.dataset.sec = "cand";
+    sec.innerHTML = `<h2>🆚 후보 비교<small>${Object.keys(cand).length}개 · 지금 소리와 후보들을 들어 보고 "이걸로"를 고르면 "고른 것 복사"에 같이 들어갑니다</small></h2>`;
+    const g = document.createElement("div"); g.className = "grid snd"; sec.appendChild(g);
+    main.prepend(sec);
+    const label = Object.assign({}, catalog.ambience, ...Object.values(catalog.sfx).map((c) => c.items));
+    for (const [id, vs] of Object.entries(cand)) {
+      const layer = id === "river_stream" ? "ambience" : "sfx";
+      const cur = [assets.files[layer]?.[id]].flat().filter(Boolean)[0];
+      const card = document.createElement("div"); card.className = "card"; card.dataset.q = `${id} ${label[id] || ""}`; card.dataset.changed = 1;
+      const meta = document.createElement("div"); meta.className = "meta";
+      meta.innerHTML = `<div class="ko">${label[id] || id}</div><div class="id">${layer}:${id}</div>`;
+      const bar = document.createElement("div"); bar.className = "bar"; bar.innerHTML = "<i></i>";
+      const key = `pick:${layer}:${id}`;
+      const rows = [["지금", cur, "현재 파일"], ...Object.entries(vs).map(([v, x]) => [v, x.file, x.src])];
+      for (const [v, file, src] of rows) {
+        const r = document.createElement("div"); r.className = "row";
+        const b = document.createElement("button"); b.textContent = `▶ ${v}`; b.onclick = () => play(`../${file}`, b, bar.firstChild);
+        const pick = document.createElement("button"); pick.className = "vote ok"; pick.textContent = "이걸로";
+        const paint = () => pick.classList.toggle("on", marks[key]?.choice === v);
+        pick.onclick = () => { marks[key] = marks[key]?.choice === v ? undefined : { v: "pick", choice: v }; if (!marks[key]) delete marks[key]; save(); card.querySelectorAll(".vote.ok").forEach((x) => x._paint()); };
+        pick._paint = paint; paint();
+        r.append(b, pick, Object.assign(document.createElement("span"), { textContent: src, style: "font-size:11px;color:#999" }));
+        meta.appendChild(r);
+      }
+      meta.appendChild(bar);
+      card.appendChild(meta); g.appendChild(card);
+    }
+    const nav = document.querySelector('header [data-sec="bg"]');
+    nav.insertAdjacentHTML("beforebegin", '<button data-sec="cand">🆚 후보</button>');
+  }
+
+  // ── 크게 보기 ──
+  function big(url, cap) { const b = $("#big"); $(".img", b).style.backgroundImage = `url('${url}')`; $(".img", b).classList.toggle("styled", $("#styled").checked); $(".cap", b).textContent = cap; b.classList.add("on"); }
+  $("#big").onclick = () => $("#big").classList.remove("on");
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { $("#big").classList.remove("on"); stop(); } });
+
+  // ── 거르기 ──
+  let sec = "all";
+  const apply = () => {
+    const q = $("#q").value.trim().toLowerCase(), onlyBad = $("#onlyBad").checked;
+    document.querySelectorAll("section").forEach((s) => s.classList.toggle("hide", sec !== "all" && s.dataset.sec !== sec));
+    document.querySelectorAll(".card").forEach((c) => c.classList.toggle("hide", (q && !c.dataset.q.toLowerCase().includes(q)) || (onlyBad && !c.dataset.bad) || ($("#onlyChanged").checked && !c.dataset.changed)));
+    document.querySelectorAll("section").forEach((x) => $("#onlyChanged").checked && !x.querySelector(".card[data-changed]") && x.classList.add("hide"));
+    document.querySelectorAll("section h3").forEach((h) => { const g = h.nextElementSibling; h.classList.toggle("hide", !!g && ![...g.children].some((c) => !c.classList.contains("hide"))); });
+    document.querySelectorAll(".thumb").forEach((t) => (t.style.filter = $("#styled").checked && t.style.backgroundImage ? "blur(.6px) saturate(1.05) brightness(.82)" : ""));
+  };
+  document.querySelectorAll("header [data-sec]").forEach((b) => (b.onclick = () => { sec = b.dataset.sec; document.querySelectorAll("header [data-sec]").forEach((x) => x.classList.toggle("on", x === b)); apply(); }));
+  $("#q").oninput = apply; $("#onlyBad").onchange = apply; $("#onlyChanged").onchange = apply; $("#styled").onchange = apply;
+  document.addEventListener("click", (e) => e.target.closest(".vote") && $("#onlyBad").checked && setTimeout(apply));
+
+  // ── 내보내기 ──
+  $("#copy").onclick = async () => {
+    const bad = Object.entries(marks).filter(([, m]) => m.v === "bad");
+    const picks = Object.entries(marks).filter(([k, m]) => m.v === "pick" && cand?.[k.split(":")[2]]) /* 지금 후보에 있는 것만 (지난 차수에 고른 건 이미 반영됨) */.map(([k, m]) => `- ${k.slice(5)} → ${m.choice}`);
+    const text = bad.length ? `이상한 에셋 ${bad.length}개:\n` + bad.map(([k, m]) => `- ${k}${m.note ? ` — ${m.note}` : ""}`).join("\n") : "👎 표시한 것이 없습니다";
+    const all = (picks.length ? `후보 고른 것 ${picks.length}개:\n${picks.join("\n")}\n\n` : "") + text;
+    $("#out textarea").value = all; $("#out").classList.add("on");
+    try { await navigator.clipboard.writeText(all); } catch {}
+  };
+  $("#reset").onclick = () => { if (!Object.keys(marks).length) return; for (const k of Object.keys(marks)) delete marks[k]; save(); location.reload(); };
+  save(); apply();
+})();
+</script></body></html>

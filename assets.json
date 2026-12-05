@@ -1,0 +1,1182 @@
+{
+  "//": "catalog.json 의 ID 마다 실제로 무엇을 틀고 보여 줄지. files 에 음원 경로가 있으면 그걸 쓰고, 없으면 synth(임시 합성음)를 쓴다. fallback 은 비슷한 다른 ID.",
+  "files": {
+    "//": "실제 음원 (CC0, CREDITS.md). 배열이면 재생할 때마다 무작위로 하나. 없는 id 는 합성음.",
+    "gain": {
+      "bgm": 0.6,
+      "ambience": 0.8,
+      "sfx": 0.35
+    },
+    "bgm": {
+      "battle": "assets/bgm/battle.ogg",
+      "night_calm": "assets/bgm/night_calm.ogg",
+      "romance_sweet": "assets/bgm/romance_sweet.ogg",
+      "sad": "assets/bgm/sad.ogg",
+      "horror": "assets/bgm/horror.ogg",
+      "mystery": "assets/bgm/mystery.ogg",
+      "dungeon": "assets/bgm/dungeon.ogg",
+      "peaceful": "assets/bgm/peaceful.ogg",
+      "comic": "assets/bgm/comic.ogg",
+      "cafe_jazz": "assets/bgm/cafe_jazz.ogg",
+      "school_life": "assets/bgm/school_life.ogg",
+      "noir": "assets/bgm/noir.ogg",
+      "idol_pop": "assets/bgm/idol_pop.ogg",
+      "ballad": "assets/bgm/ballad.ogg",
+      "festival": "assets/bgm/festival.ogg",
+      "adventure": "assets/bgm/adventure.ogg",
+      "mystic": "assets/bgm/mystic.ogg",
+      "epic": "assets/bgm/epic.ogg",
+      "royal_court": "assets/bgm/royal_court.ogg",
+      "sacred": "assets/bgm/sacred.ogg",
+      "boss_battle": "assets/bgm/boss_battle.ogg",
+      "chase": "assets/bgm/chase.ogg",
+      "suspense": "assets/bgm/suspense.ogg",
+      "villain": "assets/bgm/villain.ogg",
+      "romance_tense": "assets/bgm/romance_tense.ogg",
+      "farewell": "assets/bgm/farewell.ogg",
+      "nostalgic": "assets/bgm/nostalgic.ogg",
+      "despair": "assets/bgm/despair.ogg",
+      "victory": "assets/bgm/victory.ogg"
+    },
+    "ambience": {
+      "rain_heavy": "assets/ambience/rain_heavy.ogg",
+      "rain_light": "assets/ambience/rain_light.ogg",
+      "thunderstorm": "assets/ambience/thunderstorm.ogg",
+      "crowd_hall": "assets/ambience/crowd_hall.ogg",
+      "forest_day": "assets/ambience/forest_day.ogg",
+      "fireplace": "assets/ambience/fireplace.ogg",
+      "river_stream": "assets/ambience/river_stream.ogg",
+      "wind": "assets/ambience/wind.ogg",
+      "blizzard": "assets/ambience/blizzard.ogg",
+      "night_insects": "assets/ambience/night_insects.ogg",
+      "ocean_waves": "assets/ambience/ocean_waves.ogg",
+      "city_street": "assets/ambience/city_street.ogg",
+      "classroom": "assets/ambience/classroom.ogg",
+      "cafe_chatter": "assets/ambience/cafe_chatter.ogg",
+      "tavern": "assets/ambience/tavern.ogg",
+      "cave_drip": "assets/ambience/cave_drip.ogg",
+      "battlefield": "assets/ambience/battlefield.ogg",
+      "festival_crowd": "assets/ambience/festival_crowd.ogg",
+      "train_ride": "assets/ambience/train_ride.ogg",
+      "library_quiet": "assets/ambience/library_quiet.ogg",
+      "castle_echo": "assets/ambience/castle_echo.ogg"
+    },
+    "sfx": {
+      "door_open": [
+        "assets/sfx/door_open_1.ogg",
+        "assets/sfx/door_open_2.ogg"
+      ],
+      "door_slam": "assets/sfx/door_slam_3.ogg",
+      "door_creak": [
+        "assets/sfx/door_creak_1.ogg",
+        "assets/sfx/door_creak_2.ogg",
+        "assets/sfx/door_creak_3.ogg"
+      ],
+      "lock_click": "assets/sfx/lock_click.ogg",
+      "sword_draw": "assets/sfx/sword_draw.ogg",
+      "sword_clash": [
+        "assets/sfx/sword_clash_1.ogg",
+        "assets/sfx/sword_clash_2.ogg",
+        "assets/sfx/sword_clash_3.ogg",
+        "assets/sfx/sword_clash_4.ogg"
+      ],
+      "sword_slash": [
+        "assets/sfx/sword_slash_1.ogg",
+        "assets/sfx/sword_slash_2.ogg",
+        "assets/sfx/sword_slash_3.ogg",
+        "assets/sfx/sword_slash_4.ogg"
+      ],
+      "gunshot": "assets/sfx/gunshot.ogg",
+      "shield_block": "assets/sfx/shield_block.ogg",
+      "fire_spell": [
+        "assets/sfx/fire_spell_1.ogg",
+        "assets/sfx/fire_spell_2.ogg",
+        "assets/sfx/fire_spell_3.ogg",
+        "assets/sfx/fire_spell_4.ogg"
+      ],
+      "magic_cast": "assets/sfx/magic_cast_2.ogg",
+      "punch": [
+        "assets/sfx/punch_1.ogg",
+        "assets/sfx/punch_2.ogg",
+        "assets/sfx/punch_3.ogg",
+        "assets/sfx/punch_4.ogg"
+      ],
+      "explosion": "assets/sfx/explosion.ogg",
+      "glass_break": [
+        "assets/sfx/glass_break_2.ogg",
+        "assets/sfx/glass_break_3.ogg",
+        "assets/sfx/glass_break_4.ogg"
+      ],
+      "crash": [
+        "assets/sfx/crash_1.ogg",
+        "assets/sfx/crash_2.ogg",
+        "assets/sfx/crash_3.ogg",
+        "assets/sfx/crash_4.ogg"
+      ],
+      "thud": "assets/sfx/thud.ogg",
+      "cloth_rustle": [
+        "assets/sfx/cloth_rustle_1.ogg",
+        "assets/sfx/cloth_rustle_2.ogg",
+        "assets/sfx/cloth_rustle_3.ogg",
+        "assets/sfx/cloth_rustle_4.ogg"
+      ],
+      "thunder": "assets/sfx/thunder_1.ogg",
+      "dragon_roar": [
+        "assets/sfx/dragon_roar_2.ogg",
+        "assets/sfx/dragon_roar_3.ogg"
+      ],
+      "monster_growl": "assets/sfx/monster_growl.ogg",
+      "water_splash": [
+        "assets/sfx/water_splash_1.ogg",
+        "assets/sfx/water_splash_2.ogg"
+      ],
+      "bird_chirp": [
+        "assets/sfx/bird_chirp_1.ogg",
+        "assets/sfx/bird_chirp_2.ogg",
+        "assets/sfx/bird_chirp_3.ogg",
+        "assets/sfx/bird_chirp_4.ogg"
+      ],
+      "paper_rustle": "assets/sfx/paper_rustle.ogg",
+      "book_close": "assets/sfx/book_close_1.ogg",
+      "cup_clink": [
+        "assets/sfx/cup_clink_1.ogg",
+        "assets/sfx/cup_clink_2.ogg"
+      ],
+      "keys_jingle": [
+        "assets/sfx/keys_jingle_1.ogg",
+        "assets/sfx/keys_jingle_2.ogg",
+        "assets/sfx/keys_jingle_3.ogg",
+        "assets/sfx/keys_jingle_4.ogg"
+      ],
+      "coin": [
+        "assets/sfx/coin_1.ogg",
+        "assets/sfx/coin_2.ogg",
+        "assets/sfx/coin_3.ogg",
+        "assets/sfx/coin_4.ogg"
+      ],
+      "church_bell": [
+        "assets/sfx/church_bell_1.ogg",
+        "assets/sfx/church_bell_2.ogg"
+      ],
+      "knock": "assets/sfx/knock.ogg",
+      "steps_walk": "assets/sfx/steps_walk.ogg",
+      "steps_run": "assets/sfx/steps_run.ogg",
+      "steps_approach": "assets/sfx/steps_approach.ogg",
+      "steps_armor": "assets/sfx/steps_armor.ogg",
+      "laugh": [
+        "assets/sfx/laugh_1.ogg",
+        "assets/sfx/laugh_2.ogg",
+        "assets/sfx/laugh_3.ogg"
+      ],
+      "giggle": "assets/sfx/giggle_1.ogg",
+      "evil_laugh": [
+        "assets/sfx/evil_laugh_1.ogg",
+        "assets/sfx/evil_laugh_2.ogg"
+      ],
+      "scream": [
+        "assets/sfx/scream_1.ogg",
+        "assets/sfx/scream_2.ogg"
+      ],
+      "cough": "assets/sfx/cough_1.ogg",
+      "applause": "assets/sfx/applause_1.ogg",
+      "pain_grunt": [
+        "assets/sfx/pain_grunt_1.ogg",
+        "assets/sfx/pain_grunt_2.ogg",
+        "assets/sfx/pain_grunt_3.ogg",
+        "assets/sfx/pain_grunt_4.ogg",
+        "assets/sfx/pain_grunt_5.ogg",
+        "assets/sfx/pain_grunt_6.ogg"
+      ],
+      "battle_cry": "assets/sfx/battle_cry.ogg",
+      "whisper": "assets/sfx/whisper.ogg",
+      "gun_reload": "assets/sfx/gun_reload.ogg",
+      "steps_heels": "assets/sfx/steps_heels.ogg",
+      "bow_shot": "assets/sfx/bow_shot.ogg",
+      "lightning_spell": "assets/sfx/lightning_spell.ogg",
+      "magic_shimmer": "assets/sfx/magic_shimmer.ogg",
+      "slap": "assets/sfx/slap.ogg",
+      "body_fall": "assets/sfx/body_fall.ogg",
+      "sigh": "assets/sfx/sigh.ogg",
+      "gasp": "assets/sfx/gasp.ogg",
+      "cheer": "assets/sfx/cheer.ogg",
+      "clear_throat": "assets/sfx/clear_throat.ogg",
+      "crowd_murmur": "assets/sfx/crowd_murmur.ogg",
+      "heartbeat": "assets/sfx/heartbeat.ogg",
+      "heartbeat_fast": "assets/sfx/heartbeat_fast.ogg",
+      "kiss": "assets/sfx/kiss.ogg",
+      "gulp": "assets/sfx/gulp.ogg",
+      "finger_snap": "assets/sfx/finger_snap.ogg",
+      "wind_gust": "assets/sfx/wind_gust.ogg",
+      "crow": "assets/sfx/crow.ogg",
+      "dog_bark": "assets/sfx/dog_bark.ogg",
+      "cat_meow": "assets/sfx/cat_meow.ogg",
+      "horse_neigh": "assets/sfx/horse_neigh.ogg",
+      "phone_ring": "assets/sfx/phone_ring.ogg",
+      "phone_vibrate": "assets/sfx/phone_vibrate.ogg",
+      "notification": "assets/sfx/notification.ogg",
+      "school_bell": "assets/sfx/school_bell.ogg",
+      "clock_tick": "assets/sfx/clock_tick.ogg",
+      "clock_chime": "assets/sfx/clock_chime.ogg",
+      "pour_drink": "assets/sfx/pour_drink.ogg",
+      "chair_scrape": "assets/sfx/chair_scrape.ogg",
+      "camera_shutter": "assets/sfx/camera_shutter.ogg",
+      "typing": "assets/sfx/typing.ogg",
+      "car_engine": "assets/sfx/car_engine.ogg",
+      "car_brake": "assets/sfx/car_brake.ogg",
+      "train": "assets/sfx/train.ogg",
+      "horse_gallop": "assets/sfx/horse_gallop.ogg",
+      "siren": "assets/sfx/siren.ogg",
+      "carriage": "assets/sfx/carriage.ogg",
+      "wolf_howl": "assets/sfx/wolf_howl.ogg",
+      "sob": "assets/sfx/sob.ogg",
+      "summon": "assets/sfx/summon.ogg",
+      "teleport": "assets/sfx/teleport.ogg",
+      "barrier": "assets/sfx/barrier.ogg",
+      "heal": "assets/sfx/heal.ogg",
+      "ice_spell": "assets/sfx/ice_spell.ogg"
+    }
+  },
+  "bgm": {
+    "peaceful": {
+      "chord": [
+        261.63,
+        329.63,
+        392.0
+      ],
+      "wave": "sine",
+      "arp": 70
+    },
+    "school_life": {
+      "chord": [
+        293.66,
+        369.99,
+        440.0
+      ],
+      "wave": "triangle",
+      "arp": 120
+    },
+    "cafe_jazz": {
+      "chord": [
+        174.61,
+        220.0,
+        261.63,
+        329.63
+      ],
+      "wave": "triangle",
+      "arp": 90
+    },
+    "festival": {
+      "chord": [
+        293.66,
+        369.99,
+        440.0,
+        587.33
+      ],
+      "wave": "triangle",
+      "arp": 140
+    },
+    "adventure": {
+      "chord": [
+        196.0,
+        293.66,
+        392.0,
+        493.88
+      ],
+      "wave": "sawtooth",
+      "arp": 110,
+      "gain": 0.5
+    },
+    "mystic": {
+      "chord": [
+        220.0,
+        329.63,
+        493.88,
+        659.25
+      ],
+      "wave": "sine",
+      "shimmer": true
+    },
+    "epic": {
+      "chord": [
+        130.81,
+        196.0,
+        261.63,
+        329.63
+      ],
+      "wave": "sawtooth",
+      "gain": 0.5
+    },
+    "royal_court": {
+      "chord": [
+        261.63,
+        329.63,
+        392.0,
+        523.25
+      ],
+      "wave": "triangle",
+      "arp": 96
+    },
+    "sacred": {
+      "chord": [
+        261.63,
+        392.0,
+        523.25,
+        783.99
+      ],
+      "wave": "sine",
+      "shimmer": true
+    },
+    "battle": {
+      "chord": [
+        110.0,
+        164.81,
+        220.0
+      ],
+      "wave": "sawtooth",
+      "arp": 160,
+      "gain": 0.5
+    },
+    "boss_battle": {
+      "chord": [
+        87.31,
+        110.0,
+        116.54,
+        174.61
+      ],
+      "wave": "sawtooth",
+      "arp": 176,
+      "gain": 0.55
+    },
+    "chase": {
+      "chord": [
+        110.0,
+        130.81,
+        164.81
+      ],
+      "wave": "sawtooth",
+      "arp": 190,
+      "gain": 0.5
+    },
+    "suspense": {
+      "chord": [
+        110.0,
+        116.54,
+        164.81
+      ],
+      "wave": "triangle",
+      "tremolo": 5
+    },
+    "horror": {
+      "chord": [
+        98.0,
+        103.83,
+        138.59
+      ],
+      "wave": "sawtooth",
+      "tremolo": 7,
+      "gain": 0.45
+    },
+    "mystery": {
+      "chord": [
+        146.83,
+        174.61,
+        220.0
+      ],
+      "wave": "triangle",
+      "arp": 60
+    },
+    "villain": {
+      "chord": [
+        73.42,
+        110.0,
+        155.56
+      ],
+      "wave": "sawtooth",
+      "tremolo": 3,
+      "gain": 0.5
+    },
+    "romance_sweet": {
+      "chord": [
+        261.63,
+        329.63,
+        392.0,
+        493.88
+      ],
+      "wave": "sine",
+      "arp": 72
+    },
+    "romance_tense": {
+      "chord": [
+        246.94,
+        311.13,
+        369.99,
+        466.16
+      ],
+      "wave": "sine",
+      "tremolo": 2
+    },
+    "sad": {
+      "chord": [
+        220.0,
+        261.63,
+        329.63
+      ],
+      "wave": "sine",
+      "arp": 52
+    },
+    "farewell": {
+      "chord": [
+        196.0,
+        233.08,
+        293.66,
+        349.23
+      ],
+      "wave": "sine"
+    },
+    "nostalgic": {
+      "chord": [
+        174.61,
+        220.0,
+        261.63,
+        329.63
+      ],
+      "wave": "sine",
+      "arp": 60
+    },
+    "despair": {
+      "chord": [
+        110.0,
+        130.81,
+        155.56
+      ],
+      "wave": "triangle"
+    },
+    "night_calm": {
+      "chord": [
+        146.83,
+        220.0,
+        293.66
+      ],
+      "wave": "sine"
+    },
+    "comic": {
+      "chord": [
+        392.0,
+        493.88,
+        587.33
+      ],
+      "wave": "square",
+      "arp": 168,
+      "gain": 0.35
+    },
+    "victory": {
+      "chord": [
+        261.63,
+        329.63,
+        392.0,
+        523.25
+      ],
+      "wave": "sawtooth",
+      "arp": 140,
+      "gain": 0.5
+    },
+    "dungeon": {
+      "chord": [
+        98.0,
+        146.83,
+        196.0
+      ],
+      "wave": "triangle",
+      "tremolo": 1.5
+    },
+    "noir": {
+      "chord": [
+        110,
+        164.8,
+        196,
+        233.1
+      ],
+      "wave": "triangle",
+      "tremolo": 4,
+      "gain": 0.9
+    },
+    "idol_pop": {
+      "chord": [
+        261.6,
+        329.6,
+        392,
+        523.3
+      ],
+      "wave": "sine",
+      "arp": 110,
+      "gain": 0.9
+    },
+    "ballad": {
+      "chord": [
+        220,
+        277.2,
+        329.6,
+        440
+      ],
+      "wave": "sine",
+      "gain": 0.9
+    }
+  },
+  "ambience": {
+    "none": [],
+    "rain_light": [
+      {
+        "noise": "white",
+        "filter": "highpass",
+        "freq": 2500,
+        "gain": 0.05
+      }
+    ],
+    "rain_heavy": [
+      {
+        "noise": "white",
+        "filter": "bandpass",
+        "freq": 1400,
+        "q": 0.5,
+        "gain": 0.14
+      }
+    ],
+    "thunderstorm": [
+      {
+        "noise": "white",
+        "filter": "bandpass",
+        "freq": 1400,
+        "q": 0.5,
+        "gain": 0.14
+      },
+      {
+        "noise": "brown",
+        "filter": "lowpass",
+        "freq": 120,
+        "gain": 0.12,
+        "lfo": 0.08
+      }
+    ],
+    "wind": [
+      {
+        "noise": "pink",
+        "filter": "bandpass",
+        "freq": 500,
+        "q": 1.2,
+        "gain": 0.1,
+        "sweep": 0.15
+      }
+    ],
+    "blizzard": [
+      {
+        "noise": "pink",
+        "filter": "bandpass",
+        "freq": 900,
+        "q": 0.8,
+        "gain": 0.14,
+        "sweep": 0.25
+      }
+    ],
+    "forest_day": [
+      {
+        "noise": "pink",
+        "filter": "lowpass",
+        "freq": 1500,
+        "gain": 0.02
+      },
+      {
+        "plinks": [
+          2400,
+          4200
+        ],
+        "rate": 1.4,
+        "decay": 0.08,
+        "gain": 0.04,
+        "chirp": true
+      }
+    ],
+    "night_insects": [
+      {
+        "plinks": [
+          4200,
+          5200
+        ],
+        "rate": 7,
+        "decay": 0.04,
+        "gain": 0.025
+      }
+    ],
+    "ocean_waves": [
+      {
+        "noise": "brown",
+        "filter": "lowpass",
+        "freq": 700,
+        "gain": 0.16,
+        "lfo": 0.11
+      }
+    ],
+    "river_stream": [
+      {
+        "noise": "white",
+        "filter": "bandpass",
+        "freq": 2600,
+        "q": 0.8,
+        "gain": 0.05
+      }
+    ],
+    "city_street": [
+      {
+        "noise": "brown",
+        "filter": "lowpass",
+        "freq": 300,
+        "gain": 0.08
+      },
+      {
+        "noise": "pink",
+        "filter": "bandpass",
+        "freq": 1000,
+        "q": 0.7,
+        "gain": 0.02
+      }
+    ],
+    "crowd_hall": [
+      {
+        "noise": "pink",
+        "filter": "bandpass",
+        "freq": 650,
+        "q": 0.7,
+        "gain": 0.07,
+        "lfo": 0.3
+      }
+    ],
+    "classroom": [
+      {
+        "noise": "pink",
+        "filter": "bandpass",
+        "freq": 700,
+        "q": 0.7,
+        "gain": 0.04,
+        "lfo": 0.4
+      }
+    ],
+    "cafe_chatter": [
+      {
+        "noise": "pink",
+        "filter": "bandpass",
+        "freq": 800,
+        "q": 0.7,
+        "gain": 0.05,
+        "lfo": 0.25
+      },
+      {
+        "plinks": [
+          2800,
+          3600
+        ],
+        "rate": 0.3,
+        "decay": 0.25,
+        "gain": 0.03
+      }
+    ],
+    "tavern": [
+      {
+        "noise": "pink",
+        "filter": "bandpass",
+        "freq": 600,
+        "q": 0.6,
+        "gain": 0.09,
+        "lfo": 0.4
+      },
+      {
+        "plinks": [
+          2600,
+          3400
+        ],
+        "rate": 0.6,
+        "decay": 0.2,
+        "gain": 0.03
+      }
+    ],
+    "fireplace": [
+      {
+        "noise": "brown",
+        "filter": "lowpass",
+        "freq": 400,
+        "gain": 0.08
+      },
+      {
+        "crackle": 9,
+        "gain": 0.05
+      }
+    ],
+    "cave_drip": [
+      {
+        "noise": "brown",
+        "filter": "lowpass",
+        "freq": 150,
+        "gain": 0.03
+      },
+      {
+        "plinks": [
+          900,
+          1700
+        ],
+        "rate": 0.7,
+        "decay": 0.35,
+        "gain": 0.07,
+        "chirp": true
+      }
+    ],
+    "battlefield": [
+      {
+        "noise": "pink",
+        "filter": "bandpass",
+        "freq": 500,
+        "q": 0.5,
+        "gain": 0.1,
+        "lfo": 0.5
+      },
+      {
+        "noise": "brown",
+        "filter": "lowpass",
+        "freq": 180,
+        "gain": 0.1,
+        "lfo": 0.2
+      }
+    ],
+    "festival_crowd": [
+      {
+        "noise": "pink",
+        "filter": "bandpass",
+        "freq": 900,
+        "q": 0.6,
+        "gain": 0.1,
+        "lfo": 0.5
+      }
+    ],
+    "train_ride": [
+      {
+        "noise": "brown",
+        "filter": "lowpass",
+        "freq": 220,
+        "gain": 0.1
+      },
+      {
+        "plinks": [
+          55,
+          70
+        ],
+        "rate": 1.8,
+        "decay": 0.15,
+        "gain": 0.2
+      }
+    ],
+    "library_quiet": [
+      {
+        "noise": "pink",
+        "filter": "lowpass",
+        "freq": 300,
+        "gain": 0.012
+      }
+    ],
+    "castle_echo": [
+      {
+        "noise": "brown",
+        "filter": "lowpass",
+        "freq": 200,
+        "gain": 0.035,
+        "lfo": 0.05
+      }
+    ]
+  },
+  "visual": {
+    "day_clear": {
+      "bg": "radial-gradient(ellipse at top, #4a6fa5 0%, #24364f 60%, #121a26 100%)",
+      "tint": "rgba(14,22,36,.74)",
+      "image": {
+        "day": "assets/bg/day_clear_day.webp",
+        "dusk": "assets/bg/day_clear_dusk.webp",
+        "night": "assets/bg/day_clear_night.webp"
+      }
+    },
+    "sunset": {
+      "bg": "linear-gradient(180deg, #c8684a 0%, #8a2f4e 45%, #24152f 100%)",
+      "tint": "rgba(36,16,24,.72)",
+      "particles": "motes",
+      "image": {
+        "dusk": "assets/bg/sunset_dusk.webp"
+      }
+    },
+    "night_stars": {
+      "bg": "radial-gradient(ellipse at top, #1c2a55 0%, #0b1026 55%, #05060d 100%)",
+      "tint": "rgba(8,12,30,.74)",
+      "particles": "stars",
+      "image": {
+        "night": "assets/bg/night_stars_night.webp"
+      }
+    },
+    "rain": {
+      "bg": "linear-gradient(180deg, #2b3440 0%, #1a2028 60%, #0f1317 100%)",
+      "tint": "rgba(16,22,30,.72)",
+      "particles": "rain",
+      "image": {
+        "day": "assets/bg/rain_day.webp",
+        "dusk": "assets/bg/rain_dusk.webp",
+        "night": "assets/bg/rain_night.webp"
+      }
+    },
+    "snow": {
+      "bg": "linear-gradient(180deg, #4a5566 0%, #2a3140 60%, #161a22 100%)",
+      "tint": "rgba(22,28,38,.72)",
+      "particles": "snow",
+      "image": {
+        "day": "assets/bg/snow_day.webp"
+      }
+    },
+    "fog": {
+      "bg": "linear-gradient(180deg, #3d4148 0%, #23262b 100%)",
+      "tint": "rgba(26,28,32,.72)",
+      "particles": "fog",
+      "image": {
+        "day": "assets/bg/fog_day.webp",
+        "night": "assets/bg/fog_night.webp"
+      }
+    },
+    "sakura": {
+      "bg": "radial-gradient(ellipse at top, #7a3d5c 0%, #3a1f33 60%, #170c15 100%)",
+      "tint": "rgba(38,16,30,.70)",
+      "particles": "sakura",
+      "image": {
+        "day": "assets/bg/sakura_day.webp"
+      }
+    },
+    "autumn_leaves": {
+      "bg": "radial-gradient(ellipse at top, #7a4a24 0%, #3a2414 60%, #160d07 100%)",
+      "tint": "rgba(36,20,10,.72)",
+      "particles": "leaves",
+      "image": {
+        "dusk": "assets/bg/autumn_leaves_dusk.webp"
+      }
+    },
+    "embers": {
+      "bg": "radial-gradient(ellipse at bottom, #5a1a0a 0%, #2a0a05 55%, #0b0302 100%)",
+      "tint": "rgba(34,8,4,.72)",
+      "particles": "embers",
+      "image": {
+        "night": "assets/bg/embers_night.webp"
+      }
+    },
+    "fireflies": {
+      "bg": "radial-gradient(ellipse at bottom, #13301f 0%, #0a1a14 55%, #040a08 100%)",
+      "tint": "rgba(6,22,16,.72)",
+      "particles": "fireflies",
+      "image": {
+        "night": "assets/bg/fireflies_night.webp"
+      }
+    },
+    "magic_sparkle": {
+      "bg": "radial-gradient(ellipse at center, #3b2a6e 0%, #1a1438 55%, #0a0818 100%)",
+      "tint": "rgba(22,14,48,.70)",
+      "particles": "sparkles",
+      "image": {
+        "day": "assets/bg/magic_sparkle_day.webp"
+      }
+    },
+    "dark_aura": {
+      "bg": "radial-gradient(ellipse at center, #241430 0%, #0e0814 60%, #040206 100%)",
+      "tint": "rgba(14,6,20,.76)",
+      "particles": "smoke",
+      "image": {
+        "night": "assets/bg/dark_aura_night.webp"
+      }
+    },
+    "red_alert": {
+      "bg": "radial-gradient(ellipse at center, #4a1010 0%, #1e0707 60%, #090202 100%)",
+      "tint": "rgba(40,6,8,.72)",
+      "particles": "embers",
+      "pulse": true,
+      "image": {
+        "night": "assets/bg/red_alert_night.webp"
+      }
+    },
+    "holy_light": {
+      "bg": "radial-gradient(ellipse at top, #8a7440 0%, #3a3020 55%, #14100a 100%)",
+      "tint": "rgba(36,30,16,.72)",
+      "particles": "motes",
+      "image": {
+        "day": "assets/bg/holy_light_day.webp"
+      }
+    },
+    "underwater": {
+      "bg": "linear-gradient(180deg, #0f4a5a 0%, #082a36 60%, #03121a 100%)",
+      "tint": "rgba(4,26,34,.72)",
+      "particles": "bubbles",
+      "image": {
+        "day": "assets/bg/underwater_day.webp"
+      }
+    },
+    "storm": {
+      "bg": "linear-gradient(180deg, #1c2333 0%, #0e121c 60%, #06080d 100%)",
+      "tint": "rgba(10,12,22,.74)",
+      "particles": "storm",
+      "image": {
+        "day": "assets/bg/storm_day.webp"
+      }
+    },
+    "candlelight": {
+      "bg": "radial-gradient(ellipse at center, #5a3a1a 0%, #2a1a0c 55%, #0e0904 100%)",
+      "tint": "rgba(34,20,8,.72)",
+      "particles": "motes",
+      "image": {
+        "night": "assets/bg/candlelight_night.webp"
+      }
+    },
+    "neon_city": {
+      "bg": "linear-gradient(180deg, #3a1450 0%, #141038 50%, #08061a 100%)",
+      "tint": "rgba(28,8,40,.70)",
+      "particles": "rain",
+      "image": {
+        "night": "assets/bg/neon_city_night.webp"
+      }
+    },
+    "classroom": {
+      "bg": "radial-gradient(ellipse at top, #5a5240 0%, #2a2620 60%, #12100c 100%)",
+      "tint": "rgba(30,26,18,.72)",
+      "particles": "motes",
+      "image": {
+        "day": "assets/bg/classroom_day.webp",
+        "dusk": "assets/bg/classroom_dusk.webp",
+        "night": "assets/bg/classroom_night.webp"
+      }
+    },
+    "cafeteria": {
+      "bg": "radial-gradient(ellipse at top, #6a4e32 0%, #31241a 60%, #140f0a 100%)",
+      "tint": "rgba(34,24,16,.72)",
+      "particles": "motes",
+      "image": {
+        "day": "assets/bg/cafeteria_day.webp"
+      }
+    },
+    "home_room": {
+      "bg": "radial-gradient(ellipse at center, #4e3f36 0%, #261e1a 60%, #100c0a 100%)",
+      "tint": "rgba(28,22,18,.72)",
+      "image": {
+        "day": "assets/bg/home_room_day.webp",
+        "dusk": "assets/bg/home_room_dusk.webp",
+        "night": "assets/bg/home_room_night.webp"
+      }
+    },
+    "night_room": {
+      "bg": "radial-gradient(ellipse at 30% 40%, #3a2e1e 0%, #15110c 50%, #060504 100%)",
+      "tint": "rgba(14,11,8,.76)",
+      "image": {
+        "night": "assets/bg/night_room_night.webp"
+      }
+    },
+    "office": {
+      "bg": "linear-gradient(180deg, #3c4450 0%, #222830 60%, #0f1216 100%)",
+      "tint": "rgba(20,24,30,.74)",
+      "image": {
+        "day": "assets/bg/office_day.webp"
+      }
+    },
+    "library": {
+      "bg": "radial-gradient(ellipse at top, #4a3a28 0%, #241c14 60%, #0e0b08 100%)",
+      "tint": "rgba(26,20,14,.74)",
+      "particles": "motes",
+      "image": {
+        "day": "assets/bg/library_day.webp"
+      }
+    },
+    "hospital": {
+      "bg": "linear-gradient(180deg, #4e5a60 0%, #2a3236 60%, #12171a 100%)",
+      "tint": "rgba(22,28,32,.72)",
+      "image": {
+        "day": "assets/bg/hospital_day.webp"
+      }
+    },
+    "castle_hall": {
+      "bg": "radial-gradient(ellipse at top, #5a5060 0%, #2a2430 60%, #100c14 100%)",
+      "tint": "rgba(26,20,30,.72)",
+      "particles": "motes",
+      "image": {
+        "night": "assets/bg/castle_hall_night.webp"
+      }
+    },
+    "tavern_inn": {
+      "bg": "radial-gradient(ellipse at bottom, #5a3414 0%, #2a180a 55%, #0e0804 100%)",
+      "tint": "rgba(32,18,8,.72)",
+      "particles": "motes",
+      "image": {
+        "night": "assets/bg/tavern_inn_night.webp"
+      }
+    },
+    "dungeon": {
+      "bg": "radial-gradient(ellipse at center, #2a2a2e 0%, #141416 60%, #050506 100%)",
+      "tint": "rgba(12,12,14,.78)",
+      "particles": "smoke",
+      "image": {
+        "night": "assets/bg/dungeon_night.webp"
+      }
+    },
+    "concert_stage": {
+      "bg": "radial-gradient(ellipse at top, #3a1a5a 0%, #160a26 55%, #07040c 100%)",
+      "tint": "rgba(18,8,30,.74)",
+      "particles": "sparkles",
+      "image": {
+        "day": "assets/bg/concert_stage_day.webp"
+      }
+    },
+    "campus": {
+      "bg": "linear-gradient(180deg, #8fb6d8 0%, #c9dccf 55%, #6f8a6a 100%)",
+      "tint": "rgba(20,28,24,.72)",
+      "particles": "leaves",
+      "image": {
+        "day": "assets/bg/campus_day.webp",
+        "dusk": "assets/bg/campus_dusk.webp",
+        "night": "assets/bg/campus_night.webp"
+      }
+    },
+    "island_beach": {
+      "bg": "linear-gradient(180deg, #5ec2e6 0%, #9fe0ea 45%, #f3e2b0 75%, #e8cf92 100%)",
+      "tint": "rgba(14,34,40,.70)",
+      "image": {
+        "day": "assets/bg/island_beach_day.webp",
+        "dusk": "assets/bg/island_beach_dusk.webp",
+        "night": "assets/bg/island_beach_night.webp"
+      }
+    },
+    "back_alley": {
+      "bg": "radial-gradient(ellipse at 50% 30%, #2a2420 0%, #110e0c 60%, #050404 100%)",
+      "tint": "rgba(12,10,8,.78)",
+      "particles": "fog",
+      "image": {
+        "day": "assets/bg/back_alley_day.webp"
+      }
+    }
+  },
+  "sfx": {
+    "knock": "knock",
+    "door_open": "creak",
+    "door_slam": "slam",
+    "door_creak": "creak",
+    "lock_click": "click",
+    "steps_walk": "steps",
+    "steps_run": "run",
+    "steps_heels": "heels",
+    "steps_armor": "armor",
+    "steps_approach": "steps",
+    "sword_draw": "draw",
+    "sword_clash": "clash",
+    "sword_slash": "slash",
+    "gunshot": "gunshot",
+    "gun_reload": "reload",
+    "bow_shot": "bow",
+    "shield_block": "clash",
+    "magic_cast": "magic",
+    "fire_spell": "fire",
+    "ice_spell": "ice",
+    "lightning_spell": "zap",
+    "heal": "heal",
+    "teleport": "whoosh",
+    "summon": "summon",
+    "magic_shimmer": "shimmer",
+    "barrier": "barrier",
+    "punch": "punch",
+    "slap": "slap",
+    "body_fall": "fall",
+    "explosion": "explosion",
+    "glass_break": "glass",
+    "crash": "crash",
+    "thud": "thud",
+    "laugh": "giggle",
+    "giggle": "giggle",
+    "evil_laugh": "evil",
+    "sigh": "sigh",
+    "gasp": "gasp",
+    "scream": "scream",
+    "sob": "sob",
+    "cheer": "cheer",
+    "applause": "applause",
+    "whisper": "whisper",
+    "cough": "cough",
+    "clear_throat": "cough",
+    "crowd_murmur": "murmur",
+    "heartbeat": "heartbeat",
+    "heartbeat_fast": "heartbeat_fast",
+    "kiss": "kiss",
+    "cloth_rustle": "rustle",
+    "gulp": "gulp",
+    "finger_snap": "snap",
+    "thunder": "thunder",
+    "wind_gust": "gust",
+    "bird_chirp": "bird",
+    "crow": "crow",
+    "wolf_howl": "howl",
+    "dog_bark": "bark",
+    "cat_meow": "meow",
+    "dragon_roar": "roar",
+    "monster_growl": "growl",
+    "horse_neigh": "neigh",
+    "water_splash": "splash",
+    "phone_ring": "ring",
+    "phone_vibrate": "buzz",
+    "notification": "ding",
+    "church_bell": "bell",
+    "school_bell": "school_bell",
+    "clock_tick": "tick",
+    "clock_chime": "chime",
+    "paper_rustle": "rustle",
+    "book_close": "thud",
+    "cup_clink": "clink",
+    "pour_drink": "pour",
+    "chair_scrape": "scrape",
+    "keys_jingle": "jingle",
+    "coin": "coin",
+    "camera_shutter": "shutter",
+    "typing": "typing",
+    "car_engine": "engine",
+    "car_brake": "brake",
+    "train": "train",
+    "horse_gallop": "gallop",
+    "carriage": "carriage",
+    "siren": "siren",
+    "pain_grunt": "gasp",
+    "battle_cry": "gasp"
+  },
+  "sfxScreen": {
+    "//": "효과음과 함께 채팅창에 주는 액션 (visuals.js screen())",
+    "knock": "jolt3",
+    "door_slam": "shake",
+    "thunder": "flash",
+    "lightning_spell": "flash+burst-blue",
+    "explosion": "flash+shake-big+burst-fire",
+    "gunshot": "flash+shake-big",
+    "camera_shutter": "flash",
+    "punch": "shake",
+    "slap": "shake",
+    "thud": "shake",
+    "crash": "shake",
+    "body_fall": "shake+blur",
+    "scream": "shake",
+    "dragon_roar": "shake-big",
+    "monster_growl": "shake",
+    "glass_break": "shake+burst-glass",
+    "heartbeat": "beat+pulse",
+    "heartbeat_fast": "beat+pulse",
+    "phone_vibrate": "buzz",
+    "sword_slash": "slash",
+    "sword_draw": "slash",
+    "sword_clash": "shake+burst-spark",
+    "shield_block": "shake+burst-spark",
+    "fire_spell": "glow-red+burst-fire",
+    "ice_spell": "glow-blue+frost+burst-blue",
+    "magic_cast": "glow+burst-magic",
+    "summon": "glow+burst-magic",
+    "magic_shimmer": "glow+burst-magic",
+    "heal": "glow+burst-magic",
+    "teleport": "glow+burst-magic",
+    "barrier": "glow-blue+burst-blue",
+    "pain_grunt": "shake"
+  }
+}

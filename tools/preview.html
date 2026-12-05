@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- 장면 배경 미리보기: python3 -m http.server 8765 (저장소 루트) → http://localhost:8765/tools/preview.html
+     ?id=classroom 이면 그 장면만 크게. 가운데 어두운 띠는 채팅창 자리. -->
+<html lang="ko"><head><meta charset="utf-8"><title>장면 미리보기</title>
+<style>
+  body { margin: 0; background: #111; color: #ddd; font: 13px sans-serif; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px; }
+  .cell { position: relative; aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; }
+  .cell.big { aspect-ratio: auto; height: 100vh; border-radius: 0; }
+  .chat { position: absolute; top: 0; bottom: 0; left: 50%; width: 30%; transform: translateX(-50%); }
+  .label { position: absolute; left: 6px; bottom: 4px; background: rgba(0,0,0,.6); padding: 1px 6px; border-radius: 4px; }
+</style></head><body><div class="grid" id="g"></div>
+<script src="../content/scenery.js"></script>
+<script>
+(async () => {
+  const assets = await fetch("../assets.json").then((r) => r.json());
+  const style = document.createElement("style"); style.textContent = ZSD.scenery.css; document.head.appendChild(style);
+  const only = new URLSearchParams(location.search).get("id");
+  const g = document.getElementById("g");
+  if (only) g.style.display = "block";
+  for (const id of only ? [only] : ZSD.scenery.ids) {
+    const v = assets.visual[id] || {};
+    const c = document.createElement("div");
+    c.className = "cell" + (only ? " big" : "");
+    c.style.background = v.bg;
+    c.innerHTML = ZSD.scenery.render(id) + `<div class="chat" style="background:${v.tint}"></div><div class="label">${id}</div>`;
+    g.appendChild(c);
+  }
+})();
+</script></body></html>

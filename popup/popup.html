@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { width: 280px; margin: 0; padding: 14px; font: 13px/1.5 -apple-system, sans-serif; background: #15151c; color: #eee; }
+    h1 { font-size: 15px; margin: 0 0 10px; }
+    label { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; gap: 8px; }
+    select, input[type=password] { background: #22222c; color: #eee; border: 1px solid #333; border-radius: 6px; padding: 4px 6px; }
+    input[type=password] { width: 150px; }
+    .hint { font-size: 11px; opacity: .55; margin: -4px 0 8px; }
+    .stats { margin-top: 12px; padding-top: 10px; border-top: 1px solid #2a2a33; font-size: 12px; opacity: .8; }
+    button { background: #6d3df5; color: #fff; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>🎬 Zeta Scene Director <a id="help" href="#" style="float:right;font-size:12px;color:#b9a3ff;text-decoration:none">사용법</a></h1>
+
+  <label>연출 켜기 <input type="checkbox" id="enabled" /></label>
+  <label>전체 볼륨 <input type="range" id="volume" min="0" max="1" step="0.05" /></label>
+  <label>효과음 크기 <input type="range" id="sfxVolume" min="0" max="2" step="0.1" /></label>
+  <label>채팅창 안까지 연출 <input type="checkbox" id="chatTheme" /></label>
+  <label>보기 방식 (실험)
+    <select id="view">
+      <option value="chat">💬 채팅 (제타 그대로)</option>
+      <option value="comic">📖 만화</option>
+      <option value="vn">🎴 노벨</option>
+    </select>
+  </label>
+  <label>넘김 속도 (만화·노벨)
+    <select id="viewSpeed">
+      <option value="0">누를 때만</option>
+      <option value="0.6">0.6× 느리게</option>
+      <option value="0.8">0.8×</option>
+      <option value="1">1× 보통</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.7">1.7×</option>
+      <option value="2.2">2.2× 빠르게</option>
+    </select>
+  </label>
+  <div class="hint">제타 화면 왼쪽 위 버튼(보기 방식, − 속도 +)으로도 바꿀 수 있습니다. 화면을 누르면 바로 다음 컷.</div>
+
+  <label>판단 모드
+    <select id="mode">
+      <option value="keyword">키워드 (키 불필요)</option>
+      <option value="jev">jev (TypeSafe)</option>
+    </select>
+  </label>
+  <label>jev API 키 <input type="password" id="jevKey" placeholder="선택 사항" /></label>
+  <div class="hint">키는 이 브라우저(chrome.storage.local)에만 저장됩니다.</div>
+
+  <label>디버그 로그 <input type="checkbox" id="debug" /></label>
+
+  <div class="stats" id="stats"></div>
+  <div class="stats" id="usage" style="border-top:0;margin-top:2px;padding-top:0"></div>
+  <label><span></span><button id="clearLog">기록 지우기</button></label>
+
+  <script src="popup.js"></script>
+</body>
+</html>

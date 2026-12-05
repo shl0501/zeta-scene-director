@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "history": {
+    "weights": [
+      1,
+      0.5,
+      0.25
+    ],
+    "perHit": 0.6
+  },
+  "negation": {
+    "pattern": "않|없|아니|못 |안 ",
+    "window": 8
+  },
+  "features": {
+    "time.night": "(?<![가-힣])밤|새벽|자정|달빛|한밤|야밤|어둠",
+    "weather.rain": "(?<![가-힣])비(가|는|를|에)|빗(방울|소리|줄기|물)|소나기|폭우|장맛비|우산",
+    "weather.snow": "눈(이|발이)\\s?(내|쌓|오|흩|날)|함박눈|눈발|눈송이|설원|눈보라",
+    "tension": "검을 (뽑|휘두)|칼을 (뽑|휘두|겨누)|마법진|공격|비명|살기|전투|습격|으르렁|도망쳐|덤벼|위험해",
+    "romance": "두근|(얼굴|볼|귀)이 (붉|빨개)|손을 (잡|맞잡)|포옹|껴안|입을 맞|입맞춤|설레|심장이 (뛰|두근)",
+    "sad": "눈물|울먹|흐느|오열|슬픔|슬프|이별|그리움|훌쩍"
+  },
+  "//rules": "날씨·시간은 지문에 명시되므로 단서 1개(0.5)로, 분위기(긴장·로맨스·슬픔)는 모호하므로 단서 2개(0.8) 이상일 때만 전환한다.",
+  "rules": [
+    {
+      "id": "긴장.전투",
+      "priority": 1,
+      "when": {
+        "tension": ">=0.8"
+      },
+      "scene": "tension"
+    },
+    {
+      "id": "날씨.비",
+      "priority": 2,
+      "when": {
+        "weather.rain": ">=0.5"
+      },
+      "scene": "rain"
+    },
+    {
+      "id": "날씨.눈",
+      "priority": 3,
+      "when": {
+        "weather.snow": ">=0.5"
+      },
+      "scene": "snow"
+    },
+    {
+      "id": "슬픔",
+      "priority": 4,
+      "when": {
+        "sad": ">=0.8"
+      },
+      "scene": "sad"
+    },
+    {
+      "id": "로맨스",
+      "priority": 5,
+      "when": {
+        "romance": ">=0.8",
+        "tension": "<0.3"
+      },
+      "scene": "romance"
+    },
+    {
+      "id": "시간.밤",
+      "priority": 6,
+      "when": {
+        "time.night": ">=0.5"
+      },
+      "scene": "night"
+    },
+    {
+      "id": "기본",
+      "priority": 99,
+      "when": {},
+      "scene": "daily"
+    }
+  ],
+  "stabilizer": {
+    "confirm": 2,
+    "strong": 0.9
+  },
+  "//events": "즉시 반응용 의성어 사전. 글자가 나오는 순간 0초에 재생한다. sfx 는 catalog.json 의 효과음 ID.",
+  "events": [
+    {
+      "id": "knock",
+      "pattern": "똑똑|노크|(?<!창)문을 (두드|두들)",
+      "sfx": "knock"
+    },
+    {
+      "id": "thunder",
+      "pattern": "천둥|우르릉|콰르릉",
+      "sfx": "thunder"
+    },
+    {
+      "id": "door",
+      "pattern": "문이 (열|벌컥)|문을 (열|벌컥)",
+      "sfx": "door_open"
+    },
+    {
+      "id": "slam",
+      "pattern": "문을 쾅|문이 쾅",
+      "sfx": "door_slam"
+    },
+    {
+      "id": "creak",
+      "pattern": "삐걱",
+      "sfx": "door_creak"
+    },
+    {
+      "id": "pain",
+      "pattern": "(^|[\\s\"'“…])(윽|큭|크윽|커헉)[.!…\"'”]|신음을 (흘|내|토)",
+      "sfx": "pain_grunt"
+    },
+    {
+      "id": "battlecry",
+      "pattern": "(^|[\\s\"'“…])(하앗|이얍|하압|흐압)[.!…\"'”]|기합을 (넣|지르)",
+      "sfx": "battle_cry"
+    },
+    {
+      "id": "glass",
+      "pattern": "쨍그랑|유리가 (깨|박살)",
+      "sfx": "glass_break"
+    },
+    {
+      "id": "heartbeat",
+      "pattern": "심장이 (쿵|두근|뛰)|두근",
+      "sfx": "heartbeat"
+    },
+    {
+      "id": "explosion",
+      "pattern": "폭발|콰광|콰앙",
+      "sfx": "explosion"
+    },
+    {
+      "id": "gunshot",
+      "pattern": "총성|총소리|탕탕|(^|[\\s\"'“…])탕[!.…\\s\"'”]|방아쇠를 당|총을 (쏘|쐈|쏜|발사)|총구가 (번쩍|불을 뿜)|발포|사격을 개시",
+      "sfx": "gunshot"
+    },
+    {
+      "id": "reload",
+      "pattern": "장전|탄창을 (갈|끼|바꾸|교체)|노리쇠",
+      "sfx": "gun_reload"
+    },
+    {
+      "id": "draw",
+      "pattern": "(칼|검)을 뽑",
+      "sfx": "sword_draw"
+    },
+    {
+      "id": "clash",
+      "pattern": "채앵|(검|칼날)이 (부딪|맞부딪)",
+      "sfx": "sword_clash"
+    },
+    {
+      "id": "heels",
+      "pattern": "또각",
+      "sfx": "steps_heels"
+    },
+    {
+      "id": "steps",
+      "pattern": "발소리|저벅",
+      "sfx": "steps_walk"
+    },
+    {
+      "id": "laugh",
+      "pattern": "낄낄|깔깔|키득|킥킥|히히|헤헤|하하|후후|ㅋㅋ",
+      "sfx": "giggle"
+    },
+    {
+      "id": "sigh",
+      "pattern": "한숨",
+      "sfx": "sigh"
+    },
+    {
+      "id": "bell",
+      "pattern": "종소리|종이 울",
+      "sfx": "church_bell"
+    },
+    {
+      "id": "phone",
+      "pattern": "전화벨|벨소리",
+      "sfx": "phone_ring"
+    },
+    {
+      "id": "roar",
+      "pattern": "포효",
+      "sfx": "dragon_roar"
+    },
+    {
+      "id": "gallop",
+      "pattern": "말발굽|다그닥",
+      "sfx": "horse_gallop"
+    },
+    {
+      "id": "sob",
+      "pattern": "흐느끼|흐느꼈|흐느낌|훌쩍|엉엉|흑흑|울음을 (터뜨|터트|삼키)|울먹이",
+      "sfx": "sob"
+    }
+  ],
+  "//sceneLayers": "키워드 모드의 장면 → 세 층(catalog.json ID). jev 모드는 jev 가 층마다 직접 고른다.",
+  "sceneLayers": {
+    "daily": {
+      "label": "일상",
+      "bgm": "peaceful",
+      "ambience": "none",
+      "visual": "day_clear"
+    },
+    "night": {
+      "label": "밤",
+      "bgm": "night_calm",
+      "ambience": "night_insects",
+      "visual": "night_stars"
+    },
+    "rain": {
+      "label": "비",
+      "bgm": "nostalgic",
+      "ambience": "rain_heavy",
+      "visual": "rain"
+    },
+    "snow": {
+      "label": "눈",
+      "bgm": "nostalgic",
+      "ambience": "wind",
+      "visual": "snow"
+    },
+    "tension": {
+      "label": "긴장·전투",
+      "bgm": "battle",
+      "ambience": "none",
+      "visual": "embers"
+    },
+    "romance": {
+      "label": "로맨스",
+      "bgm": "romance_sweet",
+      "ambience": "none",
+      "visual": "sakura"
+    },
+    "sad": {
+      "label": "슬픔",
+      "bgm": "sad",
+      "ambience": "none",
+      "visual": "fog"
+    }
+  },
+  "jev": {
+    "//": "효과음은 확신도 sfxMin 이상만 재생. 장면 층은 sceneMin 미만이면 지금 것을 유지. 분위기(하트·회상)는 순간 연출이라 유지하지 않고, 턴마다 overlayMin 이상일 때만 켠다.",
+    "sfxMin": 0.6,
+    "sceneMin": 0.4,
+    "overlayMin": 0.6,
+    "midTurnSentences": 6
+  }
+}
