@@ -86,7 +86,7 @@
   "events": [
     {
       "id": "knock",
-      "pattern": "똑똑|노크|(?<!창)문을 (두드|두들)",
+      "pattern": "똑똑(?![히하한해])|노크|(?<!창)문을 (두드|두들)",
       "sfx": "knock"
     },
     {
@@ -165,9 +165,29 @@
       "sfx": "steps_walk"
     },
     {
-      "id": "laugh",
-      "pattern": "낄낄|깔깔|키득|킥킥|히히|헤헤|하하|후후|ㅋㅋ",
-      "sfx": "giggle"
+      "id": "laugh_hearty",
+      "pattern": "하하|껄껄|와하하",
+      "sfx": "laugh_hearty"
+    },
+    {
+      "id": "laugh_bright",
+      "pattern": "깔깔|까르르|히히|헤헤",
+      "sfx": "laugh_bright"
+    },
+    {
+      "id": "laugh_chuckle",
+      "pattern": "키득|킥킥|후후|ㅋㅋ|피식",
+      "sfx": "laugh_chuckle"
+    },
+    {
+      "id": "laugh_shy",
+      "pattern": "배시시|수줍게 웃",
+      "sfx": "laugh_shy"
+    },
+    {
+      "id": "laugh_mock",
+      "pattern": "비웃|코웃음|낄낄",
+      "sfx": "laugh_mock"
     },
     {
       "id": "sigh",

@@ -1,6 +1,6 @@
 // 보기 방식 (실험): 채팅창 대신 대사를 여러 가지 연출로 보여 준다. 왼쪽 위 버튼으로 고른다.
 //
-//   💬 채팅  제타 그대로
+//   💬 제타 오리지널  제타 화면 그대로
 //   📖 만화  화자 얼굴이 튀어나오며 만화 말풍선 컷. 오래된 컷은 위로 밀려난다
 //   🎴 노벨  비주얼 노벨: 등장인물이 무대에 서 있고, 아래 대사창 하나에 이름표 + 대사
 //
@@ -21,9 +21,9 @@
   const ZSD = (root.ZSD = root.ZSD || {});
 
   const VIEWS = [
-    ["chat", "💬", "채팅"],
-    ["comic", "📖", "만화"],
+    ["chat", "💬", "제타 오리지널"],
     ["vn", "🎴", "노벨"],
+    ["comic", "📖", "만화"],
   ];
   // 넘김 속도. 0 = 자동으로 안 넘기고 누를 때만. 글자 타자·컷 유지 시간이 함께 바뀌고,
   // 효과음은 타자 속도로 계산한 시점에 나므로 속도가 바뀌어도 그 문장에 맞춰 난다.
@@ -50,10 +50,7 @@
     #zsd-views-pick button.on { background: #ffe14d; color: #111; font-weight: 800; }
     #zsd-views-pick button.demo { margin-left: 4px; background: #6d3df5; color: #fff; font-weight: 800; }
     #zsd-views-pick button.demo:hover { background: #7f55ff; }
-    #zsd-views-pick button.plain { margin-left: 2px; border: 1px solid rgba(255,255,255,.25); }
     /* 원래 제타를 보는 동안엔 버튼 하나만 남긴다 */
-    html.zsd-plain #zsd-views-pick > :not(.plain) { display: none !important; }
-    html.zsd-plain #zsd-views-pick button.plain { background: #ffe14d; color: #111; font-weight: 800; border: 0; }
     #zsd-views-pick .spd { display: none; align-items: center; gap: 0; margin-left: 4px; padding-left: 4px; border-left: 1px solid rgba(255,255,255,.18); }
     html.zsd-view-comic #zsd-views-pick .spd, html.zsd-view-vn #zsd-views-pick .spd { display: flex; }
     #zsd-views-pick .spd button { padding: 6px 8px; font-size: 13px; }
@@ -190,7 +187,7 @@
     sword_draw: "스릉", sword_clash: "챙!", sword_slash: "촤악!", gunshot: "탕!", gun_reload: "철컥", bow_shot: "슉", shield_block: "깡!",
     magic_cast: "샤라락", fire_spell: "화르륵!", ice_spell: "쩌적", lightning_spell: "콰직!", teleport: "슈웅", summon: "우우웅", barrier: "위잉",
     punch: "퍽!", slap: "짝!", body_fall: "쿵", explosion: "콰앙!!", glass_break: "쨍그랑!", crash: "와장창!", thud: "쿵",
-    laugh: "하하하", giggle: "킥킥", evil_laugh: "크크큭…", sigh: "하아…", gasp: "헉!", scream: "꺄아악!", sob: "흑흑",
+    laugh_shy: "헤헤…", laugh_bright: "까르르", laugh_hearty: "하하하!", laugh_chuckle: "큭큭", laugh_mock: "흥, 크큭", laugh_group_fun: "와하하하!", laugh_group_mock: "낄낄낄", laugh_group_giggle: "킥킥킥…", evil_laugh: "크크큭…", sigh: "하아…", gasp: "헉!", scream: "꺄아악!", sob: "흑흑",
     cheer: "와아아!", applause: "짝짝짝", cough: "콜록", clear_throat: "흠흠", pain_grunt: "윽!", battle_cry: "하앗!",
     heartbeat: "두근", heartbeat_fast: "두근두근", kiss: "쪽", gulp: "꿀꺽", finger_snap: "딱!",
     thunder: "우르릉 쾅!", wind_gust: "휘이잉", crow: "까악", wolf_howl: "아우우—", dog_bark: "멍!", cat_meow: "야옹", dragon_roar: "크아아앙!",
@@ -570,15 +567,28 @@
       this.#keep(text, meta, key); // 어느 보기든 최근 문장을 기억해 둔다 (채팅 → 만화로 바꿀 때 첫 화면)
       if (this.view === "chat") return null;
       // 다시 그린 문장이면 앞서 받은 번호를 돌려준다 (그 문장의 효과음도 그 컷에 맞춰 나도록)
-      const dup = key.length >= 4 && this.seen.find((x) => x.key === key);
+      // 내 메시지는 같은 말을 다시 칠 수 있으니 방금(20초 안) 받은 것만 같은 문장으로 본다
+      const mine = meta?.kind === "user";
+      const dup = key.length >= 4 && this.seen.find((x) => x.key === key && (!mine || Date.now() - (x.at || 0) < 20000));
       if (dup) return dup.seq;
       const seq = ++this.seq;
-      this.seen.push({ key, seq });
+      this.seen.push({ key, seq, at: Date.now() });
       if (this.seen.length > 40) this.seen.shift();
       this.queue.push({ text, meta: meta || {}, seq });
       if (!this.busy) this.#next();
-      else this.#updateWait();
+      else {
+        // 내가 새로 말하면 앞 답의 남은 컷은 빨리 넘긴다 (내 말이 몇 초씩 뒤에 밀려 늦게 보였다)
+        if (mine) this.#hurry();
+        this.#updateWait();
+      }
       return seq;
+    }
+
+    #hurry() {
+      this.#typed();
+      this.partTimers?.forEach(clearTimeout);
+      if (this.lineMax) this.#flush(this.lineMax);
+      this.#schedule(250 * (this.speed || 1));
     }
 
     // 효과음이 날 때 (at 으로 그 문장이 찍히는 순간에 불린다). kinds: assets.sfxScreen 의 화면 액션들
@@ -633,7 +643,8 @@
       this.partTimers = line.parts.map((p) => setTimeout(() => this.#flush(p.seq), p.at * step));
       // 읽을 시간(1× 기준): 한국어 초당 ~16자 + 숨 고를 0.7초. 속도로 나눈다.
       // 뒤에 컷이 밀려 있으면 줄인다: 채팅보다 몇십 초씩 늦어지면 답답하다 (처음엔 밀려도 그대로 뒀는데 너무 느렸다)
-      const lag = this.queue.length;
+      // 내 메시지가 뒤에 기다리면 그 앞의 컷은 짧게
+      const lag = this.queue.length + (this.queue.some((q) => q.meta?.kind === "user") ? 4 : 0);
       this.curHold = Math.min(6000, 700 + line.text.length * 60) * (lag ? Math.max(0.35, 1 / (1 + 0.5 * lag)) : 1);
       this.#schedule(this.curHold);
       this.#updateWait();

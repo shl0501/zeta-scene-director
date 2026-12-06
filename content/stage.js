@@ -128,12 +128,12 @@
 
     // sentence: 이 효과음을 고르게 한 문장. jev 답은 비동기로 늦게 오므로,
     // "방금 들어온 문장"이 아니라 이 문장을 근거로 보여 줘야 한다
-    async playSfx(id, { source = "", confidence = 1, sentence = "" } = {}) {
+    async playSfx(id, { source = "", confidence = 1, sentence = "", who = "" } = {}) {
       if (!this.enabled) return;
-      const played = await this.audio.playSfx(id);
+      const played = await this.audio.playSfx(id, who);
       const screen = this.assets.sfxScreen[id];
       if (screen) this.visuals.screen(screen);
-      this.state.sfx = { id, source, confidence, played, sentence, at: Date.now() };
+      this.state.sfx = { id, who, source, confidence, played, sentence, at: Date.now() };
       if (sentence) this.badge.title = `이 효과음의 근거:\n${sentence.slice(0, 400)}`;
       this.badge.dataset.sfxSentence = sentence;
       this.#render();

@@ -214,7 +214,8 @@
       // 제타는 스트리밍 중에 이탤릭 표시용 * 를 날것으로 보여 준다
       const s = raw.replace(/\*/g, "").replace(/\s+/g, " ").trim();
       if (!/[가-힣a-zA-Z]/.test(s) || isUiLine(s)) continue;
-      if (s.length >= 8) {
+      // 내 메시지는 같은 말을 다시 칠 수 있다 → 길이와 상관없이 잠깐만 막는다 (전에는 예전에 친 말과 같으면 영영 안 나왔다)
+      if (s.length >= 8 && meta?.kind !== "user") {
         if (known.has(s)) continue;
         known.add(s);
       } else {
@@ -260,8 +261,12 @@
       st.metaFinal = st.meta.kind !== "narration" || text.length > 40; // 프로필이 늦게 그려질 수 있어 잠깐 다시 본다
     }
     const open = starsOpenAt(text, from);
-    const { sentences, consumed } = splitSentences(text.slice(from));
-    st.done = bare(text.slice(0, from + consumed));
+    // 내 메시지는 한 번에 다 그려진다: 마침표 없이 끝나도 1초 기다리지 않고 바로 보낸다
+    // (전에는 AI 답처럼 문단이 멈추길 기다려서 늦었고, "좋아"처럼 짧으면 이름으로 보고 버렸다)
+    const mine = st.meta.kind === "user";
+    const body = text.slice(from);
+    const { sentences, consumed } = splitSentences(mine ? body + "\n" : body);
+    st.done = bare(text.slice(0, from + Math.min(consumed, body.length)));
     queue(sentences, st.meta, el, open);
 
     clearTimeout(st.timer);
@@ -273,7 +278,7 @@
       const open = starsOpenAt(t, at);
       const tail = st.done && bare(rest).length <= 1; // 앞 문장에 붙은 한 글자 찌꺼기
       st.done = bare(t);
-      if (rest && !tail && !looksLikeName(rest)) queue([rest], st.meta, el, open);
+      if (rest && !tail && (st.meta?.kind === "user" || !looksLikeName(rest))) queue([rest], st.meta, el, open);
     }, SETTLE_MS);
 
     clearTimeout(turnTimer);

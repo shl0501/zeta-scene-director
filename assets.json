@@ -1,7 +1,7 @@
 {
   "//": "catalog.json 의 ID 마다 실제로 무엇을 틀고 보여 줄지. files 에 음원 경로가 있으면 그걸 쓰고, 없으면 synth(임시 합성음)를 쓴다. fallback 은 비슷한 다른 ID.",
   "files": {
-    "//": "실제 음원 (CC0, CREDITS.md). 배열이면 재생할 때마다 무작위로 하나. 없는 id 는 합성음.",
+    "//": "실제 음원 (CC0, CREDITS.md). 배열이면 재생할 때마다 무작위로 하나. 없는 id 는 합성음. \"id@female\" · \"id@male\" 는 그 목소리 판 (jev 가 고른 \"누가\"에 맞춰 고르고, 없으면 id 로).",
     "gain": {
       "bgm": 0.6,
       "ambience": 0.8,
@@ -163,12 +163,14 @@
       "steps_run": "assets/sfx/steps_run.ogg",
       "steps_approach": "assets/sfx/steps_approach.ogg",
       "steps_armor": "assets/sfx/steps_armor.ogg",
-      "laugh": [
-        "assets/sfx/laugh_1.ogg",
-        "assets/sfx/laugh_2.ogg",
-        "assets/sfx/laugh_3.ogg"
+      "laugh_hearty@male": "assets/sfx/laugh_hearty_m.ogg",
+      "laugh_group_giggle": "assets/sfx/giggle_1.ogg",
+      "evil_laugh@male": [
+        "assets/sfx/evil_laugh_1.ogg"
       ],
-      "giggle": "assets/sfx/giggle_1.ogg",
+      "evil_laugh@female": [
+        "assets/sfx/evil_laugh_2.ogg"
+      ],
       "evil_laugh": [
         "assets/sfx/evil_laugh_1.ogg",
         "assets/sfx/evil_laugh_2.ogg"
@@ -179,6 +181,16 @@
       ],
       "cough": "assets/sfx/cough_1.ogg",
       "applause": "assets/sfx/applause_1.ogg",
+      "pain_grunt@female": [
+        "assets/sfx/pain_grunt_1.ogg",
+        "assets/sfx/pain_grunt_2.ogg",
+        "assets/sfx/pain_grunt_3.ogg",
+        "assets/sfx/pain_grunt_4.ogg"
+      ],
+      "pain_grunt@male": [
+        "assets/sfx/pain_grunt_5.ogg",
+        "assets/sfx/pain_grunt_6.ogg"
+      ],
       "pain_grunt": [
         "assets/sfx/pain_grunt_1.ogg",
         "assets/sfx/pain_grunt_2.ogg",
@@ -233,7 +245,22 @@
       "teleport": "assets/sfx/teleport.ogg",
       "barrier": "assets/sfx/barrier.ogg",
       "heal": "assets/sfx/heal.ogg",
-      "ice_spell": "assets/sfx/ice_spell.ogg"
+      "ice_spell": "assets/sfx/ice_spell.ogg",
+      "gasp@male": "assets/sfx/gasp_m.ogg",
+      "laugh_bright@female": "assets/sfx/laugh_bright_f.ogg",
+      "laugh_chuckle@female": "assets/sfx/laugh_chuckle_f.ogg",
+      "laugh_chuckle@male": "assets/sfx/laugh_chuckle_m.ogg",
+      "laugh_hearty@female": "assets/sfx/laugh_hearty_f.ogg",
+      "laugh_shy@female": "assets/sfx/laugh_shy_f.ogg",
+      "scream@male": "assets/sfx/scream_m.ogg",
+      "sigh@female": "assets/sfx/sigh_f.ogg",
+      "sigh@male": "assets/sfx/sigh_m.ogg",
+      "sob@male": "assets/sfx/sob_m.ogg",
+      "laugh_group_fun": "assets/sfx/laugh_group_fun.ogg",
+      "laugh_group_mock": "assets/sfx/laugh_group_mock.ogg",
+      "laugh_mock@female": "assets/sfx/laugh_mock_f.ogg",
+      "laugh_mock@male": "assets/sfx/laugh_mock_m.ogg",
+      "gasp@female": "assets/sfx/gasp.ogg"
     }
   },
   "bgm": {
@@ -1089,8 +1116,14 @@
     "glass_break": "glass",
     "crash": "crash",
     "thud": "thud",
-    "laugh": "giggle",
-    "giggle": "giggle",
+    "laugh_shy": "giggle",
+    "laugh_bright": "giggle",
+    "laugh_hearty": "giggle",
+    "laugh_chuckle": "giggle",
+    "laugh_mock": "giggle",
+    "laugh_group_fun": "giggle",
+    "laugh_group_mock": "giggle",
+    "laugh_group_giggle": "giggle",
     "evil_laugh": "evil",
     "sigh": "sigh",
     "gasp": "gasp",

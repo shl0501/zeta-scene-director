@@ -1,4 +1,4 @@
-const DEFAULTS = { enabled: true, volume: 0.5, sfxVolume: 1, chatTheme: true, debug: false, jevKey: "", view: "chat", viewSpeed: 1 };
+const DEFAULTS = { enabled: true, volume: 0.5, sfxVolume: 1, chatTheme: true, debug: false, jevKey: "", view: "vn", viewSpeed: 1 };
 const $ = (id) => document.getElementById(id);
 
 (async () => {

@@ -38,7 +38,7 @@
       this.limiter.release.value = 0.25;
       this.limiter.connect(ctx.destination);
       this.master = ctx.createGain();
-      this.master.gain.value = this.volume;
+      this.master.gain.value = this.muted ? 0 : this.volume; // 오리지널(음소거)에서 처음 눌러도 새지 않게
       this.master.connect(this.limiter);
       // 효과음이 묻히지 않게 BGM·환경음은 낮게, 효과음은 크게
       this.bus = {};
@@ -136,9 +136,10 @@
       };
     }
 
-    async playSfx(id) {
+    // who: jev 가 답한 목소리 주인(female·male). 그 판("id@female")이 있으면 그것, 없으면 기본 음원
+    async playSfx(id, who = "") {
       if (!this.ctx || this.muted) return false;
-      const file = this.#file("sfx", id);
+      const file = (who && this.#file("sfx", `${id}@${who}`)) || this.#file("sfx", id) || this.#file("sfx", `${id}@female`) || this.#file("sfx", `${id}@male`);
       if (file) {
         const buffer = await this.#load(file);
         const src = this.ctx.createBufferSource();

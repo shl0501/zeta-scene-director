@@ -41,7 +41,7 @@ chrome.runtime.onStartup.addListener(loadLocalConfig);
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg?.type?.startsWith("zsd:")) return;
   if (msg.type === "zsd:jev-sfx") {
-    jevSfx(msg.text).then(sendResponse);
+    jevSfx(msg.text, msg.check).then(sendResponse);
     return true; // 비동기 응답
   }
   if (msg.type === "zsd:jev-scene") {
@@ -71,23 +71,43 @@ function catalog() {
   return catalogPromise;
 }
 
-async function jevSfx(text) {
+async function jevSfx(text, check = []) {
   const c = await catalog();
   const criteria = { none: "효과음 없음" };
   for (const group of Object.values(c.sfx)) Object.assign(criteria, group.items);
+  // 의성어 사전이 글자로 찾은 소리는 "정말 그 소리가 나는가"를 같은 요청에 묻는다 ("똑똑히 보았다" ≠ 노크)
+  const checks = {};
+  for (const id of check.filter((id) => criteria[id]).slice(0, 4)) {
+    checks[`check_${id}`] = {
+      type: "choice",
+      instructions: `이 문장에서 '${criteria[id]}' 소리가 실제로 나는가? 비슷한 글자가 다른 뜻(예: 똑똑히=분명히, 한숨 돌리다=안심하다)이면 no.`,
+      criteria: { yes: "실제로 그 소리가 난다", no: "소리가 나지 않거나 다른 뜻의 말이다" },
+    };
+  }
   const res = await jev(text, {
+    ...checks,
     sfx: {
       type: "choice",
       instructions:
         "이 문장에서 방금 실제로 일어난 소리 중 효과음으로 넣을 것은? " +
         "따옴표 없이 짧게 말한 대사 자체(예: '야.', '저거 뭐야.')는 말일 뿐 소리 사건이 아니므로 none. " +
-        "웃음·한숨·속삭임 같은 목소리 효과음은 서술에서 그 행동이 분명히 나올 때만 고른다. 소리가 날 사건이 없으면 none.",
+        "웃음·한숨·속삭임 같은 목소리 효과음은 서술에서 그 행동이 분명히 나올 때만 고른다. " +
+        "웃음은 한 사람인지 여럿인지, 어떤 웃음(수줍음·즐거움·빵 터짐·피식·비웃음·사악함)인지 구분해 고른다. 소리가 날 사건이 없으면 none.",
       criteria,
+    },
+    // 목소리 효과음(웃음·비명·한숨…)을 여자/남자/여럿 판으로 고르려고. 같은 요청에 묻는다 (실측: 정확도·지연 차이 없음, 입력 토큰 +6%)
+    who: {
+      type: "choice",
+      instructions: "그 소리를 낸 사람은? 이름만 있으면 앞뒤의 그녀/그·말투로 판단. 사람 목소리가 아니면 none.",
+      criteria: { female: "여성 한 명", male: "남성 한 명", group: "여러 사람", none: "사람 목소리가 아님 또는 효과음 없음" },
     },
   }, "sfx");
   if (!res.ok) return res;
   const a = res.answers.sfx;
-  return { ok: true, choice: a.choice, confidence: a.confidence, ms: res.ms };
+  const confirmed = Object.keys(checks).filter((k) => res.answers[k]?.choice === "yes").map((k) => k.slice(6));
+  // 따로 물었을 때 "아니다"였으면 고르기 쪽도 버린다: 고르기는 글자에 끌려 "한숨을 돌렸다"에 한숨(확신 1.00)을 골랐지만 따로 물으면 no 였다
+  const vetoed = Object.keys(checks).map((k) => k.slice(6)).includes(a.choice) && !confirmed.includes(a.choice);
+  return { ok: true, choice: vetoed ? "none" : a.choice, vetoed: vetoed ? a.choice : undefined, confidence: a.confidence, who: res.answers.who?.choice, confirmed, ms: res.ms };
 }
 
 // current: 지금 틀고 있는 연출 {bgm, ambience, visual}. jev 에 함께 알려 줘서

@@ -56,6 +56,12 @@ test("총성·장전: '탕!' 은 잡고 설탕·목욕탕·탕수육은 안 잡�
 });
 test("'창문을 두들기는' 빗소리는 노크가 아님 (실제 제타 오판 사례)", () =>
   assert.equal(keywords.detectEvents("빗소리가 창문을 두들기고, 급식실 전체가 숨을 죽였다.", c).filter((e) => e.sfx === "knock").length, 0));
+test("'똑똑히·똑똑한'은 노크가 아님, '쿡쿡 찌르다'는 웃음이 아님 (실제 제타 오판 사례)", () => {
+  const ids = (t) => keywords.detectEvents(t, c).map((e) => e.sfx);
+  for (const t of ["그 장면을 똑똑히 보았다.", "똑똑한 아이였다.", "참 똑똑해.", "손가락으로 옆구리를 쿡쿡 찔렀다."]) assert.deepEqual(ids(t), [], t);
+  assert.ok(ids("똑똑, 누군가 문을 두드렸다.").includes("knock"));
+  assert.ok(ids("그녀가 깔깔 웃었다.").includes("laugh_bright"));
+});
 test("'챙겨'는 칼 소리가 아님", () => assert.equal(keywords.detectEvents("짐을 챙겨 나왔다.", c).length, 0));
 
 test("안정화: 한 번으로는 안 바뀌고 두 번 연속이면 바뀐다", () => {

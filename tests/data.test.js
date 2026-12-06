@@ -53,7 +53,9 @@ test("음원: files 의 경로가 모두 실제로 있고, id 가 카탈로그�
   const path = require("path");
   for (const layer of ["bgm", "ambience", "sfx"]) {
     const ids = layer === "sfx" ? sfxIds : Object.keys(catalog[layer]);
-    for (const [id, f] of Object.entries(assets.files[layer])) {
+    for (const [key, f] of Object.entries(assets.files[layer])) {
+      const id = key.split("@")[0]; // "laugh_hearty@male" = 남자 판
+      assert.ok(!key.includes("@") || /@(female|male)$/.test(key), `${key}: 판은 @female·@male 만`);
       assert.ok(ids.includes(id), `${layer}.${id} 는 카탈로그에 없다`);
       for (const p of [f].flat()) assert.ok(fs.existsSync(path.join(__dirname, "..", p)), `${p} 없음`);
     }

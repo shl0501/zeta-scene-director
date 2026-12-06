@@ -15,7 +15,7 @@
   const stage = new Stage(catalog, assets);
   stage.mount();
 
-  const DEFAULTS = { enabled: true, volume: 0.5, sfxVolume: 1, chatTheme: true, debug: false, view: "chat", viewSpeed: 1 };
+  const DEFAULTS = { enabled: true, volume: 0.5, sfxVolume: 1, chatTheme: true, debug: false, view: "vn", viewSpeed: 1 };
   const settings = { ...DEFAULTS, ...(await chrome.storage.local.get(Object.keys(DEFAULTS))) };
   // 판단은 항상 jev 로 한다. 의성어 사전은 기다림 없이 먼저 울리는 보조이고, jev 호출이 실패한 턴만 키워드로 장면을 정한다.
   const jevOn = () => true;
@@ -47,8 +47,32 @@
   });
   views.mount();
   views.setSpeed(settings.viewSpeed);
-  views.setAvailable(settings.enabled);
-  views.setView(settings.enabled ? settings.view : "chat");
+  // 💬 제타 오리지널: 말 그대로 원본. 소리·배경·입자·채팅창 연출을 모두 걷어 낸다.
+  // 장면 판단은 뒤에서 계속 돌아서, 노벨·만화로 돌아오면 그 사이 바뀐 장면에서 바로 이어진다.
+  let demo = null;
+  let original = null; // 오리지널 보는 중이면 { muted: 들어가기 전 음소거 상태 }
+  function setOriginal(on) {
+    if (!!on === !!original) return;
+    if (on) {
+      if (demo) demo.stop = true;
+      original = { muted: stage.audio.muted };
+      stage.setEnabled(false);
+      // 루프를 멈추는 것만으론 페이드 꼬리·불러오는 중이던 음악이 새어 나온다 → 출력 자체를 0으로
+      stage.audio.setMuted(true);
+    } else {
+      stage.audio.setMuted(original.muted);
+      original = null;
+      stage.setEnabled(settings.enabled);
+    }
+    document.documentElement.classList.toggle("zsd-original", !!original);
+  }
+  function applyView() {
+    views.setAvailable(settings.enabled);
+    const view = settings.enabled ? settings.view : "chat";
+    setOriginal(settings.enabled && view === "chat");
+    views.setView(view);
+  }
+  applyView();
   // 방마다 마지막 장면을 기억해 두고, 다시 들어오면 거기서 이어 간다.
   // (입장 때 화면에 남은 대사만으로는 "아까부터 비가 오고 있었다"를 알 수 없다)
   // 기본 장면을 먼저 깔았다가 바꾸면 깜빡이므로, 저장된 장면이 있으면 처음부터 그것으로 시작한다.
@@ -75,17 +99,13 @@
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
-    if (changes.enabled || changes.view) setPlain(false); // 설정을 직접 바꾸면 비교 보기는 끝낸다
     for (const [k, { newValue }] of Object.entries(changes)) if (k in DEFAULTS) settings[k] = newValue;
-    if (changes.enabled) stage.setEnabled(settings.enabled);
+    if (changes.enabled) stage.setEnabled(settings.enabled && !original);
     if (changes.volume) stage.setVolume(settings.volume);
     if (changes.sfxVolume) stage.setSfxVolume(settings.sfxVolume);
     if (changes.chatTheme) stage.setChatTheme(settings.chatTheme);
     if (changes.viewSpeed) views.setSpeed(settings.viewSpeed);
-    if (changes.view || changes.enabled) {
-      views.setAvailable(settings.enabled);
-      views.setView(settings.enabled ? settings.view : "chat");
-    }
+    if (changes.view || changes.enabled) applyView();
   });
 
   // 개발용: 페이지에서 window.postMessage({ zsd: "dev-reload" }) → 익스텐션 다시 불러오기 (background 가 개발 버전인지 확인한다)
@@ -116,15 +136,27 @@
       stage.setSource(s);
       remember(s);
 
-      // ① 의성어 사전: 기다리지 않는다
-      for (const ev of keywords.detectEvents(s, compiled)) playSfx(ev.sfx, { source: "사전", sentence: s });
+      // ① 의성어 사전: 글자만 보므로 "똑똑히 보았다"에서 노크, "한숨을 돌렸다"에서 한숨이 났다.
+      //    그래서 사전이 찾은 소리는 jev 가 같은 판단을 할 때만 내고(jev 가 목소리 주인까지 알려 준다), jev 가 실패하면 사전 것을 낸다.
+      const dict = keywords.detectEvents(s, compiled);
+      if (!jevOn()) for (const ev of dict) playSfx(ev.sfx, { source: "사전", sentence: s });
 
       // ② jev: 이 문장 하나로 효과음 판단 (문장마다 병렬로 날아간다)
       if (jevOn()) {
-        ask({ type: "zsd:jev-sfx", text: s }).then((res) => {
-          if (!res?.ok) return debugFail("jev 효과음", res);
-          if (res.choice !== "none" && res.confidence >= rules.jev.sfxMin) {
-            playSfx(res.choice, { source: "jev", confidence: res.confidence, sentence: s });
+        ask({ type: "zsd:jev-sfx", text: s, check: [...new Set(dict.map((ev) => ev.sfx))] }).then((res) => {
+          if (!res?.ok) {
+            for (const ev of dict) playSfx(ev.sfx, { source: "사전", sentence: s });
+            return debugFail("jev 효과음", res);
+          }
+          // 사전이 찾은 소리 중 jev 가 "정말 난다"고 확인한 것 (한 문장에 소리가 둘 이상일 때 jev 의 고르기 하나로는 빠진다)
+          for (const id of res.confirmed || []) if (id !== res.choice) playSfx(id, { source: "사전+jev", sentence: s, who: res.who });
+          const agreed = (res.confirmed || []).includes(res.choice);
+          const hit = res.choice !== "none" && (res.confidence >= rules.jev.sfxMin || agreed); // 사전과 jev 가 같은 소리를 짚으면 확신도가 조금 낮아도 낸다
+          if (hit) {
+            // 여럿이 웃었는데 한 사람 웃음을 골랐으면 같은 성격의 단체 웃음으로 (비웃음→단체 비웃음, 피식·수줍음→소곤소곤 킥킥, 나머지→다 같이 웃음)
+            const GROUP = { laugh_mock: "laugh_group_mock", evil_laugh: "laugh_group_mock", laugh_chuckle: "laugh_group_giggle", laugh_shy: "laugh_group_giggle", laugh_bright: "laugh_group_fun", laugh_hearty: "laugh_group_fun" };
+            const id = res.who === "group" && GROUP[res.choice] ? GROUP[res.choice] : res.choice;
+            playSfx(id, { source: "jev", confidence: res.confidence, sentence: s, who: res.who });
           }
         });
       }
@@ -269,7 +301,6 @@
     [null, "밖으로 빠져나오자 폭풍우가 몰아친다. 쾅! 천둥이 내리친다."], ["바네사", "뛰어!"], "turn",
     [null, "폭풍이 그치고 별이 뜬 조용한 해변. 잔잔한 파도 소리가 들린다."], ["헤이즈", "…고마워. 네가 있어서 다행이야."], [null, "심장이 두근거린다."], "turn",
   ];
-  let demo = null;
   const demoBtn = document.createElement("button");
   demoBtn.className = "demo";
   demoBtn.title = "메시지를 보내지 않고 연출만 미리 봅니다";
@@ -277,46 +308,17 @@
   demoBtn.addEventListener("click", () => (demo ? (demo.stop = true) : runDemo()));
   views.pick.appendChild(demoBtn);
 
-  // ── 👀 원래 제타: 연출을 잠깐 다 걷어 내 비교한다 (설정은 안 바꾼다. 새로고침하면 다시 켜진다) ──
-  // 걷어 낸 동안에도 판단은 계속 돌아서, 다시 켜면 그 사이 바뀐 장면으로 바로 돌아온다
-  let plain = null; // 보는 중이면 { view: 원래 보기 }
-  const plainBtn = document.createElement("button");
-  plainBtn.className = "plain";
-  plainBtn.title = "연출을 모두 끄고 원래 제타 화면을 봅니다. 한 번 더 누르면 돌아옵니다";
-  plainBtn.textContent = "👀 원래 제타";
-  plainBtn.addEventListener("click", () => setPlain(!plain));
-  views.pick.appendChild(plainBtn);
-
-  function setPlain(on) {
-    if (!!on === !!plain) return;
-    if (on) {
-      if (demo) demo.stop = true;
-      plain = { view: views.view, muted: stage.audio.muted };
-      stage.setEnabled(false);
-      // 루프를 멈추는 것만으론 페이드 꼬리·불러오는 중이던 음악이 새어 나온다 → 출력 자체를 0으로
-      stage.audio.setMuted(true);
-      views.setView("chat");
-      plainBtn.textContent = "✨ 연출 다시 켜기";
-    } else {
-      const back = plain.view;
-      stage.audio.setMuted(plain.muted); // 원래 제타를 보기 전 상태로 (그 전에 꺼 뒀으면 계속 꺼짐)
-      plain = null;
-      stage.setEnabled(settings.enabled);
-      views.setView(settings.enabled ? back : "chat");
-      plainBtn.textContent = "👀 원래 제타";
-    }
-    document.documentElement.classList.toggle("zsd-plain", !!plain);
-  }
-
   async function runDemo() {
-    setPlain(false);
+    // 오리지널에선 연출이 꺼져 있으니, 데모 동안만 노벨로 켰다가 끝나면 오리지널로 돌아간다
+    const wasOriginal = !!original;
+    setOriginal(false);
     const me = (demo = { stop: false });
     stage.wake();
     const before = Object.fromEntries(LAYERS.map((l) => [l, stage.state[l]]));
     const savedHistory = history.slice();
     const savedRecent = views.recent.slice(); // 데모가 끝나면 이 방의 대사로 다시 채운다
     const prevView = views.view;
-    if (prevView === "chat") views.setView("comic"); // 채팅 보기엔 데모 대사를 띄울 곳이 없다
+    if (prevView === "chat") views.setView("vn"); // 오리지널엔 데모 대사를 띄울 곳이 없다
     demoBtn.textContent = "■ 데모 멈춤";
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     // 화면(만화 컷)이 따라올 때까지 기다린다. 넘김 속도·"누를 때만"이어도 밀리지 않게
@@ -362,6 +364,7 @@
       saveRoom();
       demo = null;
       demoBtn.textContent = "▶ 데모";
+      if (wasOriginal) setOriginal(true);
     }
   }
 

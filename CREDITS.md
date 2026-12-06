@@ -54,8 +54,7 @@ CC0 는 표기 의무가 없지만 만든 분들께 감사의 뜻으로 적습�
 
 | 쓰는 곳 | 소리 | 작성자 | 출처 |
 |---|---|---|---|
-| laugh | Do you remember laughter? | Supergeek | https://opengameart.org/content/do-you-remember-laughter |
-| giggle | Group giggling | Nocturnal_Vanguard | https://opengameart.org/content/group-giggling |
+| laugh_group_giggle (여럿이 소곤소곤 킥킥) | Group giggling | Nocturnal_Vanguard | https://opengameart.org/content/group-giggling |
 | evil_laugh | Evil Laugh / Evil Cackle Laugh 1 | AntumDeluge / Nocturnal_Vanguard | https://opengameart.org/content/evil-laugh · https://opengameart.org/content/evil-cackle-laugh-1 |
 | scream | Female high-pitched scream SFX | WuxiaScrub | https://opengameart.org/content/female-high-pitched-scream-sfx |
 | cough | Old Man Cough | AntumDeluge | https://opengameart.org/content/old-man-cough |
@@ -222,3 +221,27 @@ typing 1726, car_engine 0189, car_brake 2368, train 3416, horse_gallop 0611.
 | siren | police car passing with siren | Halbwachs | https://freesound.org/people/Halbwachs/sounds/744777/ |
 
 door_slam(3번만), magic_cast(2번만), glass_break(1번 뺌), dragon_roar(1번 뺌)은 기존 녹음 중 일부만 남김.
+
+## 6차 (2026-12-06) · 웃음 세분 + 목소리 여자/남자 판
+
+jev 가 웃음 종류(수줍음·즐거움·빵 터짐·피식·비웃음, 여럿이면 즐겁게·비웃음·킥킥)와 목소리 주인(여자·남자·여럿)을 함께 고르고,
+그 판(`id@female` · `id@male`)이 있으면 그것을 낸다. 아래는 모두 Freesound CC0 이고, 사용자가 후보 중에서 골랐다.
+여자 헉(`gasp@female`)·여자 기합(`battle_cry@female`)·소곤소곤 킥킥은 기존 소리를 그대로 쓴다.
+
+| 쓰는 곳 | 소리 | 작성자 | 출처 |
+|---|---|---|---|
+| gasp@male | Male Gasp 1.wav | jawbutch | https://freesound.org/s/344407/ |
+| laugh_bright@female | female giggles - laughter | mvVoiceActing | https://freesound.org/s/855464/ |
+| laugh_chuckle@female | small chuckle.wav | Reitanna | https://freesound.org/s/234950/ |
+| laugh_chuckle@male | Man chuckling soft laughter | beautifuldaymonster | https://freesound.org/s/823548/ |
+| laugh_hearty@female | woman laughing, iMac mic | sammyj23 | https://freesound.org/s/857107/ |
+| laugh_hearty@male | Wholesome Genuine Laugh (male) | JotrainG | https://freesound.org/s/720133/ |
+| laugh_shy@female | Girl Chuckle.wav | BlueSiren | https://freesound.org/s/377742/ |
+| scream@male | Male Screams [1] | marc3122 | https://freesound.org/s/556976/ |
+| sigh@female | woman sigh | threadzz | https://freesound.org/s/384992/ |
+| sigh@male | Sigh_5_Male_Deep | Drkvixn91 | https://freesound.org/s/318090/ |
+| sob@male | 44-HombreLlorando.wav | ScarHand4200 | https://freesound.org/s/443791/ |
+| laugh_group_fun | Small Group Laughter | mrmunk | https://freesound.org/s/337795/ |
+| laugh_group_mock | Medium Group Laughing | IENBA | https://freesound.org/s/653919/ |
+| laugh_mock@female | Laugh - female | giordrix | https://freesound.org/s/511172/ |
+| laugh_mock@male | Mocking Laughter | Apheo | https://freesound.org/s/382906/ |
