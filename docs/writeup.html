@@ -69,6 +69,7 @@
     .page { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
     @page { size: A4; margin: 16mm; }
     .page + .page { break-before: page; }
+    .cover .hero, .vids img { box-shadow: none !important; }
     .card, table, .arch { break-inside: avoid; }
     body { font-size: 14px; line-height: 1.6; }
     h2 { margin: 22px 0 8px; } .card { padding: 8px 14px; margin: 10px 0; } .lead { font-size: 16px; }
@@ -77,6 +78,135 @@
   .cover { display: flex; flex-direction: column; justify-content: center; min-height: 250mm; }
   .cover h1 { font-size: 40px; }
   .cover img { width: 100%; border-radius: 10px; margin: 18px 0; }
+  .vids { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 18px 0 10px; }
+  .vids a { position: relative; display: block; color: #111; text-decoration: none; }
+  .vids img { width: 100%; border-radius: 12px; display: block; box-shadow: 0 10px 26px rgba(20,10,60,.2); }
+  .vids .play { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(108,92,231,.92); color: #fff; font-size: 26px; display: grid; place-items: center; padding-left: 4px; box-sizing: border-box; }
+  .vids b { display: block; margin-top: 8px; font-size: 15px; }
+  .assets .nums { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 10px 0 6px; text-align: center; color: var(--sub); font-size: 13px; }
+  .assets .nums b { display: block; font-size: 34px; color: #6c5ce7; line-height: 1.1; }
+  .assets h3 { margin: 12px 0 5px; font-size: 14px; }
+  .assets .bgs { display: grid; grid-template-columns: repeat(11,1fr); gap: 3px; }
+  .assets .bgs img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 4px; display: block; }
+  .chips.sm { line-height: 1.9; }
+  .chips.sm .chip { font-size: 10.5px; padding: 2px 7px; margin: 0 3px 0 0; }
+  .chips.sm .chip i { font-style: normal; color: #6c5ce7; font-weight: 700; }
+  .assets .fxs { display: grid; grid-template-columns: repeat(6,1fr); gap: 6px 5px; }
+  .assets .fxs img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 4px; display: block; }
+  .assets .fxs span { display: block; font-size: 10px; color: var(--sub); text-align: center; margin-top: 2px; }
+  .tech .archsvg { width: 100%; height: auto; margin: 6px 0 4px; }
+  .tech h3 { margin: 10px 0 3px; font-size: 14px; }
+  .tech .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 4px 0 6px; text-align: center; font-size: 11.5px; color: var(--sub); }
+  .tech .stats b { display: block; font-size: 24px; color: #6c5ce7; line-height: 1.2; }
+  .tech ul { margin: 0 0 4px; padding-left: 18px; font-size: 12.5px; line-height: 1.6; }
+  .tech code { font-size: 11.5px; background: #f2f2f5; padding: 0 4px; border-radius: 3px; }
+  .feat .ft { width: 100%; font-size: 12.5px; margin-top: 10px; }
+  .feat .ft td { vertical-align: top; padding: 7px 8px; line-height: 1.55; }
+  .feat .ft td:first-child { width: 34%; }
+  .feat .ft td:last-child { width: 22px; color: #6c5ce7; font-weight: 800; text-align: center; }
+  .feat .ft small { display: block; color: var(--sub); font-size: 11px; font-weight: 400; margin-top: 2px; }
+  .feat .prin { display: flex; gap: 8px; margin: 6px 0 4px; }
+  .feat .prin span { flex: 1; background: #f4f2ff; border-radius: 8px; padding: 7px 10px; font-size: 12.5px; font-weight: 700; color: #3d2bb3; text-align: center; }
+  .tech .tk { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 8px; }
+  .tech .tk > div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .tech .tk h3 { margin: 0; font-size: 12px; color: #6c5ce7; }
+  .tech .tk p { margin: 2px 0 6px; font-size: 15px; }
+  .tech .tk ul { padding-left: 15px; font-size: 11.5px; color: #444; }
+  .jevp .big, .hard .big { font-size: 24px; font-weight: 800; margin: 14px 0 14px; letter-spacing: -.01em; }
+  .jevp em, .hard em { font-style: normal; color: #6c5ce7; }
+  .jevp .why { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
+  .jevp .why div { background: #f4f2ff; border-radius: 10px; padding: 10px 12px; font-size: 11.5px; color: #555; }
+  .jevp .why b { display: block; font-size: 16px; color: #3d2bb3; margin-bottom: 2px; }
+  .jevp .req { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .jevp .rbox { border: 1.5px solid #222; border-radius: 12px; padding: 10px 14px 12px; }
+  .jevp .when { margin: 0 0 6px; font-weight: 800; font-size: 15px; }
+  .jevp .lab { margin: 8px 0 3px; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: var(--sub); text-transform: uppercase; }
+  .jevp .lab.c { margin-top: 18px; }
+  .jevp pre { margin: 0; background: #111; color: #e8e6ff; border-radius: 6px; padding: 7px 10px; font-size: 11px; line-height: 1.5; white-space: pre-wrap; }
+  .jevp .q { width: 100%; font-size: 11.5px; }
+  .jevp .q td { padding: 4px 6px; vertical-align: top; }
+  .jevp .q td:first-child { width: 34%; font-family: ui-monospace, Menlo, monospace; color: #6c5ce7; font-weight: 700; }
+  .jevp .q b { color: #3d2bb3; }
+  .jevp .q small { display: block; color: var(--sub); font-size: 10.5px; }
+  .jevp .pipe { display: flex; align-items: stretch; gap: 5px; font-size: 11.5px; }
+  .jevp .pipe span { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; font-weight: 700; text-align: center; }
+  .jevp .pipe span.on { flex: .6; background: #6c5ce7; color: #fff; border-color: #6c5ce7; display: grid; place-items: center; }
+  .jevp .pipe small { display: block; font-weight: 400; color: var(--sub); font-size: 10.5px; margin-top: 2px; }
+  .jevp .pipe i { font-style: normal; color: #6c5ce7; align-self: center; }
+  .jevp .note { margin-top: 14px; font-size: 12px; color: var(--sub); }
+  .hard .hg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hard .hc { border: 1px solid var(--line); border-top: 3px solid #6c5ce7; border-radius: 10px; padding: 10px 13px; break-inside: avoid; display: flex; flex-direction: column; }
+  .hard .hc h3 { margin: 0 0 6px; font-size: 14.5px; }
+  .hard .hc p { margin: 0 0 4px; font-size: 12px; line-height: 1.55; }
+  .hard .hc .pb { color: var(--sub); }
+  .hard .hc .res { margin-top: auto; padding-top: 6px; font-size: 16px; color: #3d2bb3; }
+  .hard .hc .res b { color: #6c5ce7; }
+  .hard .hc .ln { display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; margin: 0 0 5px; }
+  .hard .hc .tg { flex: none; font-size: 10.5px; font-weight: 800; border-radius: 4px; padding: 1px 6px; }
+  .hard .hc .tg.p { background: #fde8e8; color: #c0392b; }
+  .hard .hc .tg.f { background: #e9e6ff; color: #3d2bb3; }
+  .hard .hc.tip { background: #f4f2ff; border-top-color: #3d2bb3; }
+  .cmp.fx.f6 { grid-template-columns: repeat(6,1fr); gap: 6px; }
+  .cmp.fx.f6 .cap { font-size: 10px; }
+  .use .big { font-size: 26px; font-weight: 800; margin: 16px 0 16px; letter-spacing: -.01em; }
+  .use em { font-style: normal; color: #6c5ce7; }
+  .use .nums3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 18px; text-align: center; font-size: 12px; color: var(--sub); }
+  .use .nums3 div { background: #f4f2ff; border-radius: 12px; padding: 14px 8px; }
+  .use .nums3 b { display: block; font-size: 30px; color: #6c5ce7; line-height: 1.2; }
+  .use .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .use .cardx { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .use .cardx h3 { margin: 0 0 6px; font-size: 16px; }
+  .use .cardx p { margin: 0 0 6px; font-size: 13px; line-height: 1.6; }
+  .use .cardx .pb { font-size: 11px; color: var(--sub); }
+  .use .sec { margin: 26px 0 10px; font-size: 18px; }
+  .ext .two { grid-template-columns: 1fr; gap: 16px; }
+  .ext .cardx p { font-size: 14.5px; }
+  .ext .withimg { display: grid; grid-template-columns: 1fr 42%; gap: 16px; align-items: start; }
+  .ext .withimg img { width: 100%; border-radius: 8px; display: block; border: 1px solid #ddd; }
+  .ext .why2 { color: #444; }
+  .use .ex { border: 2px solid #6c5ce7; }
+  .use .ex .no { font-size: 12px; font-weight: 800; color: #6c5ce7; letter-spacing: .1em; }
+  .tech .prob { margin: 10px 0 14px; }
+  .tech .q1 { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #6c5ce7; }
+  .tech .big2 { font-size: 20px; font-weight: 800; margin: 4px 0 12px; letter-spacing: -.01em; line-height: 1.4; }
+  .tech .big2 em { font-style: normal; color: #6c5ce7; }
+  .tech .need { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 10px; }
+  .tech .need div { background: #f4f2ff; border-radius: 10px; padding: 9px 12px; font-size: 11.5px; color: #555; }
+  .tech .need b { display: block; font-size: 15px; color: #3d2bb3; margin-bottom: 2px; }
+  .tech .whyj p { margin: 0 0 6px; font-size: 13px; line-height: 1.6; }
+  .tech .whyj .tg { display: inline-block; font-size: 10.5px; font-weight: 800; border-radius: 4px; padding: 1px 7px; margin-right: 8px; }
+  .tech .whyj .tg.p { background: #fde8e8; color: #c0392b; }
+  .tech .whyj .tg.f { background: #6c5ce7; color: #fff; }
+  .vs { margin: 10px 0 4px; }
+  .vs .v { position: relative; }
+  .vs img { width: 100%; display: block; border-radius: 10px; }
+  .vs .bf img { filter: grayscale(1) brightness(.85); border: 1px solid #ccc; }
+  .vs .af img { box-shadow: 0 0 0 4px #6c5ce7; }
+  .vs .tag { z-index: 2; position: absolute; left: 12px; top: 12px; font-size: 14px; font-weight: 800; padding: 5px 12px; border-radius: 8px; display: flex; gap: 8px; align-items: center; }
+  .vs .tag i { font-style: normal; font-size: 11px; letter-spacing: .14em; opacity: .75; }
+  .vs .tag.o { background: #fff; color: #444; }
+  .vs .tag.n { background: #6c5ce7; color: #fff; }
+  .vs .down { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; font-size: 14px; font-weight: 800; color: #6c5ce7; }
+  .vs .down span { width: 26px; height: 26px; border-radius: 50%; background: #6c5ce7; color: #fff; display: grid; place-items: center; font-size: 12px; }
+  .fxbig { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; margin-top: 14px; }
+  .fxbig img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; display: block; }
+  .fxbig p { margin: 6px 0 0; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  .fxbig p span { font-size: 12px; color: var(--sub); }
+  .bgh { margin: 14px 0 6px; font-size: 15px; } .bgh span { font-size: 12px; color: var(--sub); font-weight: 400; }
+  .bg4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+  .bg4 img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; display: block; }
+  .bg4 span { display: block; text-align: center; font-size: 11.5px; color: var(--sub); margin-top: 3px; }
+  .intent p { font-size: 17px; line-height: 1.8; margin: 0 0 22px; color: #333; }
+  .intent p.big { font-size: 26px; font-weight: 800; line-height: 1.45; color: #111; margin: 34px 0 26px; letter-spacing: -.01em; }
+  .intent p.accent { color: #6c5ce7; }
+  .intent p.tag { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: #6c5ce7; margin: 26px 0 6px; }
+  .intent p.tag + p { margin-top: 0; }
+  .intent .rules { font-size: 16px; line-height: 1.75; padding-left: 20px; margin: 0 0 10px; color: #333; }
+  .intent .rules li { margin-bottom: 6px; }
+  .cover .kicker { font-size: 13px; font-weight: 800; letter-spacing: .18em; color: #6c5ce7; margin: 0 0 6px; }
+  .cover h1 { font-size: 44px; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 10px; }
+  .cover .hero { border-radius: 14px; box-shadow: 0 18px 40px rgba(20,10,60,.28); border: 0; margin: 22px 0 26px; }
   .meta td:first-child { width: 28%; color: var(--sub); font-weight: 600; }
   .todo { color: #b0a0ff; }
   .ph { display: flex; align-items: center; justify-content: center; border: 2px dashed var(--line); border-radius: 10px; color: var(--sub); min-height: 60mm; margin: 10px 0; }
@@ -96,96 +226,274 @@
 <!-- 1. 표지 -->
 <div class="page cover">
   <p class="sub">스캐터랩 zeta Product Engineer 인턴 · 사전과제</p>
-  <h1>🎬 Zeta Scene Director</h1>
-  <p class="lead">제타 대화에 맞춰 배경 · 소리 · 화면 연출을 자동으로</p>
-  <img src="img/scene_beach.jpg">
+  <p class="kicker">🎬 ZETA SCENE DIRECTOR</p>
+  <h1>대화가 장면이 되는 순간</h1>
+  <p class="lead">제타 대화를 실시간으로 읽고, 배경 · 음악 · 효과음 · 화면 연출을 입히는 크롬 익스텐션</p>
+  <img class="hero" src="img/cover_battle.jpg" alt="판타지 전투 — 칼 자국과 집중선">
   <table class="meta">
-    <tr><td>지원자</td><td><span class="todo">[이름]</span></td></tr>
-    <tr><td>제출일</td><td><span class="todo">[날짜]</span></td></tr>
+    <tr><td>지원자</td><td>이상현</td></tr>
+    <tr><td>제출일</td><td>2026. 12. 08</td></tr>
     <tr><td>GitHub</td><td>github.com/shl0501/zeta-scene-director</td></tr>
-    <tr><td>소개 영상</td><td><span class="todo">[링크]</span></td></tr>
+    <tr><td>소개 영상</td><td><a href="https://github.com/shl0501/zeta-scene-director#실제-플레이-영상-소리-켜고-보세요-">GitHub README · 플레이 영상 2개</a></td></tr>
   </table>
 </div>
 
 <!-- 2. 만든 것 소개 -->
 <div class="page">
   <h2><span class="n">1</span>무엇을 만들었나</h2>
-  <p class="lead">대화를 읽고, 장면을 깔아 주는 크롬 익스텐션</p>
-  <div class="cmp c2">
-    <div><img src="img/view_original.jpg"><p class="cap">💬 제타 오리지널</p></div>
-    <div><img src="img/view_novel.jpg"><p class="cap">🎴 노벨</p></div>
+  <p class="lead">대화를 읽고, 장면을 깔아 주는 크롬 익스텐션 — <b>배경 · BGM · 환경음 · 효과음 · 화면 효과</b></p>
+  <div class="vs">
+    <div class="v bf"><span class="tag o"><i>BEFORE</i>💬 제타 오리지널</span><img src="img/view_original.jpg"></div>
+    <div class="down"><span>▼</span>설치하면</div>
+    <div class="v af"><span class="tag n"><i>AFTER</i>🎴 노벨</span><img src="img/view_novel.jpg"></div>
   </div>
-  <ul>
-    <li><b>장면 연출</b> — 배경 사진 · BGM · 환경음</li>
-    <li><b>효과음 · 화면 액션</b> — 문장이 뜨는 순간</li>
-    <li><b>보기 방식</b> — 오리지널 / 노벨</li>
-  </ul>
-  <h3>화면 효과 (실제 제타 방에서 촬영)</h3>
-  <div class="cmp fx">
-    <div><img src="img/fx/slash.jpg"><p class="cap">칼 자국 — 칼 베기·칼 뽑기</p></div>
-    <div><img src="img/fx/shake.jpg"><p class="cap">흔들림 + 집중선 — 총성·폭발·포효</p></div>
-    <div><img src="img/fx/heartbeat.jpg"><p class="cap">심장 박동 — 붉은 테두리</p></div>
-    <div><img src="img/fx/bubbles.jpg"><p class="cap">물거품 — 물속</p></div>
-    <div><img src="img/fx/fireflies.jpg"><p class="cap">반딧불이 — 몽환적인 밤</p></div>
-    <div><img src="img/fx/sakura.jpg"><p class="cap">벚꽃 — 봄</p></div>
-  </div>
-  <div class="chips"><span class="chip">배경 44</span><span class="chip">BGM 29</span><span class="chip">환경음 21</span><span class="chip">효과음 93</span></div>
+  <h3 class="bgh">배경 <span>44장 중</span></h3>
+  <div class="bg4"><div><img src="img/bgx/classroom_day.jpg"><span>교실</span></div><div><img src="img/bgx/castle_hall_night.jpg"><span>성 내부</span></div><div><img src="img/bgx/neon_city_night.jpg"><span>네온 도시</span></div><div><img src="img/bgx/island_beach.jpg"><span>무인도 해변</span></div></div>
 </div>
 
-<!-- 3. 개요 -->
-<div class="page">
-  <h2><span class="n">2</span>개요</h2>
-  <table class="meta">
-    <tr><td>문제</td><td><span class="todo">[ ]</span></td></tr>
-    <tr><td>목표</td><td><span class="todo">[ ]</span></td></tr>
-    <tr><td>대상</td><td><span class="todo">[ ]</span></td></tr>
-    <tr><td>핵심 기능</td><td><span class="todo">[ ]</span></td></tr>
-    <tr><td>기간</td><td><span class="todo">[ ]</span></td></tr>
-    <tr><td>기술</td><td>Chrome MV3 · 순수 JS · jev</td></tr>
-  </table>
-  <h3>왜</h3>
-  <ul><li class="todo">[ ]</li><li class="todo">[ ]</li></ul>
+<!-- 1-2. 화면 효과 -->
+<div class="page fxpage">
+  <h2><span class="n">1</span>화면 효과</h2>
+  <p class="lead">실제 제타 방에서 촬영. 문장이 뜨는 그 순간 화면이 움직임.</p>
+  <div class="fxbig">
+    <div><img src="img/fx/slash.jpg"><p><b>칼 자국</b><span>칼 베기 · 칼 뽑기</span></p></div>
+    <div><img src="img/fx/shake.jpg"><p><b>흔들림 + 집중선</b><span>총성 · 폭발 · 포효</span></p></div>
+    <div><img src="img/fx/heartbeat.jpg"><p><b>심장 박동</b><span>긴장 · 설렘</span></p></div>
+    <div><img src="img/fx/bubbles.jpg"><p><b>물거품</b><span>물속</span></p></div>
+    <div><img src="img/fx/fireflies.jpg"><p><b>반딧불이</b><span>몽환적인 밤</span></p></div>
+    <div><img src="img/fx/sakura.jpg"><p><b>벚꽃</b><span>봄</span></p></div>
+  </div>
+</div>
+
+<!-- 3. 기획의도 -->
+<div class="page intent">
+  <h2><span class="n">2</span>기획의도</h2>
+
+  <p class="big">제타는 채팅 앱이 아님.<br>이야기를 쓰는 앱임.</p>
+
+  <p class="tag">관찰</p>
+  <p>유저는 말을 주고받는 게 아니라 장면을 씀.<br>*별표* 안에 행동을 적고, 장소를 옮기고, 검을 뽑음.<br>대사보다 지문이 더 길 때도 많음.</p>
+
+  <p class="tag">문제</p>
+  <p>머릿속에선 폭풍이 몰아치는데, 화면은 말풍선 한 칸임.<br>몰입은 전부 유저의 상상력에 맡겨져 있음.</p>
+
+  <p class="tag">질문</p>
+  <p>게임은 장면마다 음악을 깖. 영화는 효과음을 입힘. 웹툰은 컷을 나눔.<br><b>그렇다면 AI가 실시간으로 써 내려가는 이야기는?</b></p>
+
+  <p class="big">이야기는 이미 쓰이고 있음.<br>비어 있는 건 연출뿐임.</p>
+  <p>그래서 대화를 읽고, 그 자리에서 무대를 까는 연출가를 만들었음.</p>
+
+  <p class="tag">지킨 것 세 가지</p>
+  <ol class="rules">
+    <li><b>아무것도 하지 않아도 됨.</b> 버튼도, 설정도, 프롬프트도 없음. 평소처럼 대화하면 됨.</li>
+    <li><b>문장이 뜨는 그 순간에.</b> 늦게 오는 효과음은 없느니만 못함.</li>
+    <li><b>이야기를 방해하지 않음.</b> 확신이 없으면 아무것도 바꾸지 않음.</li>
+  </ol>
+
+  <p class="big accent">읽던 대화를, 보는 장면으로.</p>
 </div>
 
 <!-- 4. 소개 영상 -->
 <div class="page">
   <h2><span class="n">3</span>소개 영상</h2>
-  <div class="ph">[QR]</div>
-  <p class="sub">링크 <span class="todo">[ ]</span></p>
-  <div class="cmp">
-    <div><img src="img/scene_classroom.jpg"><p class="cap">교실</p></div>
-    <div><img src="img/scene_storm.jpg"><p class="cap">폭풍</p></div>
-    <div><img src="img/scene_beach.jpg"><p class="cap">밤바다</p></div>
+  <div class="vids">
+    <a href="https://github.com/shl0501/zeta-scene-director#실제-플레이-영상-소리-켜고-보세요-"><img src="img/video_fantasy.jpg"><span class="play">▶</span><b>⚔️ 판타지 전투</b></a>
+    <a href="https://github.com/shl0501/zeta-scene-director#실제-플레이-영상-소리-켜고-보세요-"><img src="img/video_romance.jpg"><span class="play">▶</span><b>❄️ 로맨스</b></a>
   </div>
+  <p class="sub">실제 제타 대화 녹화 · 소리 포함 · <a href="https://github.com/shl0501/zeta-scene-director#실제-플레이-영상-소리-켜고-보세요-">github.com/shl0501/zeta-scene-director</a></p>
 </div>
 
-<!-- 5. 활용 방안 -->
-<div class="page use">
-  <h2><span class="n">4</span>활용 방안</h2>
-  <h3>① <span class="todo">[ ]</span></h3><p class="todo">[ ]</p>
-  <h3>② <span class="todo">[ ]</span></h3><p class="todo">[ ]</p>
-  <h3>③ <span class="todo">[ ]</span></h3><p class="todo">[ ]</p>
+<!-- 4-2. 준비한 것 -->
+<div class="page assets">
+  <h2><span class="n">4</span>준비한 것</h2>
+  <div class="nums"><div><b>44</b>배경</div><div><b>29</b>BGM</div><div><b>21</b>환경음</div><div><b>93</b>효과음</div></div>
+  <h3>배경</h3>
+  <div class="bgs"><img src="img/assets/day_clear.jpg" title="맑은 낮의 야외"><img src="img/assets/sunset.jpg" title="노을 지는 저녁 야외"><img src="img/assets/night_stars.jpg" title="별이 뜬 밤하늘, 밤의 야외"><img src="img/assets/rain.jpg" title="비 오는 날"><img src="img/assets/snow.jpg" title="눈 오는 날"><img src="img/assets/fog.jpg" title="짙은 안개"><img src="img/assets/sakura.jpg" title="흩날리는 벚꽃, 봄"><img src="img/assets/autumn_leaves.jpg" title="떨어지는 단풍, 가을"><img src="img/assets/embers.jpg" title="불길, 불씨가 날리는 전장"><img src="img/assets/fireflies.jpg" title="반딧불이, 몽환적인 밤"><img src="img/assets/magic_sparkle.jpg" title="마법의 빛, 반짝이는 마력 입자"><img src="img/assets/dark_aura.jpg" title="어둡고 불길한 기운"><img src="img/assets/red_alert.jpg" title="붉은 위기, 경고"><img src="img/assets/holy_light.jpg" title="성스러운 빛줄기"><img src="img/assets/underwater.jpg" title="물속"><img src="img/assets/storm.jpg" title="번개 치는 폭풍"><img src="img/assets/candlelight.jpg" title="따뜻한 촛불, 아늑한 실내"><img src="img/assets/neon_city.jpg" title="네온사인 도시의 밤"><img src="img/assets/classroom.jpg" title="교실, 학교 실내"><img src="img/assets/cafeteria.jpg" title="카페, 식당, 급식실 같은 밝은 실내"><img src="img/assets/home_room.jpg" title="집, 방 안, 아늑한 생활 공간"><img src="img/assets/night_room.jpg" title="밤의 어두운 방, 스탠드 불빛"><img src="img/assets/office.jpg" title="사무실, 회의실"><img src="img/assets/library.jpg" title="도서관, 서재"><img src="img/assets/hospital.jpg" title="병원, 하얗고 차가운 실내"><img src="img/assets/castle_hall.jpg" title="성 내부, 대리석 홀, 궁전"><img src="img/assets/tavern_inn.jpg" title="판타지·중세의 선술집, 여관, 왁자지껄한 목조 실내"><img src="img/assets/dungeon.jpg" title="던전, 지하 감옥, 어두운 석조 통로"><img src="img/assets/concert_stage.jpg" title="무대, 콘서트, 공연장, 스포트라이트"><img src="img/assets/campus.jpg" title="대학교 캠퍼스, 강의실 밖 교정"><img src="img/assets/island_beach.jpg" title="무인도, 해변, 바닷가, 열대 섬"><img src="img/assets/back_alley.jpg" title="어두운 뒷골목, 느와르 밤거리, 범죄 현장"><img src="img/assets/bar_pub.jpg" title="현대식 바, 술집, 클럽 라운지, 칵테일 바, 헌팅포차 같은 술자리"><img src="img/assets/oriental_village.jpg" title="동양풍 옛 마을, 무협·사극의 객잔 거리, 기와집과 마당"><img src="img/assets/subway_train.jpg" title="지하철·전철·기차 안, 열차 객실"><img src="img/assets/train_station.jpg" title="기차역 승강장, 지하철역, 플랫폼"><img src="img/assets/prison.jpg" title="감옥, 유치장, 독방, 갇힌 방"><img src="img/assets/kitchen.jpg" title="집 부엌, 주방, 식탁에서 요리하는 곳"><img src="img/assets/mansion.jpg" title="대저택, 부잣집, 재벌가 저택과 정원"><img src="img/assets/gym.jpg" title="체육관, 실내 경기장, 농구 코트, 축구장·야구장 같은 경기장"><img src="img/assets/park.jpg" title="공원, 산책로, 나무 많은 길"><img src="img/assets/town_street.jpg" title="동네 골목길, 주택가, 등하굣길"><img src="img/assets/downtown.jpg" title="도심 번화가, 버스 정류장, 편의점·식당이 늘어선 상가 거리"><img src="img/assets/pool.jpg" title="수영장, 실내 수영장, 물놀이"></div>
+  <h3>BGM</h3>
+  <div class="chips sm"><span class="chip">평화롭고 밝은 일상</span><span class="chip">활기찬 학원 일상</span><span class="chip">카페, 잔잔한 재즈</span><span class="chip">들뜬 축제, 파티</span><span class="chip">모험의 시작, 설렘 가득한 여정</span><span class="chip">신비로운 마법, 판타지</span><span class="chip">웅장한 오케스트라, 대서사</span><span class="chip">궁정, 귀족, 우아한 무도회</span><span class="chip">성스러운 신전, 기도</span><span class="chip">긴박한 전투</span><span class="chip">최종 결전, 압도적인 강적</span><span class="chip">쫓고 쫓기는 추격</span><span class="chip">불길하고 숨죽인 서스펜스</span><span class="chip">공포, 괴기</span><span class="chip">추리, 수사, 의문</span><span class="chip">악당의 등장, 위압감</span><span class="chip">달달하고 따뜻한 로맨스</span><span class="chip">아슬아슬한 설렘, 밀당</span><span class="chip">슬프고 쓸쓸한</span><span class="chip">이별, 떠나보냄</span><span class="chip">그리움, 회상</span><span class="chip">절망, 비극</span><span class="chip">고요하고 차분한 밤</span><span class="chip">가볍고 장난스러운 코믹</span><span class="chip">승리, 해냈다는 벅참</span><span class="chip">던전, 어두운 동굴 탐험</span><span class="chip">느와르, 범죄 조직, 담배 연기 낀 밤거리의 재즈</span><span class="chip">신나는 아이돌 팝, 무대, 공연, 연예계</span><span class="chip">잔잔한 감정 발라드, 엇갈림, 후회, 애틋함</span></div>
+  <h3>환경음</h3>
+  <div class="chips sm"><span class="chip">보슬비</span><span class="chip">거센 빗줄기</span><span class="chip">천둥 번개 치는 폭풍우</span><span class="chip">바람 소리</span><span class="chip">눈보라</span><span class="chip">낮의 숲, 새소리</span><span class="chip">밤의 풀벌레 소리</span><span class="chip">바닷가 파도</span><span class="chip">시냇물, 강물</span><span class="chip">도시 거리 소음</span><span class="chip">넓은 홀에 모인 사람들의 웅성임</span><span class="chip">교실 소음</span><span class="chip">카페 안 대화 소리</span><span class="chip">왁자지껄한 선술집</span><span class="chip">벽난로, 모닥불 타는 소리</span><span class="chip">동굴 물방울 소리</span><span class="chip">전장의 함성과 소음</span><span class="chip">축제 인파</span><span class="chip">달리는 기차 안</span><span class="chip">조용한 도서관</span><span class="chip">넓은 석조 성 안의 울림</span></div>
+  <h3>효과음</h3>
+  <div class="chips sm"><span class="chip">문, 자물쇠 소리 <i>5</i></span><span class="chip">발소리 <i>5</i></span><span class="chip">무기 소리 <i>7</i></span><span class="chip">마법 소리 <i>9</i></span><span class="chip">타격, 충돌, 파괴 <i>7</i></span><span class="chip">사람 목소리 <i>21</i></span><span class="chip">몸에서 나는 소리 <i>6</i></span><span class="chip">자연, 동물 소리 <i>11</i></span><span class="chip">물건 소리 <i>16</i></span><span class="chip">탈것 소리 <i>6</i></span></div>
+  <h3>화면 효과</h3>
+  <div class="fxs"><div><img src="img/fx/slash_s.jpg"><span>칼 자국</span></div><div><img src="img/fx/gunshot.jpg"><span>집중선</span></div><div><img src="img/fx/explosion.jpg"><span>폭발</span></div><div><img src="img/fx/heartbeat_s.jpg"><span>심장 박동</span></div><div><img src="img/fx/fall.jpg"><span>흐려짐</span></div><div><img src="img/fx/flashback.jpg"><span>회상</span></div><div><img src="img/fx/hearts.jpg"><span>하트</span></div><div><img src="img/fx/storm.jpg"><span>폭풍우</span></div><div><img src="img/fx/rain.jpg"><span>비</span></div><div><img src="img/fx/embers.jpg"><span>불씨</span></div><div><img src="img/fx/leaves.jpg"><span>낙엽</span></div><div><img src="img/fx/bubbles_s.jpg"><span>물거품</span></div></div>
 </div>
 
 <!-- 6. 기술 구현 -->
-<div class="page">
+<div class="page tech">
   <h2><span class="n">5</span>기술 구현</h2>
-  <div class="flow"><span>채팅 iframe 문장 감지</span><i>→</i><span>jev 판단</span><i>→</i><span>배경 · 소리 · 화면</span></div>
-  <h3>① 감지</h3><p class="todo">[ ]</p>
-  <h3>② 판단 (jev)</h3><p class="todo">[ ]</p>
-  <h3>③ 연출 · 타이밍</h3><p class="todo">[ ]</p>
-  <table class="exp">
-    <tr><th>지표</th><th>값</th></tr>
-    <tr><td>효과음 지연</td><td>0.17초</td></tr>
-    <tr><td>효과음 정확도</td><td>19/20</td></tr>
-    <tr><td>한 턴 비용</td><td>약 1.7원</td></tr>
-  </table>
+  <div class="prob">
+    <p class="q1">풀고자 한 문제</p>
+    <p class="big2">AI 가 쓰는 문장마다, <em>그 순간</em> 어떤 소리 · 장면인지 정해야 함.</p>
+    <div class="need">
+      <div><b>문맥을 읽음</b>"똑똑히 보았다"는 노크가 아님</div>
+      <div><b>목록 안에서만</b>준비한 소리 · 배경만 틀 수 있음</div>
+      <div><b>확신을 앎</b>모르면 바꾸지 않아야 함</div>
+    </div>
+    <div class="whyj">
+      <p><span class="tg p">처음</span>키워드 사전 — 빠르지만 <b>문맥을 못 읽었음</b>. "준비<b>가</b>"의 '비가'에 비가 내리고, "<b>똑똑</b>히"에 노크가 났음.</p>
+      <p><span class="tg f">그래서 jev</span><b>문맥을 읽고, 정해진 선택지 중에서만 고르고, 확신도를 함께 줌.</b> 세 조건을 한 번에 채움. 글로 답하는 모델처럼 답을 다시 목록에 맞출 필요도 없음.</p>
+    </div>
+  </div>
+  <svg class="archsvg" viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6c5ce7"/></marker></defs>
+  <rect x="10" y="10" width="190" height="110" rx="16" fill="#f4f2ff" stroke="#6c5ce7" stroke-width="2"/>
+  <text x="105" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#6c5ce7" letter-spacing="2">① 읽기</text>
+  <text x="105" y="72" text-anchor="middle" font-size="20" font-weight="800" fill="#111">제타 채팅</text>
+  <text x="105" y="98" text-anchor="middle" font-size="12" fill="#555">쓰는 중에, 문장 단위로</text>
+  <rect x="245" y="10" width="190" height="110" rx="16" fill="#111"/>
+  <text x="340" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#a99cff" letter-spacing="2">② 판단</text>
+  <text x="340" y="72" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">jev</text>
+  <text x="340" y="98" text-anchor="middle" font-size="12" fill="#ccc">선택지 중 고르기 + 확신도</text>
+  <rect x="480" y="10" width="190" height="110" rx="16" fill="#6c5ce7"/>
+  <text x="575" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#e2ddff" letter-spacing="2">③ 연출</text>
+  <text x="575" y="72" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">제타 화면</text>
+  <text x="575" y="98" text-anchor="middle" font-size="12" fill="#e9e6ff">대사가 뜨는 그 순간에</text>
+  <line x1="204" y1="65" x2="240" y2="65" stroke="#6c5ce7" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="439" y1="65" x2="475" y2="65" stroke="#6c5ce7" stroke-width="3" marker-end="url(#ar)"/>
+  <g font-size="13">
+    <rect x="10" y="140" width="660" height="60" rx="12" fill="#fff" stroke="#ddd"/>
+    <text x="26" y="166" font-size="11" font-weight="800" fill="#6c5ce7">문장마다</text>
+    <text x="26" y="184" font-size="11" fill="#888">바로</text>
+    <text x="165" y="176" text-anchor="middle" fill="#333">방금 쓴 문장</text>
+    <text x="340" y="176" text-anchor="middle" font-weight="700" fill="#111">효과음 93 · 누가</text>
+    <text x="575" y="176" text-anchor="middle" fill="#333">효과음 + 화면 효과</text>
+    <rect x="10" y="212" width="660" height="60" rx="12" fill="#fff" stroke="#ddd"/>
+    <text x="26" y="238" font-size="11" font-weight="800" fill="#6c5ce7">턴이 끝나면</text>
+    <text x="26" y="256" font-size="11" fill="#888">요청 1번</text>
+    <text x="165" y="248" text-anchor="middle" fill="#333">최근 대사</text>
+    <text x="340" y="248" text-anchor="middle" font-weight="700" fill="#111">배경 · BGM · 환경음 · 분위기</text>
+    <text x="575" y="248" text-anchor="middle" fill="#333">장면 전환</text>
+    <g stroke="#bbb" stroke-width="1.5" marker-end="url(#ar)">
+      <line x1="222" y1="172" x2="252" y2="172"/><line x1="440" y1="172" x2="490" y2="172"/>
+      <line x1="222" y1="244" x2="252" y2="244"/><line x1="440" y1="244" x2="490" y2="244"/>
+    </g>
+  </g>
+</svg>
+  <div class="tk">
+    <div><h3>① 감지</h3><p><b>쓰는 중에 읽음</b></p><ul><li>채팅 iframe 안에서 직접 읽기</li><li>CSS 셀렉터 없이 — 화면이 바뀌어도 안 깨지게</li><li>마침표가 찍히면 그 문장을 바로</li></ul></div>
+    <div><h3>② 판단</h3><p><b>jev 가 고름</b></p><ul><li>문장마다 효과음 · 턴마다 장면</li><li>정해진 선택지에서만</li><li>자세히 → 6쪽</li></ul></div>
+    <div><h3>③ 연출</h3><p><b>그 순간에 냄</b></p><ul><li>소리 3버스 · 효과음 때 BGM 덕킹</li><li>노벨은 대사가 찍히는 순간에 맞춤</li><li>결제 창 · 광고가 뜨면 비켜서기</li></ul></div>
+  </div>
 </div>
+
+<!-- 7. jev 사용법 -->
+<div class="page jevp">
+  <h2><span class="n">6</span>jev 를 이렇게 씀</h2>
+  <p class="big">글을 쓰게 하지 않음. <em>고르게</em> 함.</p>
+  <div class="why">
+    <div><b>선택지 밖 답 없음</b>없는 소리 · 배경을 지어내지 않음</div>
+    <div><b>확신도</b>모르면 아무것도 바꾸지 않음</div>
+    <div><b>0.17초</b>문장이 뜨는 그 순간에 맞춤</div>
+  </div>
+  <div class="req">
+    <div class="rbox">
+      <p class="when">문장마다 · 효과음</p>
+      <p class="lab">state</p><pre>"그가 문을 세게 두드렸다. 똑똑똑."</pre>
+      <p class="lab">questions — 요청 1번</p>
+      <table class="q">
+        <tr><td>sfx</td><td>효과음 <b>93</b> + 없음</td></tr>
+        <tr><td>who</td><td>여자 · 남자 · 여럿 · 없음</td></tr>
+        <tr><td>check_knock</td><td>정말 그 소리인가? 예 / 아니오<small>사전이 글자로 잡았을 때만</small></td></tr>
+      </table>
+    </div>
+    <div class="rbox">
+      <p class="when">턴이 끝나면 · 장면</p>
+      <p class="lab">state</p><pre>{ "지금 연출": { BGM, 환경음, 배경 },
+  "최근 대사": 최근 12문장 }</pre>
+      <p class="lab">questions — 요청 1번</p>
+      <table class="q">
+        <tr><td>bgm</td><td><b>29</b> · 장소보다 감정으로</td></tr>
+        <tr><td>ambience</td><td><b>22</b> · 그쳤다는 말 없으면 유지</td></tr>
+        <tr><td>visual</td><td><b>44</b> · 근거 없으면 유지</td></tr>
+        <tr><td>overlay</td><td>하트 · 회상 · 없음 · 애매하면 없음</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="lab c">답 → 연출까지</p>
+  <div class="pipe">
+    <span>jev 답<small>선택지 + 확신도</small></span><i>→</i>
+    <span>기준 미만 버림<small>효과음 0.6 · 장면 0.4</small></span><i>→</i>
+    <span>확인 질문이 "아니오"면 버림<small>사전 오발 차단</small></span><i>→</i>
+    <span>지금 것이 0.3↑ 남으면 유지<small>왔다 갔다 방지</small></span><i>→</i>
+    <span class="on">연출</span>
+  </div>
+  <p class="note">jev 가 실패하거나 <b>4초</b> 안에 답이 없으면 그 턴만 키워드 규칙이 대신함 · 키는 서비스 워커에서만 씀</p>
+</div>
+
+<!-- 8. 어려웠던 점과 해결 -->
+<div class="page hard">
+  <h2><span class="n">7</span>어려웠던 점과 해결</h2>
+    <p class="big">jev 는 <em>만능이 아니었음.</em></p>
+  <div class="hg">
+    <div class="hc"><h3>나눠 물으면 더 틀림</h3>
+      <p class="ln"><span class="tg p">문제</span><span>대분류에서 한 번 틀리면 끝</span></p>
+      <p class="ln"><span class="tg f">해결</span><span><b>한 번에</b> 고르게, 헷갈린 선택지는 설명 보강</span></p>
+      <p class="res">16/20 → <b>20/20</b></p></div>
+    <div class="hc"><h3>지금 장면을 모름</h3>
+      <p class="ln"><span class="tg p">문제</span><span>비 얘기가 대사에서 밀려나면 "비 그침"</span></p>
+      <p class="ln"><span class="tg f">해결</span><span><b>"지금 연출"을 같이 주고</b>, 근거 없으면 유지</span></p>
+      <p class="res">폭풍우 none → <b>1.00 유지</b></p></div>
+    <div class="hc"><h3>장소에 끌려감</h3>
+      <p class="ln"><span class="tg p">문제</span><span>비명이 오가도 BGM 은 "학원 일상"</span></p>
+      <p class="ln"><span class="tg f">해결</span><span>BGM 은 <b>"장소보다 감정"</b>으로 물음</span></p>
+      <p class="res">추격 장면 설렘 → <b>악역 테마</b></p></div>
+    <div class="hc"><h3>끝난 것도 붙잡음</h3>
+      <p class="ln"><span class="tg p">문제</span><span>회상이 끝나도 회상 필터가 남음</span></p>
+      <p class="ln"><span class="tg f">해결</span><span>분위기는 <b>유지하지 않고</b> 턴마다 새로</span></p>
+      <p class="res">현재로 돌아오면 <b>none 0.88</b></p></div>
+    <div class="hc"><h3>글자에 끌려감</h3>
+      <p class="ln"><span class="tg p">문제</span><span>"한숨을 돌렸다"에 한숨 (확신 1.00)</span></p>
+      <p class="ln"><span class="tg f">해결</span><span>"정말 그 소리인가?" <b>예/아니오로 따로</b> 물음</span></p>
+      <p class="res">헷갈리는 문장 <b>9/10</b></p></div>
+    <div class="hc"><h3>확신도도 틀림</h3>
+      <p class="ln"><span class="tg p">문제</span><span>오답 0.59, 정답 0.63 — 차이가 작음</span></p>
+      <p class="ln"><span class="tg f">해결</span><span><b>실측 분포</b> 사이에서 기준을 자름</span></p>
+      <p class="res">효과음 <b>0.6</b> · 장면 <b>0.4</b></p></div>
+    <div class="hc"><h3>따로 물으면 느리고 비쌈</h3>
+      <p class="ln"><span class="tg p">문제</span><span>장면 4층 + 누가 + 확인 = 요청이 불어남</span></p>
+      <p class="ln"><span class="tg f">해결</span><span>질문 여러 개를 <b>한 요청에</b> 묶음</span></p>
+      <p class="res">요청 4 → <b>1</b> · 토큰 <b>−27%</b></p></div>
+    <div class="hc tip"><h3>확인은 숫자로</h3><p class="fx">고칠 때마다 <b>같은 문장으로 전후를 잼</b>.</p><p class="pb">과정 → docs/devlog.md</p></div>
+  </div>
+</div>
+
+<!-- 8. 활용 방안 -->
+<div class="page use">
+  <h2><span class="n">8</span>활용 방안</h2>
+  <p class="big">설정 없이, <em>모든 채팅방에.</em></p>
+  <div class="nums3">
+    <div><b>0.17초</b>효과음 판단 (중간값)</div>
+    <div><b>0.28초</b>20문장 동시 요청</div>
+    <div><b>약 1.3원</b>한 턴 (문장 10개 기준)</div>
+  </div>
+  <div class="two">
+    <div class="cardx"><h3>범용</h3>
+      <p><b>방마다 할 일이 없음.</b> 화면 구조가 아니라 글을 읽고, 정해진 선택지에서 고름.</p>
+      <p class="pb">확인한 방 — 학원 · 판타지 · 느와르 · 아이돌 · 로맨스</p></div>
+    <div class="cardx"><h3>비용</h3>
+      <p><b>1만 턴에 약 1.3만 원.</b> jev 는 입력 토큰만 과금하고, 요청은 문장당 1번 · 턴당 1번임.</p>
+      <p class="pb">입력 ~1,960 토큰 × 문장 10 + 장면 ~2,283 · $0.042 / 100만 토큰 · 1,400원/$ 가정</p></div>
+  </div>
+</div>
+
+<!-- 9. 확장성 -->
+<div class="page use ext">
+  <h2><span class="n">9</span>확장성</h2>
+  <p class="big">제타가 직접 만들면, <em>더 커짐.</em></p>
+  <div class="two">
+    <div class="cardx ex"><span class="no">01</span><h3>배경 자체 제작</h3>
+      <p>지금은 무료 에셋 44장. 제타가 작품 · 장르별 배경을 직접 만들면 <b>선택지에 한 줄</b> 넣는 것으로 jev 가 고름. 코드는 그대로.</p></div>
+    <div class="cardx ex"><span class="no">02</span><h3>직접 녹음한 목소리</h3>
+      <p>아티스트 · 성우와 협업해 <b>직접 녹음</b>하면, 웃음 · 비명 · 한숨이 <b>그 캐릭터의 목소리</b>로 남. 이미 "누가 냈나"로 여자 · 남자 판을 고르니, 캐릭터별 판으로 넓히면 됨.</p></div>
+  </div>
+</div>
+
 
 </div>
 
 <script>
-const KEY = "zsd-writeup-v5", doc = document.getElementById("doc"), st = document.getElementById("st");
+const KEY = "zsd-writeup-v36", doc = document.getElementById("doc"), st = document.getElementById("st");
 const original = doc.innerHTML;
 const saved = localStorage.getItem(KEY);
 if (saved) doc.innerHTML = saved;
