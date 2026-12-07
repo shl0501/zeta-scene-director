@@ -92,16 +92,22 @@
 
     stopAll() {
       for (const layer of ["bgm", "ambience"]) {
+        this.#seq[layer] = (this.#seq[layer] || 0) + 1; // 불러오는 중이던 곡도 시작하지 않게
         this.loops[layer]?.stop();
         this.loops[layer] = null;
       }
     }
 
     // layer: "bgm" | "ambience"
+    // 층마다 곡은 하나만: 호출마다 번호를 매기고, 불러오는 사이 더 새 호출이 있었으면 시작하지 않는다.
+    // (예전엔 "원하는 곡 id"만 비교해서, 같은 곡이 불러오는 중에 한 번 더 불리면 둘 다 시작했고,
+    //  먼저 시작한 쪽은 아무도 기억하지 않아 다음 곡으로 바뀐 뒤에도 계속 흘렀다)
+    #seq = {};
     async setLoop(layer, id, force = false) {
       if (!force && this.want[layer] === id) return;
       this.want[layer] = id;
       if (!this.ctx) return;
+      const seq = (this.#seq[layer] = (this.#seq[layer] || 0) + 1);
       this.loops[layer]?.stop();
       this.loops[layer] = null;
       const out = this.ctx.createGain();
@@ -114,7 +120,7 @@
       if (file) {
         const src = this.ctx.createBufferSource();
         src.buffer = await this.#load(file);
-        if (this.want[layer] !== id) return; // 불러오는 사이에 다른 것으로 바뀌었다
+        if (this.#seq[layer] !== seq) return out.disconnect(); // 불러오는 사이에 더 새 호출이 있었다
         src.loop = true;
         src.connect(this.#fileGain(layer, out));
         src.start();
@@ -125,6 +131,7 @@
         stopInner = ambienceSynth(this.ctx, out, this.assets.ambience[id] || [], this.noise);
       }
       const ctx = this.ctx;
+      this.loops[layer]?.stop(); // 혹시 남은 것이 있으면 확실히 끈다
       this.loops[layer] = {
         stop() {
           const t = ctx.currentTime;

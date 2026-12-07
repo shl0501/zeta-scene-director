@@ -319,6 +319,28 @@
     const pts = [[0.5, 0.5], [0.5, 0.3]].map(([fx, fy]) => document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy));
     return pts.every((e) => e && !scrollRoot.contains(e));
   }
+  // 괴도조커 같은 방은 처음에 대화 목록 맨 아래 "프로필을 선택하세요" 카드를 붙이고 입력창을 없앤다.
+  // 가운데를 덮지 않아 위 감지에 안 걸렸다 → 노벨·만화가 그 카드와 입력 자리를 다 가려 진행할 수 없었다.
+  // 대사 속 "선택하세요"에 걸리지 않게 제타 화면 문구만 좁게 본다. 주 신호는 입력창이 없어진 것
+  const ASK = /프로필을 선택|참가자 등록/;
+  function inputVisible() {
+    for (const el of document.querySelectorAll("textarea, [contenteditable=true], [contenteditable=''], input[type=text]")) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 40 && r.height > 8 && r.bottom > innerHeight * 0.6 && r.top < innerHeight) return true;
+    }
+    return false;
+  }
+  function askVisible() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode()); ) {
+      if (n.data.length > 40 || !ASK.test(n.data)) continue;
+      const r = n.parentElement?.getBoundingClientRect();
+      if (r && r.height && r.bottom > 0 && r.top < innerHeight) return true;
+    }
+    return false;
+  }
+  const needsChoice = () => !inputVisible() || askVisible();
+  let pending = false;
   setTimeout(() => {
     setInterval(() => {
       if (!globalThis.ZSD.alive()) return;
@@ -326,8 +348,13 @@
         const mid = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
         scrollRoot = mid && scrollerOf(mid);
       }
-      const open = covered();
-      if (open !== modalOpen) send({ type: "zsd:modal", open: (modalOpen = open) });
+      // 창이 가운데를 덮었거나, 제타가 입력창 대신 고를 것을 내밀었으면(프로필 선택·참가자 등록 등) 비켜선다.
+      // 두 번 연속(1.2초) 같을 때만 바꾼다: 답이 그려지는 순간 입력창이 잠깐 다시 그려져도 깜빡이지 않게
+      const want = covered() || needsChoice();
+      if (want === pending) {
+        if (want !== modalOpen) send({ type: "zsd:modal", open: (modalOpen = want) });
+      }
+      pending = want;
     }, 600);
   }, GRACE_MS);
 

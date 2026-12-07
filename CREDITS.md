@@ -5,7 +5,7 @@ CC0 는 표기 의무가 없지만 만든 분들께 감사의 뜻으로 적습�
 익스텐션에 넣을 때 앞 무음을 잘라 내고(효과음이 대사에 맞게 바로 나도록), 길이를 줄이고, 소리 크기를 맞춰 ogg 로 다시 인코딩했습니다.
 
 2026-12-05 부터 모든 BGM·환경음·효과음이 실제 녹음/곡입니다 (합성음은 파일을 못 불러올 때만 쓰는 예비).
-변환 스크립트: `tools/build_assets.py`(1차), `tools/build_real.py`(2차). 장소·날씨·분위기 배경 32개 모두 Uncle Mugen 의 무료 VN 배경 사진(아래)이고, 날씨·시간대 배경은 CSS 그라데이션과 캔버스 입자입니다.
+변환 스크립트: `tools/build_assets.py`(1차), `tools/build_real.py`(2차). 장소·날씨·분위기 배경 44개 모두 Uncle Mugen 의 무료 VN 배경 사진(아래)이고, 날씨·시간대 배경은 CSS 그라데이션과 캔버스 입자입니다.
 
 ## BGM
 
@@ -191,6 +191,39 @@ typing 1726, car_engine 0189, car_brake 2368, train 3416, horse_gallop 0611.
 | sunset_dusk.webp | 17_seaside-road_6/seaside_road_sunset.jpg |
 | tavern_inn_night.webp | Assorted/cave.webp |
 | underwater_day.webp | Nature too/this aquarium is so very hard to make and took me nearly 4 hours to finish.webp |
+
+
+## 장소 배경 이미지 2차 (2026-12-08)
+
+같은 Uncle Mugen 팩(위와 같은 사용 조건)에서 장소 12개를 더 넣었습니다. 변환 `tools/build_bg2.py` (1600×900 가운데 자르기, webp).
+
+| 파일 | 원본 (팩 안 경로) |
+|---|---|
+| bar_pub_night.webp | Bar Photos/DSC_0186.webp |
+| oriental_village_day.webp | Assorted/oriental_day.webp |
+| oriental_village_night.webp | Assorted/oriental_night.webp |
+| subway_train_day.webp | Assorted/train_one.webp |
+| train_station_day.webp | Assorted/train_station_morning copy.webp |
+| train_station_dusk.webp | Assorted/train_station_almost_dusk copy.webp |
+| train_station_night.webp | Assorted/train_station_night copy.webp |
+| prison_day.webp | Assorted/holding_cell.webp |
+| kitchen_day.webp | Assorted/kitchen_day.webp |
+| kitchen_night.webp | Assorted/kitchen_night.webp |
+| mansion_day.webp | Assorted/the_jp_mansion_day.webp |
+| mansion_dusk.webp | Assorted/the_jp_mansion_afternoon.webp |
+| mansion_night.webp | Assorted/the_jp_mansion_night.webp |
+| gym_day.webp | School Science Lab/auditorium_day - 16.webp |
+| park_day.webp | Park Urban/park_no_fence_day.webp |
+| park_night.webp | Park Urban/park_no_fence_night.webp |
+| town_street_day.webp | Modern Urban/street_redux_day.webp |
+| town_street_dusk.webp | Modern Urban/street_redux_evening.webp |
+| town_street_night.webp | Modern Urban/street_redux_night.webp |
+| downtown_day.webp | Park Urban/bus stop noon.webp |
+| downtown_dusk.webp | Park Urban/bus stop evening.webp |
+| downtown_night.webp | Park Urban/bus stop night.webp |
+| pool_day.webp | Modern Urban/pool_open_day.webp |
+| pool_dusk.webp | Modern Urban/pool_afternoon_or_early_morning_depending_on_your_mood.webp |
+| pool_night.webp | Modern Urban/pool_night.webp |
 
 ## 3차 소리 교체 (2026-12-05, 갤러리에서 👎 받은 것)
 

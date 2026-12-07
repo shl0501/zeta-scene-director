@@ -504,6 +504,13 @@
         `<rect x="0" y="900" width="${W}" height="100" fill="#06050c"/>`,
       ]),
   };
+  // 2차 장소(2026-12-08)는 사진이 본체다. 사진을 못 불러올 때만 쓰는 그림이라 가까운 장면 그림을 빌린다
+  const BORROW = {
+    bar_pub: "tavern_inn", oriental_village: "autumn_leaves", subway_train: "office", train_station: "campus",
+    prison: "dungeon", kitchen: "home_room", mansion: "campus", gym: "concert_stage", park: "day_clear",
+    town_street: "day_clear", downtown: "neon_city", pool: "underwater",
+  };
+  for (const [id, from] of Object.entries(BORROW)) SCENES[id] = SCENES[from];
 
   function render(id) {
     const fn = SCENES[id];
