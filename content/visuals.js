@@ -28,9 +28,13 @@
     @keyframes zsd-fade { 0% { opacity: var(--o, .35); } 100% { opacity: 0; } }
     #zsd-front { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2147483000; }
     #zsd-slash { position: fixed; pointer-events: none; z-index: 2147483001; height: 3px; opacity: 0;
-      background: linear-gradient(90deg, transparent, #fff 40%, #fff 60%, transparent); box-shadow: 0 0 12px 3px rgba(255,255,255,.8); }
-    #zsd-slash.go { animation: zsd-slash .35s ease-out; }
-    @keyframes zsd-slash { 0% { opacity: 1; clip-path: inset(0 100% 0 0); } 50% { opacity: 1; clip-path: inset(0 0 0 0); } 100% { opacity: 0; clip-path: inset(0 0 0 100%); } }
+      background: linear-gradient(90deg, transparent, #fff 25%, #fff 75%, transparent);
+      box-shadow: 0 0 12px 3px rgba(255,255,255,.85), 0 0 34px 8px rgba(255,70,70,.35); }
+    html.zsd-views #zsd-slash { height: 5px; }
+    /* 휙 그어진 뒤 자국이 잠깐 남았다가 사라진다 (그어지자마자 지우면 무엇이 지나갔는지 모른다) */
+    #zsd-slash.go { animation: zsd-slash 1.6s ease-out; }
+    @keyframes zsd-slash { 0% { opacity: 1; clip-path: inset(0 100% 0 0); } 12% { opacity: 1; clip-path: inset(0 0 0 0); }
+      55% { opacity: .9; clip-path: inset(0 0 0 0); } 100% { opacity: 0; clip-path: inset(0 0 0 0); } }
     #zsd-frost { position: fixed; pointer-events: none; z-index: 2147483001; opacity: 0; --d: 2.2s; --o: .9;
       box-shadow: inset 0 0 60px 18px rgba(200,235,255,.75); border-radius: 6px; }
     #zsd-frost.go { animation: zsd-fade var(--d) ease-out; }
@@ -216,9 +220,17 @@
       return document.querySelector(this.chatSelector);
     }
 
+    // 효과를 띄울 자리: 평소엔 채팅창 위, 노벨로 볼 때는 채팅창이 가려져 있으니 화면 전체
+    #area() {
+      if (document.documentElement.classList.contains("zsd-views")) return { left: 0, top: 0, width: innerWidth, height: innerHeight };
+      return this.#chat()?.getBoundingClientRect();
+    }
+
     // 채팅 iframe 만 움직인다 (body 를 움직이면 fixed 배경까지 어긋난다)
     #animateChat(cls) {
-      const chat = this.#chat();
+      // 노벨로 볼 때 흐려짐은 노벨 화면에 (흔들림은 노벨이 자기 움직임으로 따로 한다)
+      const views = cls === "zsd-blur" && document.documentElement.classList.contains("zsd-views") && document.getElementById("zsd-views");
+      const chat = views || this.#chat();
       if (!chat) return;
       chat.classList.remove(cls);
       void chat.offsetWidth;
@@ -227,14 +239,14 @@
     }
 
     #overChat(el) {
-      const r = this.#chat()?.getBoundingClientRect();
+      const r = this.#area();
       if (!r) return;
       Object.assign(el.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
       this.#play(el);
     }
 
     #slash() {
-      const r = this.#chat()?.getBoundingClientRect();
+      const r = this.#area();
       if (!r) return;
       const el = this.fx.slash;
       const len = Math.hypot(r.width, r.height * 0.5);
@@ -248,7 +260,7 @@
 
     #burst(type) {
       const b = BURSTS[type];
-      const r = this.#chat()?.getBoundingClientRect() || { left: 0, top: 0, width: this.W, height: this.H };
+      const r = this.#area() || { left: 0, top: 0, width: this.W, height: this.H };
       const cx = r.left + r.width / 2;
       const cy = r.top + r.height * 0.55;
       const now = performance.now();

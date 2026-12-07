@@ -9,7 +9,7 @@ const $ = (id) => document.getElementById(id);
   $("chatTheme").checked = s.chatTheme;
   $("jevKey").value = s.jevKey;
   $("debug").checked = s.debug;
-  $("view").value = s.view;
+  $("view").value = s.view === "comic" ? "vn" : s.view; // 만화는 뺐다
   $("viewSpeed").value = String(s.viewSpeed);
 
   const save = (k, v) => chrome.storage.local.set({ [k]: v });

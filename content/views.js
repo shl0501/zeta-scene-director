@@ -1,20 +1,19 @@
 // 보기 방식 (실험): 채팅창 대신 대사를 여러 가지 연출로 보여 준다. 왼쪽 위 버튼으로 고른다.
 //
 //   💬 제타 오리지널  제타 화면 그대로
-//   📖 만화  화자 얼굴이 튀어나오며 만화 말풍선 컷. 오래된 컷은 위로 밀려난다
 //   🎴 노벨  비주얼 노벨: 등장인물이 무대에 서 있고, 아래 대사창 하나에 이름표 + 대사
 //
 // (🎬 자막·🎭 무대 시안도 만들어 봤지만 뺐다: 자막은 방향이 안 맞았고, 무대는 제타에 작은 정사각 프로필밖에 없어
-//  동그란 얼굴이 줄지어 서는 모양 이상이 안 나왔다. docs/devlog.md)
+//  동그란 얼굴이 줄지어 서는 모양 이상이 안 나왔다. 📖 만화도 노벨과 겹쳐 뺐다. docs/devlog.md)
 //
-// 맞춰 내보내기: 만화·노벨은 문장을 도착한 뒤 몇 초 늦게 보여 준다. 그래서 효과음·화면 액션·BGM·배경 전환은
+// 맞춰 내보내기: 노벨은 문장을 도착한 뒤 몇 초 늦게 보여 준다. 그래서 효과음·화면 액션·BGM·배경 전환은
 //   바로 내지 않고 at(문장 번호) 로 맡겨 두었다가, 그 문장이 화면에 찍히는 순간(묶인 컷이면 타자가 그 문장에 닿는 순간) 낸다.
 // 움직임: 효과음(타격·노크·심장…)과 대사의 감정(외침·떨림·웃음·울음)에 맞춰 얼굴·말풍선·화면이 퍽·덜덜·통통 움직인다.
 //
 // 속도: AI 답은 문장이 한꺼번에 쏟아진다. 문장마다 컷을 넘기면 정신없으므로
 //   같은 사람의 이어진 문장은 한 컷으로 묶고(120자까지), 읽는 속도(초당 ~16자)만큼 (밀려 있으면 더 빨리) 보여 준다. 화면을 누르면 넘긴다.
 //
-// 공통: 대사 / 행동 묘사(*…*) / 나레이션을 구분해 다르게 보이고, 효과음은 큰 의성어 글자("쾅!")로 띄운다.
+// 공통: 대사 / 행동 묘사(*…*) / 나레이션을 구분해 다르게 보인다.
 // 채팅 iframe 은 그대로 두고, 그 위를 장면 배경과 이 층으로 덮는다. 입력창 자리만 구멍을 뚫어 둔다.
 // 화자 정보(이름·프로필·기울임)는 frame-observer 가 생김새로 추정해 보낸다.
 (function (root) {
@@ -23,7 +22,6 @@
   const VIEWS = [
     ["chat", "💬", "제타 오리지널"],
     ["vn", "🎴", "노벨"],
-    ["comic", "📖", "만화"],
   ];
   // 넘김 속도. 0 = 자동으로 안 넘기고 누를 때만. 글자 타자·컷 유지 시간이 함께 바뀌고,
   // 효과음은 타자 속도로 계산한 시점에 나므로 속도가 바뀌어도 그 문장에 맞춰 난다.
@@ -38,7 +36,7 @@
     html.zsd-views #zsd-views { display: block; }
     #zsd-views > div { position: absolute; inset: 0; display: none; }
     #zsd-views > .shade { display: block; background: radial-gradient(ellipse at 50% 60%, transparent 30%, rgba(0,0,0,.35) 100%); }
-    html.zsd-view-comic #zsd-views > .v-comic, html.zsd-view-vn #zsd-views > .v-vn { display: block; }
+    html.zsd-view-vn #zsd-views > .v-vn { display: block; }
     /* 화면을 누르면 다음 컷. 입력창 자리는 clip-path 구멍이라 클릭이 제타로 그대로 간다 */
     html.zsd-views #zsd-views { pointer-events: auto; cursor: pointer; }
 
@@ -52,7 +50,7 @@
     #zsd-views-pick button.demo:hover { background: #7f55ff; }
     /* 원래 제타를 보는 동안엔 버튼 하나만 남긴다 */
     #zsd-views-pick .spd { display: none; align-items: center; gap: 0; margin-left: 4px; padding-left: 4px; border-left: 1px solid rgba(255,255,255,.18); }
-    html.zsd-view-comic #zsd-views-pick .spd, html.zsd-view-vn #zsd-views-pick .spd { display: flex; }
+    html.zsd-view-vn #zsd-views-pick .spd { display: flex; }
     #zsd-views-pick .spd button { padding: 6px 8px; font-size: 13px; }
     #zsd-views-pick .spd b { color: #ffe14d; width: 62px; text-align: center; font-weight: 800; white-space: nowrap; }
     /* 누를 때만 넘기기: 기다리는 컷이 있다고 알린다 */
@@ -65,12 +63,6 @@
     #zsd-views .empty.on { opacity: 1; }
     #zsd-views .wait.on { opacity: 1; animation: zsd-blink 1.2s steps(1) infinite; }
 
-    /* ── 공통: 의성어 ── */
-    #zsd-views .onoma { position: absolute; font-weight: 900; font-size: 84px; color: #ffe14d; letter-spacing: -.02em; z-index: 5;
-      -webkit-text-stroke: 6px #111; paint-order: stroke fill; text-shadow: 6px 6px 0 rgba(0,0,0,.5);
-      animation: zsd-onoma 1.4s cubic-bezier(.2,1.8,.4,1) both; white-space: nowrap; }
-    @keyframes zsd-onoma { 0% { opacity: 0; transform: scale(.2) rotate(var(--r)); } 18% { opacity: 1; transform: scale(1.15) rotate(var(--r)); }
-      30% { transform: scale(1) rotate(var(--r)); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(1.08) rotate(var(--r)); } }
     @keyframes zsd-pop { from { opacity: 0; transform: scale(.55) translateY(30px); } to { opacity: 1; transform: none; } }
     @keyframes zsd-drop { from { opacity: 0; transform: translateY(-24px) rotate(-2deg); } to { opacity: 1; transform: none; } }
     @keyframes zsd-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -89,7 +81,7 @@
       animation: zsd-log-in .25s ease-out backwards; }
     #zsd-views .log.on { display: block; }
     /* 지난 장면을 보는 동안 지금 컷은 뒤로 흐리게 (겹쳐 읽히지 않게) */
-    #zsd-views.logging .v-comic, #zsd-views.logging .v-vn, #zsd-views.logging .onoma { opacity: .1; transition: opacity .2s; }
+    #zsd-views.logging .v-vn { opacity: .1; transition: opacity .2s; }
     @keyframes zsd-log-in { from { opacity: 0; translate: -50% -14px; } }
     #zsd-views .log .head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; z-index: 1;
       margin: 0 -18px 6px; padding: 12px 18px; background: rgba(10,10,16,.96); border-bottom: 1px solid rgba(255,255,255,.08);
@@ -106,36 +98,6 @@
     #zsd-views .log .le.now { outline: 1px solid rgba(255,225,77,.5); outline-offset: 4px; border-radius: 6px; }
     #zsd-views .log .tail { text-align: center; font-size: 12px; color: #888; margin-top: 14px; }
 
-    /* ── 📖 만화 ── */
-    .v-comic .beats { position: absolute; left: 0; right: 0; top: 70px; bottom: var(--floor); display: flex; flex-direction: column;
-      justify-content: flex-end; gap: 14px; padding: 0 4vw; box-sizing: border-box; }
-    .v-comic .beat { display: flex; align-items: flex-end; gap: 14px; transform-origin: bottom left;
-      animation: zsd-pop .34s cubic-bezier(.2,1.6,.4,1) backwards; transition: opacity .5s, transform .5s, filter .5s; }
-    .v-comic .beat.right { flex-direction: row-reverse; transform-origin: bottom right; }
-    .v-comic .old { opacity: .5; filter: saturate(.6); transform: scale(.9); }
-    .v-comic .gone { opacity: 0 !important; transform: translateY(-30px) scale(.85) !important; }
-    .v-comic .face { flex: none; width: 128px; height: 128px; border-radius: 18px; background: #556 center/cover; color: #fff;
-      display: grid; place-items: center; font-weight: 800; font-size: 40px;
-      border: 4px solid #fff; outline: 3px solid #111; box-shadow: 6px 6px 0 rgba(0,0,0,.55); transform: rotate(-3deg); }
-    .v-comic .right .face { transform: rotate(3deg); }
-    /* 같은 사람이 이어 말하면 얼굴을 작게. 숨기면 첫 컷이 밀려난 뒤 누가 말하는지 모른다 */
-    .v-comic .face.small { width: 60px; height: 60px; font-size: 22px; border-width: 3px; border-radius: 12px; box-shadow: 3px 3px 0 rgba(0,0,0,.5); }
-    .v-comic .col { display: flex; flex-direction: column; gap: 6px; max-width: min(560px, 52vw); }
-    .v-comic .right .col { align-items: flex-end; }
-    .v-comic .name { align-self: flex-start; background: #111; color: #fff; font-weight: 800; font-size: 14px;
-      padding: 3px 12px; border-radius: 4px; transform: skew(-8deg); }
-    .v-comic .right .name { align-self: flex-end; }
-    .v-comic .bubble { position: relative; background: #fff; color: #111; border: 3px solid #111; border-radius: 26px;
-      padding: 14px 20px; font-size: 19px; line-height: 1.5; font-weight: 600; box-shadow: 5px 5px 0 rgba(0,0,0,.45); word-break: keep-all; }
-    .v-comic .bubble::after { content: ""; position: absolute; left: -11px; bottom: 18px; width: 18px; height: 18px;
-      background: inherit; border-left: 3px solid #111; border-bottom: 3px solid #111; transform: rotate(45deg); }
-    .v-comic .right .bubble::after { left: auto; right: -11px; border: 0; border-top: 3px solid #111; border-right: 3px solid #111; }
-    .v-comic .bubble.shout { font-size: 24px; font-weight: 900; }
-    .v-comic .act { background: rgba(20,20,28,.82); color: #e9e9f1; font-style: italic; font-size: 15px; line-height: 1.5;
-      padding: 8px 14px; border-left: 4px solid #fff; border-radius: 4px; word-break: keep-all; }
-    .v-comic .narr { align-self: center; max-width: min(640px, 80vw); background: #fff6cf; color: #2a2418; border: 3px solid #111;
-      padding: 10px 18px; font-size: 16px; line-height: 1.55; font-style: italic; box-shadow: 5px 5px 0 rgba(0,0,0,.45);
-      word-break: keep-all; animation: zsd-drop .4s cubic-bezier(.2,1.4,.4,1) backwards; transition: opacity .5s, transform .5s; }
 
     /* ── 🎴 노벨 ── */
     .v-vn .cast { position: absolute; left: 0; right: 0; bottom: calc(var(--floor) + 120px); display: flex; justify-content: center;
@@ -180,21 +142,6 @@
     @media (prefers-reduced-motion: reduce) { #zsd-views * { animation-duration: .01s !important; transition-duration: .01s !important; } }
   `;
 
-  // 효과음 → 의성어. 없는 것은 글자를 띄우지 않는다
-  const ONOMA = {
-    knock: "똑똑", door_open: "끼익", door_slam: "쾅!", door_creak: "끼이익…", lock_click: "철컥",
-    steps_run: "타다닥", steps_heels: "또각또각", steps_approach: "저벅저벅", steps_armor: "철컥철컥",
-    sword_draw: "스릉", sword_clash: "챙!", sword_slash: "촤악!", gunshot: "탕!", gun_reload: "철컥", bow_shot: "슉", shield_block: "깡!",
-    magic_cast: "샤라락", fire_spell: "화르륵!", ice_spell: "쩌적", lightning_spell: "콰직!", teleport: "슈웅", summon: "우우웅", barrier: "위잉",
-    punch: "퍽!", slap: "짝!", body_fall: "쿵", explosion: "콰앙!!", glass_break: "쨍그랑!", crash: "와장창!", thud: "쿵",
-    laugh_shy: "헤헤…", laugh_bright: "까르르", laugh_hearty: "하하하!", laugh_chuckle: "큭큭", laugh_mock: "흥, 크큭", laugh_group_fun: "와하하하!", laugh_group_mock: "낄낄낄", laugh_group_giggle: "킥킥킥…", evil_laugh: "크크큭…", sigh: "하아…", gasp: "헉!", scream: "꺄아악!", sob: "흑흑",
-    cheer: "와아아!", applause: "짝짝짝", cough: "콜록", clear_throat: "흠흠", pain_grunt: "윽!", battle_cry: "하앗!",
-    heartbeat: "두근", heartbeat_fast: "두근두근", kiss: "쪽", gulp: "꿀꺽", finger_snap: "딱!",
-    thunder: "우르릉 쾅!", wind_gust: "휘이잉", crow: "까악", wolf_howl: "아우우—", dog_bark: "멍!", cat_meow: "야옹", dragon_roar: "크아아앙!",
-    monster_growl: "그르르…", water_splash: "첨벙!", phone_ring: "따르릉", phone_vibrate: "지잉—", notification: "띠링", church_bell: "댕—", school_bell: "딩동댕동",
-    clock_chime: "뎅—", book_close: "탁", cup_clink: "쨍", chair_scrape: "드르륵", keys_jingle: "짤랑", coin: "띵", camera_shutter: "찰칵",
-    car_brake: "끼이익!", siren: "삐뽀삐뽀", horse_gallop: "두그닥두그닥",
-  };
 
   const INPUT_H = 70; // 채팅 iframe 아래쪽 입력창 높이
   // 제타 프로필 이미지는 주소의 w= 로 크기를 정한다 (채팅엔 w=32). 크게 보일 곳은 큰 것으로 받는다
@@ -264,7 +211,6 @@
         <i class="empty">대화가 오가면 여기에 컷으로 나옵니다</i>
         <i class="hint-up">▲ 위로 스크롤하면 지난 장면</i>
         <div class="log"><div class="head"><span><b>지난 장면</b> · 아래 끝에서 더 내리면 돌아갑니다</span><button class="close">돌아가기 ✕</button></div><div class="list"></div><div class="tail">▼ 지금 장면</div></div>
-        <div class="v-comic"><div class="beats"></div></div>
         <div class="v-vn"><div class="cast"></div><div class="box"><div class="nm"></div><div class="tx"></div><i class="more">▼</i></div></div>
 `;
       this.$ = (sel) => this.el.querySelector(sel);
@@ -418,6 +364,7 @@
     }
 
     setView(view) {
+      if (view === "comic") view = "vn"; // 만화는 뺐다. 예전에 만화를 골라 둔 사람은 노벨로
       if (!VIEWS.some(([id]) => id === view)) view = "chat";
       // 같은 보기를 다시 고르거나, 다른 설정(켜기 등)이 바뀌며 다시 불려도 진행 중인 컷을 지우지 않는다
       if (this.mounted && view === this.view) return this.#apply();
@@ -434,7 +381,7 @@
     // (처음엔 마지막 한 줄만 타자로 보여 줬는데, 화면이 휑하고 새 대사가 그 뒤에 몇 초 밀렸다)
     #seed() {
       const recent = this.recent.slice(-SEED);
-      const show = { comic: this.#comic, vn: this.#vn }[this.view];
+      const show = { vn: this.#vn }[this.view];
       if (!recent.length || !show) return this.#updateWait();
       for (const r of recent) {
         const seq = ++this.seq;
@@ -506,18 +453,14 @@
       this.lineMax = 0;
       this.curHold = 0;
       this.current = null;
-      this.last = null;
       this.seen = [];
-      this.sides = new Map();
       this.history = []; // 화면에 나온 컷들 (지난 장면)
       if (this.logOpen) this.#closeLog();
       this.actors = new Map(); // 노벨의 등장인물
       if (!this.el) return;
-      this.$(".v-comic .beats").innerHTML = "";
       this.$(".v-vn .cast").innerHTML = "";
       for (const sel of [".v-vn .nm", ".v-vn .tx"]) this.$(sel).textContent = "";
       this.$(".v-vn .more").classList.remove("on");
-      this.el.querySelectorAll(".onoma").forEach((o) => o.remove());
       this.#updateWait();
     }
 
@@ -553,7 +496,7 @@
       if (this.recent.length > SEED * 3) this.recent.shift();
     }
 
-    // 방에 들어왔을 때 화면에 이미 있던 대화. 만화·노벨로 보고 있었거나 나중에 바꾸면 이걸로 첫 화면을 채운다
+    // 방에 들어왔을 때 화면에 이미 있던 대화. 노벨로 보고 있었거나 나중에 바꾸면 이걸로 첫 화면을 채운다
     seedRecent(sentences, meta = []) {
       this.recent = [];
       sentences.forEach((t, i) => this.#keep(t, meta[i], t.replace(/^[.…\s"'“”~!?]+|[.…\s"'“”~!?]+$/g, "")));
@@ -564,7 +507,7 @@
     push(text, meta = {}) {
       // 제타가 같은 문장을 다시 그리면("...뭘 믿고" ← "뭘 믿고", "끝이겠네~" ← "끝이겠네") 한 번만
       const key = text.replace(/^[.…\s"'“”~!?]+|[.…\s"'“”~!?]+$/g, ""); // "끝이겠네" = "끝이겠네~"
-      this.#keep(text, meta, key); // 어느 보기든 최근 문장을 기억해 둔다 (채팅 → 만화로 바꿀 때 첫 화면)
+      this.#keep(text, meta, key); // 어느 보기든 최근 문장을 기억해 둔다 (오리지널 → 노벨로 바꿀 때 첫 화면)
       if (this.view === "chat") return null;
       // 다시 그린 문장이면 앞서 받은 번호를 돌려준다 (그 문장의 효과음도 그 컷에 맞춰 나도록)
       // 내 메시지는 같은 말을 다시 칠 수 있으니 방금(20초 안) 받은 것만 같은 문장으로 본다
@@ -594,16 +537,7 @@
     // 효과음이 날 때 (at 으로 그 문장이 찍히는 순간에 불린다). kinds: assets.sfxScreen 의 화면 액션들
     sfx(id, kinds = []) {
       if (this.view === "chat") return;
-      this.#react(kinds);
-      if (!ONOMA[id]) return;
-      const o = document.createElement("div");
-      o.className = "onoma";
-      o.textContent = ONOMA[id];
-      o.style.left = `${12 + Math.random() * 52}%`;
-      o.style.top = `${14 + Math.random() * 26}%`;
-      o.style.setProperty("--r", `${(Math.random() * 24 - 12).toFixed(1)}deg`);
-      this.el.appendChild(o);
-      setTimeout(() => o.remove(), 1500);
+      this.#react(kinds); // 큰 의성어 글자("쾅!")도 띄웠었는데 화면이 지저분해져 뺐다. 움직임만 남긴다
     }
 
     #next() {
@@ -633,7 +567,7 @@
         line.parts.push({ seq: it.seq, at: line.text.length + 1 });
         line.text += ` ${nx.text}`;
       }
-      const show = { comic: this.#comic, vn: this.#vn }[this.view];
+      const show = { vn: this.#vn }[this.view];
       show?.call(this, line);
       this.#remember(line);
       this.#emote(line);
@@ -670,12 +604,6 @@
       if (narr) return { kind: "narr", text: t };
       const who = meta.speaker || (meta.kind === "user" ? "나" : "");
       return { kind: meta.italic ? "act" : "line", who, key: who || meta.avatar || "?", avatar: meta.avatar, user: meta.kind === "user", text: t, meta };
-    }
-
-    #sideOf(line) {
-      if (line.user) return "right";
-      if (!this.sides.has(line.key)) this.sides.set(line.key, this.sides.size % 2 ? "right" : "left");
-      return this.sides.get(line.key);
     }
 
     #face(el, line, w = 256) {
@@ -730,14 +658,15 @@
       const who = c.face || c.body;
       const stage = this.$(`.v-${this.view}`);
       const has = (k) => kinds.some((x) => x === k || x.startsWith(`${k}-`));
-      if (has("shake-big") || has("slash") || kinds.includes("burst-fire")) {
+      // 집중선은 큰 한 방(총성·폭발·포효·칼)에만. 주먹·비명·유리까지 띄우니 매번 떠서 무뎌졌다
+      if (has("shake-big") || has("slash")) {
         this.#motion(who, "zsd-m-hit", 560); // 퍽
         this.#motion(stage, "zsd-m-quake", 520);
         this.#motion(this.$(".speed"), "zsd-speed", 600);
-      } else if (has("shake")) {
-        this.#motion(who, "zsd-m-hit", 480);
-        this.#motion(this.$(".speed"), "zsd-speed", 520);
-      } else if (has("jolt3")) this.#motion(stage, "zsd-m-jolt3", 620); // 똑똑똑
+      } else if (kinds.includes("burst-fire")) {
+        this.#motion(who, "zsd-m-hit", 560);
+        this.#motion(stage, "zsd-m-quake", 520);
+      } else if (has("shake")) this.#motion(who, "zsd-m-hit", 480); else if (has("jolt3")) this.#motion(stage, "zsd-m-jolt3", 620); // 똑똑똑
       else if (has("beat") || has("pulse")) this.#motion(who, "zsd-m-pulse", 950); // 두근
       else if (has("buzz")) this.#motion(c.body || who, "zsd-m-buzz", 520); // 지잉
     }
@@ -760,38 +689,6 @@
       e.className = cls;
       if (text) e.textContent = text;
       return e;
-    }
-
-    // ── 📖 만화 ──
-    #comic(line) {
-      const beats = this.$(".v-comic .beats");
-      let node, body;
-      if (line.kind === "narr") {
-        node = body = this.#el("div", "narr");
-        this.last = null;
-      } else {
-        const same = this.last === line.key;
-        node = this.#el("div", `beat ${this.#sideOf(line)}`);
-        const face = this.#el("div", `face${same ? " small" : ""}`);
-        this.#face(face, line);
-        const col = this.#el("div", "col");
-        if (!same && line.who) col.appendChild(this.#el("div", "name", line.who));
-        const shout = /[!！]$|[!?]{2,}/.test(line.text) && line.text.length < 30;
-        body = this.#el("div", line.kind === "act" ? "act" : `bubble${shout ? " shout" : ""}`);
-        col.appendChild(body);
-        node.append(face, col);
-        this.last = line.key;
-      }
-      node.dataset.meta = JSON.stringify(line.meta || {}); // 화자 추정이 맞는지 볼 때 (개발용)
-      beats.appendChild(node);
-      this.current = { face: node.querySelector(".face"), body };
-      this.#type(body, line.text);
-      const live = [...beats.children].filter((c) => !c.classList.contains("gone"));
-      live.slice(0, -1).forEach((c) => c.classList.add("old"));
-      live.slice(0, -3).forEach((c) => {
-        c.classList.add("gone");
-        setTimeout(() => c.remove(), 500);
-      });
     }
 
     // ── 🎴 노벨 ──

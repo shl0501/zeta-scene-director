@@ -32,9 +32,9 @@
   stage.mount();
   // 왼쪽 위 버튼으로 시안을 바꾸면 대본을 처음부터 다시 흘린다
   let run = 0;
-  const views = new ZSD.Views({ onPick: (v) => { views.setView(v === "chat" ? "comic" : v); play(); } });
+  const views = new ZSD.Views({ onPick: (v) => { views.setView(v === "chat" ? "vn" : v); play(); } });
   views.mount();
-  views.setView(new URLSearchParams(location.search).get("view") || "comic");
+  views.setView(new URLSearchParams(location.search).get("view") || "vn");
   views.pick.querySelector('[data-view="chat"]').remove(); // 데모엔 채팅창이 없다
 
   // 데모용 얼굴 (실제 제타에선 캐릭터 프로필 이미지가 들어간다)

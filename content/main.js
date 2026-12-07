@@ -30,7 +30,7 @@
 
   const history = []; // 지난 문장들 (키워드 판단과 jev 맥락용)
   let turn = []; // 이번 턴 문장들
-  // 만화·노벨은 문장을 늦게 보여 주므로, 연출은 그 문장이 화면에 찍힐 때 낸다 (views.at)
+  // 노벨은 문장을 늦게 보여 주므로, 연출은 그 문장이 화면에 찍힐 때 낸다 (views.at)
   const seqOf = new Map(); // 문장 → 보기 방식의 문장 번호
   let turnSeq = null; // 이번 턴 첫 문장의 번호. 장면 전환은 이 컷에 맞춘다
   let sinceScene = 0;
@@ -40,7 +40,7 @@
   stage.setVolume(settings.volume);
   stage.setSfxVolume(settings.sfxVolume);
   stage.setChatTheme(settings.chatTheme);
-  // 보기 방식 (실험): 채팅창 대신 만화·노벨·자막·무대로. 왼쪽 위 버튼으로 고른다
+  // 보기 방식 (실험): 채팅창 대신 노벨로. 왼쪽 위 버튼으로 고른다
   const views = new Views({
     onPick: (view) => globalThis.ZSD.alive() && chrome.storage.local.set({ view }),
     onSpeed: (viewSpeed) => globalThis.ZSD.alive() && chrome.storage.local.set({ viewSpeed }),
@@ -48,7 +48,7 @@
   views.mount();
   views.setSpeed(settings.viewSpeed);
   // 💬 제타 오리지널: 말 그대로 원본. 소리·배경·입자·채팅창 연출을 모두 걷어 낸다.
-  // 장면 판단은 뒤에서 계속 돌아서, 노벨·만화로 돌아오면 그 사이 바뀐 장면에서 바로 이어진다.
+  // 장면 판단은 뒤에서 계속 돌아서, 노벨로 돌아오면 그 사이 바뀐 장면에서 바로 이어진다.
   let demo = null;
   let original = null; // 오리지널 보는 중이면 { muted: 들어가기 전 음소거 상태 }
   function setOriginal(on) {
@@ -111,6 +111,16 @@
   // 개발용: 페이지에서 window.postMessage({ zsd: "dev-reload" }) → 익스텐션 다시 불러오기 (background 가 개발 버전인지 확인한다)
   addEventListener("message", (e) => {
     if (e.source === window && e.data?.zsd === "dev-reload" && globalThis.ZSD.alive()) globalThis.ZSD.send({ type: "zsd:dev-reload" });
+    // 개발용: postMessage({ zsd: "dev-fx", id: "sword_slash" }) → 효과음 하나를 지금 화면에 낸다 (캡처·확인용). 압축 해제 설치에서만
+    if (e.source === window && e.data?.zsd === "dev-fx" && !("update_url" in chrome.runtime.getManifest())) {
+      const id = String(e.data.id || "");
+      stage.playSfx(id, { source: "개발" });
+      views.sfx(id, (assets.sfxScreen?.[id] || "").split("+").filter(Boolean));
+    }
+    // 개발용: postMessage({ zsd: "dev-apply", layer: "visual" | "overlay" | "bgm" | "ambience", id }) → 장면을 바로 바꾼다
+    if (e.source === window && e.data?.zsd === "dev-apply" && !("update_url" in chrome.runtime.getManifest())) {
+      stage.apply(String(e.data.layer || ""), String(e.data.id || ""));
+    }
   });
 
   chrome.runtime.onMessage.addListener((msg) => {
@@ -168,7 +178,7 @@
 
   async function onInitial(sentences, meta = []) {
     views.reset({ room: true });
-    views.seedRecent(sentences, meta); // 처음 들어와서 바로 만화를 눌러도 빈 화면이 아니게
+    views.seedRecent(sentences, meta); // 처음 들어와서 바로 노벨을 눌러도 빈 화면이 아니게
     history.length = 0;
     turn = [];
     sentences.forEach(remember);
@@ -205,7 +215,7 @@
     const kinds = (assets.sfxScreen?.[id] || "").split("+").filter(Boolean);
     views.at(seqOf.get(info.sentence), () => {
       stage.playSfx(id, info);
-      views.sfx(id, kinds); // 의성어 + 컷 움직임 (퍽·두근·똑똑똑)
+      views.sfx(id, kinds); // 노벨 컷 움직임 (퍽·두근·똑똑똑)
     }, { sfx: true });
     log({ kind: "sfx", id, source: info.source, confidence: info.confidence ?? 1 });
   }
@@ -321,7 +331,7 @@
     if (prevView === "chat") views.setView("vn"); // 오리지널엔 데모 대사를 띄울 곳이 없다
     demoBtn.textContent = "■ 데모 멈춤";
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    // 화면(만화 컷)이 따라올 때까지 기다린다. 넘김 속도·"누를 때만"이어도 밀리지 않게
+    // 화면(노벨 대사)이 따라올 때까지 기다린다. 넘김 속도·"누를 때만"이어도 밀리지 않게
     const until = async (ok, max) => {
       for (let t = 0; t < max && !me.stop && !ok(); t += 200) await wait(200);
     };
@@ -351,7 +361,7 @@
       // 원래대로
       if (views.view !== prevView) views.setView(prevView);
       views.reset({ room: true }); // 밀려 있던 데모 장면 전환을 지금 다 내고(아래에서 덮어씀), 데모 대사는 잊는다
-      // 데모 전 대사로 되돌린다. 안 그러면 데모 뒤 만화·노벨이 빈 화면이었다
+      // 데모 전 대사로 되돌린다. 안 그러면 데모 뒤 노벨이 빈 화면이었다
       views.seedRecent(savedRecent.map((r) => r.text), savedRecent.map((r) => r.meta));
       history.length = 0;
       history.push(...savedHistory);

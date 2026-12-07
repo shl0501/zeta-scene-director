@@ -58,6 +58,9 @@
   .wide { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--line); margin-top: 6px; }
   .cmp img, .cmp .ph { width: 100%; aspect-ratio: 1/0.85; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
   .cmp .ph { display: flex; align-items: center; justify-content: center; background: #111; color: #888; font-size: 13px; }
+  .cmp.c2 { grid-template-columns: 1fr 1fr; max-width: 120mm; }
+  .cmp.fx { max-width: none; }
+  .cmp.fx img { aspect-ratio: 16/9; }
   .cap { font-size: 12.5px; color: var(--sub); text-align: center; margin: 4px 0 0; }
   .refs { font-size: 11px; color: var(--sub); line-height: 1.5; margin-top: 6px; }
   sup { color: var(--accent); font-size: 10px; }
@@ -108,16 +111,24 @@
 <div class="page">
   <h2><span class="n">1</span>무엇을 만들었나</h2>
   <p class="lead">대화를 읽고, 장면을 깔아 주는 크롬 익스텐션</p>
-  <div class="cmp">
+  <div class="cmp c2">
     <div><img src="img/view_original.jpg"><p class="cap">💬 제타 오리지널</p></div>
     <div><img src="img/view_novel.jpg"><p class="cap">🎴 노벨</p></div>
-    <div><img src="img/view_comic.jpg"><p class="cap">📖 만화</p></div>
   </div>
   <ul>
     <li><b>장면 연출</b> — 배경 사진 · BGM · 환경음</li>
     <li><b>효과음 · 화면 액션</b> — 문장이 뜨는 순간</li>
-    <li><b>보기 방식</b> — 오리지널 / 노벨 / 만화</li>
+    <li><b>보기 방식</b> — 오리지널 / 노벨</li>
   </ul>
+  <h3>화면 효과 (실제 제타 방에서 촬영)</h3>
+  <div class="cmp fx">
+    <div><img src="img/fx/slash.jpg"><p class="cap">칼 자국 — 칼 베기·칼 뽑기</p></div>
+    <div><img src="img/fx/shake.jpg"><p class="cap">흔들림 + 집중선 — 총성·폭발·포효</p></div>
+    <div><img src="img/fx/heartbeat.jpg"><p class="cap">심장 박동 — 붉은 테두리</p></div>
+    <div><img src="img/fx/bubbles.jpg"><p class="cap">물거품 — 물속</p></div>
+    <div><img src="img/fx/fireflies.jpg"><p class="cap">반딧불이 — 몽환적인 밤</p></div>
+    <div><img src="img/fx/sakura.jpg"><p class="cap">벚꽃 — 봄</p></div>
+  </div>
   <div class="chips"><span class="chip">배경 44</span><span class="chip">BGM 29</span><span class="chip">환경음 21</span><span class="chip">효과음 93</span></div>
 </div>
 
